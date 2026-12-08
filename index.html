@@ -35,7 +35,8 @@ h1 { font: 600 clamp(36px, 6vw, 60px)/1.04 "Literata", serif; margin: 0 0 12px; 
 .pin span { width: 28px; height: 28px; border-radius: 50%; background: var(--pin); color: #10213f; font: 600 14px/28px "IBM Plex Sans", sans-serif; text-align: center; box-shadow: 0 0 0 2px #10213f }
 .pin i { position: absolute; left: 50%; top: calc(100% - 4px); transform: translateX(-50%); white-space: nowrap; font: 500 12px/1 "IBM Plex Sans", sans-serif; font-style: normal;
   background: #f3f6fb; color: var(--deep); padding: 5px 8px; border-radius: 4px; opacity: 0; pointer-events: none }
-.pin:hover i, .pin:focus-visible i { opacity: 1 } .pin:hover span { background: #fff }
+.pin:hover i, .pin:focus-visible i { opacity: 1 }
+@media (min-width: 900px) { .pin i { opacity: .95; font-size: 11px; padding: 4px 6px } .pin:hover i { opacity: 1; z-index: 3 } .pin:hover { z-index: 3 } } .pin:hover span { background: #fff }
 .pin:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50% }
 .legenda li.svit { background: rgba(242,184,75,.22); border-radius: 6px; outline: 2px solid var(--pin); outline-offset: 4px }
 .cap-m { display: none }
