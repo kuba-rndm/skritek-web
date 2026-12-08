@@ -110,9 +110,15 @@ th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; w
 .cta2 { background: transparent; color: #f3f6fb; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6) } .cta2:hover { background: rgba(255,255,255,.1) }
 .konec { background: var(--blue); color: #e9eef7; padding: 40px max(5vw, 16px) 48px }
 .konec-in { max-width: 700px; margin: 0 auto; font: 16px/1.55 "IBM Plex Sans", sans-serif }
+.konec-in.k-c { max-width: calc(700px - 2 * max(5vw, 16px)) } .konec-in.k-t { max-width: 1100px } .konec-in.k-t > * { max-width: 720px }
+.bar { display: flex; justify-content: space-between; gap: 16px; margin: calc(-1 * clamp(28px, 5vw, 64px)) calc(-1 * max(5vw, 16px)) clamp(20px, 3vw, 40px); padding: 14px max(5vw, 16px) 0; font: 500 14px "IBM Plex Sans", sans-serif }
+.bar a { color: #f3f6fb; text-decoration: none } .bar a:hover { text-decoration: underline }
 .konec h2 { font-family: "IBM Plex Sans", sans-serif; margin: 0 0 12px; color: #fff } .konec p { margin: 0 0 8px } .konec a:not(.cta) { color: #fff }
 .konec-btn .cta { margin-right: 8px }
-.pata { border-top: 1px solid var(--line); font: 14px/1.5 "IBM Plex Sans", sans-serif; color: var(--ink2); padding: 20px max(5vw, 16px) 48px; text-align: center }
+.pata { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); font: 14px/1.5 "IBM Plex Sans", sans-serif; color: var(--ink2); padding: 16px max(5vw, 16px) 28px }
+.pata .pl { display: flex; gap: 24px } .pata .ps { flex-basis: 100%; font-size: 12.5px }
+@media (min-width: 1600px) { .bar, .pata { padding-left: 40px; padding-right: 40px } .bar { font-size: 16px; padding-top: 18px } .pata { font-size: 15px }
+  body { font-size: 18px } #technicky { font-size: 17px } .tech, .top-in, .dia-wrap, .dia-cap, .mapa, .leg, .legenda, .konec-in.k-t { max-width: 1180px } .cteni { max-width: 740px } .konec-in.k-c { max-width: calc(740px - 2 * max(5vw, 16px)) } }
 @media (max-width: 900px) { .legenda { grid-template-columns: repeat(2, minmax(0, 1fr)) } .tk-g { grid-template-columns: 150px minmax(0, 1fr); gap: 20px } .dl { grid-template-columns: minmax(0, 130px) minmax(0, 1fr) } }
 @media (max-width: 600px) {
   .tk-dia { padding: 12px } .tk-head .sym { width: 84px; height: 84px } .tk-head { gap: 12px; margin-top: 40px } .tk-head h2 { margin-bottom: 12px } .dia2 { min-width: 700px } .min { display: block; margin: 4px 0 0; font-size: 12px } .seg a { flex-direction: column; align-items: flex-start; line-height: 1.1 }
@@ -126,10 +132,9 @@ th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; w
 }
 @media (prefers-reduced-motion: no-preference) { .seg a { transition: background .2s, color .2s } }
 </style></head><body>
-<header class="top"><div class="top-in">
+<header class="top"><div class="bar"><a href="https://kubanovak.cz">kubanovak.cz</a><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></div><div class="top-in">
 <h1>Dům se skřítky</h1>
 <p class="lead">Osobní pracovní systém pro designérskou a strategickou praxi (značky, texty, klientské projekty), postavený na Claude Code. Postavil si ho designér a stratég Kuba. Technicky, nebo jako pohádka: stejné kapitoly, vyber si.</p>
-<p class="toplink"><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem: git.kubanovak.cz →</a></p>
 </div></header>
 <nav class="prep" aria-label="Způsob čtení"><div class="seg">
 <a href="#technicky" id="nav-technicky">Technicky <span class="min">6 min čtení</span></a><a href="#skritci" id="nav-skritci">Pohádka se skřítky <span class="min">7 min</span></a>
@@ -220,6 +225,11 @@ th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; w
 <div class="scroll"><table class="stack"><thead><tr><th>V pohádce</th><th>Ve skutečnosti</th></tr></thead><tbody><tr><td>dům, schodiště uprostřed</td><td>složka <code>~/ja/git</code> na Kubově Macu, odkud začíná každý rozhovor</td></tr><tr><td>police v pracovně</td><td>všechno, s čím Claude pracuje: know-how, repa, nástroje</td></tr><tr><td>knihy a sešity v knihovně</td><td>know-how a poznámky (<code>knowledge/</code>)</td></tr><tr><td>krabice na regálu</td><td>repa, jedno na projekt nebo oblast</td></tr><tr><td>krabice na dům samotný</td><td>repo <code>kuba-claude</code>: pravidla, skilly, know-how, paměť</td></tr><tr><td>Kubovy hry a vynálezy</td><td>vlastní projekty (hra, malé nástroje, web)</td></tr><tr><td>kamarád ze sousedství</td><td>čte očištěnou kopii <code>kuba-claude_shared</code> (bez soukromých věcí, obnovuje ji páteční úloha <code>tydenni-export</code>)</td></tr><tr><td>krabice kamarádů</td><td>klientská repa <code>client-*</code>, jedno na klienta</td></tr><tr><td>dvě Kubovy krabice, ta se zámkem</td><td>dvě soukromá repa, osobní a pracovní (ceny, hodiny, smlouvy)</td></tr><tr><td>skřítek Claude, papírky</td><td>Claude Code; povinné čtení a složka <code>memory/</code></td></tr><tr><td>domácí řád na lednici</td><td>soubory <code>CLAUDE.md</code> s pravidly</td></tr><tr><td>trezor na obláčku</td><td>soukromá repa na GitHubu</td></tr><tr><td>zvoneček, vrátný</td><td>hook na začátku rozhovoru (<code>scripts/kontext-start.sh</code>) vypíše povinné čtení</td></tr><tr><td>hodiny s kukačkou, lísteček s plánem</td><td>plánované úlohy (<code>routines/</code>): ráno úloha, která sepíše plán dne a připraví hlavní rozhovor dne</td></tr><tr><td>tajná dílna ve sklepě, skřítci specialisté</td><td>složka <code>.claude/</code> a skilly v ní</td></tr><tr><td>krabice s nářadím</td><td>Kubovo know-how z praxe (<code>knowledge/z-praxe-apple-notes/</code>): nástroje, ne pravidla</td></tr><tr><td>stroje u police</td><td>konektory a nástroje: Figma a generování obrázků (tiskárna), Google Kalendář (razítko), Claude Docs a Gmail koncepty (papírnictví), artefakty (vyřezávačka)</td></tr><tr><td>pískoviště</td><td>projekty, na kterých se pracuje</td></tr><tr><td>jeden staví, skřítka s lupou</td><td>tvůrce a čerstvý kritik (<code>workflows/smycka-na-projektu.md</code>)</td></tr><tr><td>skřítek s perem, deník projektu</td><td>hook na konci odpovědi hlídá zápis do <code>LOG.md</code> projektu</td></tr><tr><td>skřítek Přestavbář, přesýpací hodiny</td><td>riziko ladit systém místo práce; nejvýš 2 hodiny bez výsledku</td></tr><tr><td>„tohle ne“ a oprava návodu</td><td>každá výtka opraví pravidlo nebo skill, ne jen jednu věc</td></tr><tr><td>stolek s kartičkami, větrník</td><td>appka Ke schválení, denní cíl 5 karet</td></tr><tr><td>dopis ven z domu</td><td>nic nejde ke klientovi ani ven bez Kubova výslovného ano</td></tr><tr><td>schránka, pošťák</td><td>dokument Vault inbox a nedělní úloha <code>inbox-do-gitu</code></td></tr><tr><td>holub</td><td>rozhovor Mobil v cloudu, odkud Kuba řídí z telefonu</td></tr><tr><td>sešit v ložnici</td><td>Kubovy úkoly (<code>Úkoly.md</code> a artefakt Kubovy úkoly)</td></tr><tr><td>uklízeč s koštětem, klíč od domu</td><td><code>scripts/autosync.sh</code> na konci rozhovoru: hledá hesla a tokeny, uloží a odešle na GitHub</td></tr><tr><td>kronikář, skřítek po něm</td><td>večerní úloha <code>vecerni-spravce</code> (22:41) a kontrola čerstvým agentem</td></tr></tbody></table></div>
 <p><a href="#technicky">Totéž technicky, s diagramem →</a></p>
 </div>
+<section class="konec" aria-label="Vyzkoušej to"><div class="konec-in k-c">
+<h2>Vyzkoušej to se svým Claudem</h2>
+<p>Na git.kubanovak.cz je text, který vložíš svému Claudovi: zkontroluje bezpečnost, řekne, co by ti ušetřilo nejvíc času, a nastaví ti to.</p>
+<p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>
+</div></section>
 </main>
 
 <main id="technicky" data-view>
@@ -265,13 +275,13 @@ th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; w
 <section class="tk"><h2><span class="kap">Pro tebe</span>Co je ve sdílené kopii</h2><div class="tk-text"><dl class="dl wide"><dt>Dostaneš</dt><dd><code>kuba-claude</code> bez soukromých věcí: skilly, pravidla, know-how, postupy, šablony, rutiny a skripty. Klienti jsou popsaní oborem, ne jménem.</dd><dt>Nedostaneš</dt><dd>klientská a soukromá repa, Kubovu paměť (<code>memory/</code> je prázdná kostra) a jeho appky na claude.ai.</dd><dt>Jinak než u Kuby</dt><dd>hooky povinného čtení a deníku běží stejně, autosync je vypnutý (zapni ho až ve vlastní kopii). Navíc při startu běží <code>scripts/start-ctenare.py</code>: onboarding a nabídka páteční aktualizace. Cesty ve skriptech počítají s <code>~/ja/git</code>.</dd><dt>Kde začít</dt><dd><a href="https://git.kubanovak.cz">git.kubanovak.cz</a>: text pro tvého Clauda (zkontroluje bezpečnost, řekne, k čemu ti to bude, a spustí onboarding). V repu pak <code>README.md</code> a onboarding. Technický popis s diagramem je i v repu: <code>JAK-TO-FUNGUJE.md</code>.</dd></dl></div></section>
 <p style="margin-top:40px"><a href="#skritci">Totéž jako pohádka →</a></p>
 </div>
-</main>
-<section class="konec" aria-label="Vyzkoušej to"><div class="konec-in">
+<section class="konec" aria-label="Vyzkoušej to"><div class="konec-in k-t">
 <h2>Vyzkoušej to se svým Claudem</h2>
 <p>Na git.kubanovak.cz je text, který vložíš svému Claudovi: zkontroluje bezpečnost, řekne, co by ti ušetřilo nejvíc času, a nastaví ti to.</p>
 <p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>
 </div></section>
-<footer class="pata">Stav k 8. 12. 2026. Ilustrace a symboly generované AI v kyanotypii, diagramy kreslené ručně v kódu. Popisuje originál; sdílená kopie se od něj liší, jak říká poslední kapitola technického pohledu.</footer>
+</main>
+<footer class="pata"><span class="pl"><a href="https://git.kubanovak.cz">git.kubanovak.cz</a><a href="https://git.kubanovak.cz/zpetna-vazba/">Zpětná vazba</a></span><a class="pr" href="https://kubanovak.cz">kubanovak.cz</a><span class="ps">Stav k 9. 12. 2026. Ilustrace a symboly generované AI v kyanotypii, diagramy kreslené ručně v kódu. Popisuje originál; sdílená kopie se od něj liší, jak říká poslední kapitola technického pohledu.</span></footer>
 <script>
 {
   const views = ["technicky", "skritci"];
