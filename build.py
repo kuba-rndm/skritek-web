@@ -33,9 +33,10 @@ def build(keep, drop, depth):
     html = html.replace('="obrazky/', f'="{up}obrazky/').replace("url(obrazky/", f"url({up}obrazky/")
     # the old hash switcher: show() goes, old links with #technicky / #skritci redirect
     html = re.sub(r'  const views = \["technicky", "skritci"\];.*?  show\(\);\n',
-                  '  const h = location.hash.slice(1);\n'
-                  '  if (h === "technicky" && location.pathname === "/") location.replace("/technicky/");\n'
-                  '  if (h === "skritci" && location.pathname !== "/") location.replace("/");\n',
+                  '  const go = () => { const h = location.hash.slice(1);\n'
+                  '    if (h === "technicky" && location.pathname === "/") location.replace("/technicky/");\n'
+                  '    if (h === "skritci" && location.pathname !== "/") location.replace("/"); };\n'
+                  '  go(); addEventListener("hashchange", go);\n',
                   html, count=1, flags=re.S)
     if keep == "technicky":
         html = html.replace("<title>Skřítek Claude a jeho kamarádi", "<title>Dům se skřítky, technicky")

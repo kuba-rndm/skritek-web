@@ -188,9 +188,10 @@ th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; w
 <footer class="pata">Stav k 8. 12. 2026. Ilustrace a symboly generované AI v kyanotypii, diagramy kreslené ručně v kódu. Popisuje originál; sdílená kopie se od něj liší, jak říká poslední kapitola technického pohledu.</footer>
 <script>
 {
-  const h = location.hash.slice(1);
-  if (h === "technicky" && location.pathname === "/") location.replace("/technicky/");
-  if (h === "skritci" && location.pathname !== "/") location.replace("/");
+  const go = () => { const h = location.hash.slice(1);
+    if (h === "technicky" && location.pathname === "/") location.replace("/technicky/");
+    if (h === "skritci" && location.pathname !== "/") location.replace("/"); };
+  go(); addEventListener("hashchange", go);
   document.querySelectorAll(".pin").forEach(b => b.addEventListener("click", () => {
     const leg = document.querySelector(".leg"), li = document.getElementById("leg-" + b.dataset.n);
     leg.open = true;
