@@ -230,53 +230,48 @@ def build_delfin():
     (NOVY / "delfin" / "index.html").write_text(out, encoding="utf-8")
 
 
+# Hub: everything above the links sits on cyanotype blue. Pieces are separate transparent sprites
+# (novy/obrazky/kusy/*.webp, cut from zdroj/arch-*.png), so any one can be swapped or regenerated alone.
 HUB_CSS = """<style>
-.hub{--ink:#111;--ink2:#555;--ink3:#6b6b6b;--line:#e6e6e6;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+.hub{--ink:#111;--ink2:#555;--ink3:#6b6b6b;--line:#e6e6e6;--blue:#173f7d;--pale:#c9d6ec;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;margin:0}
 .hub a{color:var(--ink);text-decoration:none}.hub a:hover{color:var(--ink2)}
-.hub-in{max-width:1440px;margin:0 auto;padding:40px max(4.5vw,18px) 28px;box-sizing:border-box}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:center}
-.mapa{position:relative;width:100%;max-width:600px;aspect-ratio:1/1;background:#173f7d;border-radius:10px;overflow:hidden}
-.mapa svg{position:absolute;inset:0;width:100%;height:100%}
-.mapa .stred{position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;object-fit:cover;outline:1px solid rgba(233,238,247,.5);outline-offset:6px}
-.uzel{position:absolute;width:14.6%;text-align:center;color:#e9eef7;font-size:clamp(11px,1vw,13px);font-weight:500}
-.uzel img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(233,238,247,.5);display:block}
-.uzel span{display:block;margin-top:6px}
-.tit{display:flex;align-items:flex-start;gap:14px}.tit h1{flex:0 1 auto}
-.hub h1{margin:0;font-size:clamp(38px,3.8vw,54px);line-height:.95;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
-.kolo{display:inline-block;width:.36em;height:.36em;margin-left:.18em;vertical-align:.52em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
-.lead{margin:18px 0 30px;font-size:19px;line-height:1.45;font-weight:500;color:var(--ink2);max-width:30em}
-.umi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0;padding:0;list-style:none}
-.umi li{border-top:1px solid var(--ink);padding-top:10px}
-.umi b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
-.umi span{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:3px}
-.vic{margin-top:32px;border-top:1px solid var(--ink);padding-top:14px}
-.vic h2{margin:0 0 18px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.hub :focus-visible{outline:2px solid #f6c431;outline-offset:3px}
+.modra{background:var(--blue);color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(4.5vw,18px);box-sizing:border-box}
+.hlava{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-top:clamp(28px,5.5vh,56px)}
+.hub h1{margin:0;font-size:clamp(34px,min(4.2vw,7vh),56px);line-height:.95;font-weight:700;letter-spacing:-.045em;text-wrap:balance;color:#fff}
+.kolo{display:inline-block;width:.34em;height:.34em;margin-left:.16em;vertical-align:.55em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
+.lead{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
+.scena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 clamp(16px,3vw,48px);padding:clamp(20px,4vh,44px) 0 clamp(24px,4.5vh,48px)}
+.strana{display:grid;gap:clamp(10px,2.4vh,26px)}
+.vec{display:flex;align-items:center;gap:16px}
+.strana.l .vec{flex-direction:row-reverse;text-align:right}
+.vec img{flex:none;width:auto;height:clamp(58px,11vh,104px);max-width:110px;object-fit:contain}
+.vec b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.vec span{display:block;font-size:14.5px;line-height:1.45;color:var(--pale);margin-top:2px}
+.skritek{display:block;height:clamp(200px,42vh,400px);width:auto}
+.vic{padding-top:clamp(18px,3vh,28px)}
+.vic h2{margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.01em}
 .dl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.dl4 a{display:block;border-top:1px solid var(--line);padding-top:12px}
-.dl4 b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}
-.dl4 span{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:4px}
-.hpata{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--ink3)}
+.dl4 a{display:block;border-top:1px solid var(--ink);padding-top:12px}
+.dl4 b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dl4 span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.hpata{margin-top:clamp(18px,3vh,28px);padding:14px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--ink3)}
 .hub .hpata a{color:var(--ink3)}
-.hub :focus-visible{outline:2px solid #2753d8;outline-offset:3px}
-@media(max-width:899px){.hero{grid-template-columns:1fr}.mapa{max-width:520px}.dl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
-@media(max-width:560px){.mapa{max-width:320px;margin:0 auto}.hub-in{padding-top:28px}.umi{grid-template-columns:1fr;gap:16px}.dl4{grid-template-columns:1fr}.lead{font-size:17px}.vic{margin-top:40px}}
+@media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.vec span{font-size:14px}.dl4 b{font-size:16.5px}}
+@media(max-width:899px){.dl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}}
+@media(max-width:899px){.scena{grid-template-columns:1fr 1fr;gap:18px 28px}.skritek-box{grid-column:1/-1;grid-row:1;justify-self:center}.skritek{height:clamp(170px,30vh,260px)}
+ .strana{gap:18px}.strana.l .vec{flex-direction:row;text-align:left}.vec img{width:72px;height:64px;max-width:none}}
+@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:150px}.vec{gap:14px}.vec img{width:58px;height:52px}.dl4{grid-template-columns:1fr;gap:16px}}
 </style>"""
 
-HUB_UMI = [
-    ("Pamatuje si za mě", "Pravidla, projekty a co se minule pokazilo, zapsané v souborech."),
-    ("Má návody na opakovanou práci", "Značka, texty, nabídky, kontrola smluv. Na každou má svůj skill."),
-    ("Kontroluje se", "Než mi něco ukáže, projde to čerstvý kritik, který u práce nebyl."),
-    ("Ven nic bez mého ano", "Maily, klienti a zveřejnění čekají na kartičce ke schválení."),
-    ("Pracuje i sám", "Ráno připraví plán dne, večer projde, co se udělalo."),
-    ("Nic neztratí", "Všechno ukládá do gitu, i s historií."),
-]
-HUB_UZLY = [  # left %, top %, picture, label
-    (42.7, 8.5, "/obrazky/kyano/symboly/s-lednice.jpg", "Paměť"),
-    (72.2, 25.6, "/obrazky/kyano/symboly/s-dilna.jpg", "Návody"),
-    (72.2, 59.8, "/obrazky/kyano/symboly/s-lupa.jpg", "Kontrola"),
-    (42.7, 76.8, "/obrazky/kyano/symboly/s-stolek.jpg", "Schválení"),
-    (13.2, 59.8, "/novy/obrazky/s-kukacka.jpg", "Hodiny"),
-    (13.2, 25.6, "/obrazky/kyano/symboly/s-koste.jpg", "Záloha"),
+HUB_VECI = [  # side, picture, title, line
+    ("l", "lednice", "Pamatuje si za mě", "Pravidla, projekty a co se minule pokazilo, zapsané v souborech."),
+    ("l", "navody", "Má návody na opakovanou práci", "Značka, texty, nabídky, kontrola smluv. Na každou má svůj skill."),
+    ("l", "lupa", "Kontroluje se", "Než mi něco ukáže, projde to čerstvý kritik, který u práce nebyl."),
+    ("r", "stolek", "Ven nic bez mého ano", "Maily, klienti a zveřejnění čekají na kartičce ke schválení."),
+    ("r", "hodiny", "Pracuje i sám", "Ráno připraví plán dne, večer projde, co se udělalo."),
+    ("r", "trezor", "Nic neztratí", "Všechno ukládá do gitu, i s historií."),
 ]
 HUB_DL = [
     ("https://git.kubanovak.cz", "Nech to prozkoumat svou AI", "Vlož svému Claudovi jeden text. Projde to s tebou a vezme si, co se ti hodí."),
@@ -287,25 +282,23 @@ HUB_DL = [
 
 
 def build_hub():
-    uzly = "".join(f'<div class="uzel" style="left:{x}%;top:{y}%"><img src="{i}" alt="" width="400" height="400"><span>{t}</span></div>' for x, y, i, t in HUB_UZLY)
-    lines = "".join(f'<line x1="300" y1="300" x2="{x}" y2="{y}"></line>' for x, y in [(300, 95), (477, 197), (477, 403), (300, 505), (123, 403), (123, 197)])
-    umi = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in HUB_UMI)
-    dl = "".join(f'<a href="{h}"><b>{t} →</b><span>{d}</span></a>' for h, t, d in HUB_DL)
-    body = (f'<div class="hub-in"><section class="hero"><div class="mapa" role="img" aria-label="Zjednodušená mapa: uprostřed skřítek Claude, kolem šest věcí, se kterými pomáhá: paměť, návody, kontrola, schválení, hodiny a záloha.">'
-            f'<svg viewBox="0 0 600 600" aria-hidden="true"><g stroke="#e9eef7" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 5">{lines}</g></svg>'
-            f'<img class="stred" src="/obrazky/kyano/symboly/s-zongler.jpg" alt="" width="400" height="400">{uzly}</div>'
-            '<div><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
-            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p>'
-            f'<ul class="umi">{umi}</ul></div></section>'
-            f'<section class="vic"><h2>Zajímá tě víc?</h2><nav class="dl4">{dl}</nav></section>'
+    def vec(side):
+        return "".join(f'<div class="vec"><img src="/novy/obrazky/kusy/{i}.webp" alt="" loading="eager"><div><b>{t}</b><span>{d}</span></div></div>'
+                       for sd, i, t, d in HUB_VECI if sd == side)
+    dl = "".join(f'<a href="{h}"><b>{t}&nbsp;→</b><span>{d}</span></a>' for h, t, d in HUB_DL)
+    body = ('<div class="modra"><div class="wrap"><header class="hlava"><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
+            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></header>'
+            f'<section class="scena" aria-label="S čím skřítek pomáhá"><div class="strana l">{vec("l")}</div>'
+            '<div class="skritek-box"><img class="skritek" src="/novy/obrazky/kusy/skritek-kniha.webp" alt="Papírový skřítek Claude s čepicí přes oči čte knihu."></div>'
+            f'<div class="strana r">{vec("r")}</div></section></div></div>'
+            f'<div class="wrap"><section class="vic"><h2>Zajímá tě víc?</h2><nav class="dl4">{dl}</nav></section>'
             '<footer class="hpata"><a href="https://kubanovak.cz">kubanovak.cz</a>'
             '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
             '<span>Design makes everything possible and creativity can change the world.</span></footer></div>')
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Šest věcí, se kterými pomáhá, a kam dál: pro tvou AI, technický popis, pohádka, GitHub.",
-               "hub", body, "/obrazky/kyano/symboly/s-zongler.jpg")
+               "hub", body, "/novy/obrazky/kusy/skritek-kniha.webp")
     out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">' + HUB_CSS)
-    out = out.replace("<body class=\"hub\">", "<body class=\"hub\" style=\"margin:0\">")
     (NOVY / "index.html").write_text(out, encoding="utf-8")
 
 
