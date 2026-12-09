@@ -251,18 +251,20 @@ HUB_CSS = """<style>
 .vec span{display:block;font-size:14.5px;line-height:1.45;color:var(--pale);margin-top:2px}
 .skritek{display:block;height:clamp(200px,42vh,400px);width:auto}
 .vic{padding-top:clamp(18px,3vh,28px)}
-.vic h2{margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.vic h2{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0}
 .dl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .dl4 a{display:block;border-top:1px solid var(--ink);padding-top:12px}
 .dl4 b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
 .dl4 span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
 .hpata{margin-top:clamp(18px,3vh,28px);padding:14px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--ink3)}
 .hub .hpata a{color:var(--ink3)}
+.vec span{text-wrap:pretty}.vec>div{max-width:21em}
+@media(min-width:900px) and (max-height:760px){.skritek{height:36vh}.vec img{height:9vh}.scena{padding:14px 0 20px}.hlava{padding-top:24px}}
 @media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.vec span{font-size:14px}.dl4 b{font-size:16.5px}}
 @media(max-width:899px){.dl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}}
-@media(max-width:899px){.scena{grid-template-columns:1fr 1fr;gap:18px 28px}.skritek-box{grid-column:1/-1;grid-row:1;justify-self:center}.skritek{height:clamp(170px,30vh,260px)}
+@media(max-width:899px){.scena{grid-template-columns:1fr 1fr;gap:18px 28px;padding-top:12px}.skritek-box{grid-column:1/-1;grid-row:1;justify-self:center}.skritek{height:clamp(170px,30vh,260px)}
  .strana{gap:18px}.strana.l .vec{flex-direction:row;text-align:left}.vec img{width:72px;height:64px;max-width:none}}
-@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:150px}.vec{gap:14px}.vec img{width:58px;height:52px}.dl4{grid-template-columns:1fr;gap:16px}}
+@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:170px}.vec{gap:14px}.vec img{width:58px;height:52px}.dl4{grid-template-columns:1fr;gap:16px}}
 </style>"""
 
 HUB_VECI = [  # side, picture, title, line
