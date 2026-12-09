@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Builds the preview of the new skritek.kubanovak.cz in /novy/ (next to the live page, which stays untouched).
+
+  novy/index.html          hub: intro with an illustration and three paragraphs, three story tiles
+  novy/skritek/index.html  the elf tale as full-screen chapters; text and "doopravdy" side come from zdroj/dum.html
+  novy/robot/index.html    robot on the sandbox: draft text (sharing and the whole), 1-bit + one pink metro line
+  novy/delfin/index.html   dolphin: direction preview (gyotaku), story in preparation
+  novy/varianty/index.html three ways to bring in the technical version, the built one and two sketches
+
+Run: python3 novy/build_novy.py (from the repo root or anywhere). Pages are noindex until Kuba switches them live."""
+import html as H
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NOVY = ROOT / "novy"
+src = (ROOT / "zdroj" / "dum.html").read_text(encoding="utf-8")
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+         'family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600'
+         '&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&display=swap">')
+BAR = ('<header class="bar"><a href="https://kubanovak.cz">kubanovak.cz</a>'
+       '<a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></header>')
+FOOT = ('<footer class="pata"><span><a href="https://git.kubanovak.cz">git.kubanovak.cz</a> · <a href="https://git.kubanovak.cz/zpetna-vazba/">Zpětná vazba</a></span>'
+        '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
+        '<q class="motto">Design makes everything possible and creativity can change the world.</q><a href="https://kubanovak.cz">kubanovak.cz</a></footer>')
+
+
+def page(title, desc, body_class, body, thumb):
+    return f"""<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>{H.escape(title)}</title>
+<meta name="description" content="{H.escape(desc)}">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:image" content="https://skritek.kubanovak.cz{thumb}">
+{FONTS}
+<link rel="stylesheet" href="/novy/kniha.css">
+</head><body class="{body_class}">
+{body}
+</body></html>
+"""
+
+
+# ---------- elf tale from the shared source ----------
+def main_of(view):
+    return re.search(rf'<main id="{view}" data-view[^>]*>(.*?)</main>', src, re.S).group(1)
+
+
+tale = main_of("skritci")
+tech = main_of("technicky")
+tale = re.sub(r'<section class="band-map".*?</section>', "", tale, flags=re.S)
+tale_body, _, tale_end = tale.partition("<h2>Co je co</h2>")
+chapters = []
+for m in re.finditer(r'<h2 id="(s\d)"><span class="kap">(.*?)</span>(.*?)</h2>(.*?)(?=<h2 id="s\d"|$)', tale_body, re.S):
+    sid, kap, title, rest = m.groups()
+    imgs = re.findall(r'<img src="obrazky/([^"]+)" alt="([^"]*)"', rest)
+    paras = re.sub(r"<figure>.*?</figure>", "", rest, flags=re.S).strip()
+    chapters.append(dict(id=sid, kap=kap, title=title, imgs=imgs, html=paras))
+assert len(chapters) == 7, len(chapters)
+
+techs = {}
+for sec in re.findall(r'<section class="tk">.*?</section>', tech, re.S):
+    m = re.search(r'<h2 id="t(\d)"><span class="kap">(.*?)</span>(.*?)</h2>', sec)
+    if not m:
+        continue
+    n, kap, title = m.groups()
+    mob = re.search(r'<ol class="mob"[^>]*>(.*?)</ol>', sec, re.S)
+    txt = re.search(r'<div class="tk-text">(.*?)</div>\s*</section>', sec, re.S)
+    techs["s" + n] = dict(title=title, steps=mob.group(1) if mob else "", text=txt.group(1).strip() if txt else "")
+
+# picture per chapter: first one, except the evening (the chronicler carries the chapter)
+PICK = {"s7": "kyano/k2-kronikar.jpg"}
+
+five = re.search(r"<ol>(.*?)</ol>", tale_end, re.S).group(1)
+
+
+def tech_block(sid, full_href):
+    t = techs.get(sid)
+    if not t:
+        return ""
+    return (f'<div class="tech"><span class="kap">Doopravdy</span><h2 tabindex="-1">{t["title"]}</h2>'
+            f'<ol class="kroky">{t["steps"]}</ol>{t["text"]}'
+            f'<p class="vic"><a href="{full_href}">Celý technický popis s diagramem →</a></p></div>')
+
+
+def bar_html(pages, home="/novy/", has_tech=True):
+    dots = "".join(f'<button type="button" aria-label="{H.escape(p)}"></button>' for p in pages)
+    switch = ('<div class="prepinac" role="group" aria-label="Způsob čtení">'
+              '<button type="button" data-rezim="pohadka" aria-pressed="true">Pohádka</button>'
+              '<button type="button" data-rezim="doopravdy" aria-pressed="false" title="Klávesa T">Doopravdy</button></div>') if has_tech else ""
+    return (f'<nav class="lista" aria-label="Listování"><a class="lista-domu" href="{home}">← Tři pohádky</a>'
+            f'<span class="lista-nazev" aria-live="polite"></span><div class="tecky">{dots}</div>{switch}'
+            '<button type="button" class="lista-zpet" aria-label="Předchozí stránka">←</button>'
+            '<button type="button" class="lista-dal" aria-label="Další stránka">→</button></nav>')
+
+
+def spread(pid, i, name, img, alt, inner, cls=""):
+    side = " vpravo" if i % 2 else ""
+    lazy = ' loading="lazy"' if i > 1 else ""
+    return (f'<section class="list{side}{cls}" id="{pid}" data-nazev="{H.escape(name)}" aria-label="{H.escape(name)}">'
+            f'<div class="strana-obr"><img src="{img}" alt="{H.escape(alt)}" width="1200" height="800"{lazy}></div>'
+            f'<div class="strana-text"><div class="text-in">{inner}</div></div></section>')
+
+
+NAVOD = ('<p class="navod">Listuj kolečkem, šipkami <kbd>←</kbd> <kbd>→</kbd> nebo klikem na obrázek. '
+         'Přepínač <b>Doopravdy</b> dole (klávesa <kbd>T</kbd>) otočí každou kapitolu na to, jak to funguje ve skutečnosti.</p>')
+
+
+def build_skritek():
+    names, spreads = [], []
+    toc = "".join(f'<li><a href="#{c["id"]}" data-skok="{c["id"]}"><b>{c["kap"]}</b><span>{c["title"]}</span></a></li>' for c in chapters)
+    names.append("Dům se skřítky")
+    spreads.append(spread("obalka", 0, "Dům se skřítky", "/obrazky/kyano/mapa-dum.jpg",
+        "Kyanotypie: uprostřed skřítek Claude u police s knihami a krabicemi, od něj vedou nitě k věcem v domě.",
+        '<span class="kap">Pohádka 1 ze 3 · 8 min</span><h1 tabindex="-1">Dům se skřítky</h1>'
+        '<p>Pohádka o skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj. '
+        'Popisuje osobní pracovní systém designéra a stratéga Kuby, postavený na Claude Code. Drobným písmem v závorkách je vždycky, co která věc znamená doopravdy.</p>'
+        f'<ol class="obsah">{toc}<li><a href="#konec" data-skok="konec"><b>Na konec</b><span>Co je co</span></a></li></ol>{NAVOD}', " obalka"))
+    for i, c in enumerate(chapters, start=1):
+        img = PICK.get(c["id"]) or c["imgs"][0][0]
+        alt = next((a for f, a in c["imgs"] if f == img), c["imgs"][0][1])
+        name = f'{c["kap"]} · {c["title"]}'
+        names.append(name)
+        inner = (f'<div class="tale"><span class="kap">{c["kap"]}</span><h2 tabindex="-1">{c["title"]}</h2>{c["html"]}</div>'
+                 + tech_block(c["id"], f'/technicky/#t{c["id"][1]}'))
+        spreads.append(spread(c["id"], i, name, f"/obrazky/{img}", alt, inner, " ma-tech"))
+    names.append("Co je co")
+    spreads.append(spread("konec", len(chapters) + 1, "Co je co", "/obrazky/kyano/k3-noc.jpg",
+        "Dobrou noc: dům spí a drobní skřítci ještě tiše dokončují noční práci.",
+        '<span class="kap">Na konec</span><h2 tabindex="-1">Co je co</h2><p>Pět věcí, které si z pohádky odnést:</p>'
+        f'<ol class="body5">{five}</ol>'
+        '<p>Kopie knihovny a krabice na dům je sdílená ke čtení a každý pátek se obnoví. Jak si ji vzít k sobě, vypráví <a href="/novy/robot/">Robot na pískovišti</a>.</p>'
+        '<p><a class="cta" href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></p>'
+        '<p class="dalsi"><a href="/technicky/">Celá tabulka a diagramy: technický popis</a><a href="/novy/">Tři pohádky</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
+    body = f'{bar_html(names)}<main class="kniha">{"".join(spreads)}</main><script src="/novy/kniha.js"></script>'
+    out = page("Dům se skřítky · Skřítek Claude", "Pohádka v kyanotypii o skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj: osobní pracovní systém designéra na Claude Code. Každou kapitolu jde otočit na to, jak to funguje doopravdy.",
+               "t-skritek", body, "/obrazky/kyano/mapa-dum.jpg")
+    (NOVY / "skritek").mkdir(exist_ok=True)
+    (NOVY / "skritek" / "index.html").write_text(out, encoding="utf-8")
+
+
+# ---------- robot on the sandbox (draft, Kuba's metaphor 9. 12. 2026) ----------
+ROBOT = [
+    ("k1", "Kapitola 1", "Kubovo pískoviště", "r1",
+     "Kubovo pískoviště: hotový hrad s věžemi, most, tunel a silnička, vedle otevřená bedna s nářadím. Robot Claude poplácává věž lopatkou.",
+     ["Kuba má za domem <strong>pískoviště</strong><span class=\"co\"> (repo kuba-claude se systémem)</span>. Prázdné není. Stojí v něm hrad s věžemi, most, tunel a silnička, a vedle otevřená bedna s lopatkami, hráběmi a formičkami.",
+      "Staví v něm každý den s <strong>robotem Claudem</strong><span class=\"co\"> (Claude Code)</span>. Robot je rychlý a šikovný, ale sám od sebe neví, kde co je. Pískoviště mu to řekne: kudy vede silnička, která formička je na věže a co se minule sesypalo.",
+      "Hrad sám nic neumí. Bedna sama taky ne. Dohromady je to místo, kde se dobře staví: formičky sedí na hrad, silnička vede k mostu a robot ví, kam sáhnout."],
+     ("Celé repo, ne jednotlivé kusy",
+      ["<code>kuba-claude</code> je jedno repo: pravidla (<code>CLAUDE.md</code>), paměť (<code>memory/</code>), know-how se zdrojem a jistotou (<code>knowledge/</code>), postupy, skilly (<code>.claude/skills/</code>), skripty a hooky.",
+       "Síla je ve spojení: skill odkazuje na know-how, pravidla říkají, kdy který skill, hooky hlídají, že Claude čte a zapisuje. Skill se dá vzít i samotný. Nejvíc ale umí spolu s knihovnou a pravidly."])),
+    ("k2", "Kapitola 2", "Postav si vlastní", "r2",
+     "Dvě zahrady za plotem. Robot nese kbelík přes plot a v prázdném pískovišti souseda se objevuje kopie celého hradu.",
+     ["Přes plot se nakloní soused. „To je pěkný hrad. Taky bych chtěl takové pískoviště.“",
+      "„Tak si postav vlastní,“ řekne Kuba. „Klidně začni mým. Naklonuj si ho k sobě na zahradu celé, jak zrovna stojí. Nebo začni od písku a půjč si jen lopatky a formičky.“",
+      "Soused chce všechno. Robot mu přenese <strong>kopii</strong><span class=\"co\"> (očištěná kopie repa na GitHubu)</span>: hrad, most, silničku i bednu s nářadím. Jen Kubovy soukromé krabice zůstanou doma<span class=\"co\"> (klienti, osobní věci a peníze v kopii nejsou)</span>."],
+     ("Očištěná kopie",
+      ["Kopie se jmenuje <code>kuba-claude_shared</code>. Staví ji skript z originálu a vynechá soukromé věci, klienty a cokoli citlivého.",
+       "Na <a href=\"https://git.kubanovak.cz\">git.kubanovak.cz</a> je text, který vložíš svému Claudovi. Ten si kopii přečte, projde s tebou bezpečnost, ukáže, co se ti hodí, a teprve s tvým ano něco nastaví. Klonovat celé nemusíš."])),
+    ("k3", "Kapitola 3", "Přestav si ho", "r3",
+     "Robot boří jednu věž hradu lopatkou a vedle roste nová. Kolečko veze nové hračky, stará rozbitá hračka leží v koši.",
+     ["Teď je to sousedovo pískoviště. Může si ho <strong>jakkoliv přestavět</strong><span class=\"co\"> (je to tvoje repo)</span>.",
+      "Hraje si a boří. Věž, která se nehodí, shodí a postaví jinou. Nosí si svoje hračky a vyhazuje ty staré<span class=\"co\"> (smaž skilly, které nepotřebuješ, přidej vlastní)</span>.",
+      "Sousedův robot se zatím učí, jak se staví u souseda. Ne u Kuby<span class=\"co\"> (paměť a pravidla se přepíšou na tebe)</span>."],
+     ("Tvoje repo, tvoje pravidla",
+      ["Kopie je výchozí bod, ne návod k doslovnému opsání. <code>CLAUDE.md</code> přepiš na sebe, <code>memory/</code> se vyplní o tobě, skilly a postupy si nech jen ty, které děláš.",
+       "Claude ti s přestavbou pomůže: zeptá se, co děláš, a navrhne, co nechat, co smazat a co přidat."])),
+    ("k4", "Kapitola 4", "Šáhni si pro novinky", "r4",
+     "Robot stojí na stoličce, kouká přes plot do Kubova pískoviště a bere si kopii nového jeřábku. Původní jeřábek zůstává na místě.",
+     ["Kuba staví dál. Skoro každý týden přibude v jeho pískovišti něco nového: jeřábek, lepší formička, nová cestička.",
+      "Soused může <strong>kdykoliv kouknout přes plot</strong><span class=\"co\"> (kopie se obnovuje každý pátek)</span>, jak Kubovo pískoviště zrovna vypadá a co má za nové hračky. Okoukává stavby a půjčuje si lopatky a hračky. Co se mu líbí, si přenese k sobě. Co ne, nechá být.",
+      "Kubův jeřábek přitom zůstane u Kuby. Soused si bere kopii a jeho vlastní stavba se nesesype<span class=\"co\"> (novinky se přidají, tvoje změny zůstanou)</span>."],
+     ("Novinky bez přepsání",
+      ["Sdílená kopie se obnovuje každý pátek, a mimo pátek, když přibude něco, co za to stojí. Co je nového, stojí v jejím přehledu změn.",
+       "Stačí svému Claudovi říct, ať se podívá, co je nového v Kubově kopii. Vybere s tebou, co si vzít, a tvoje úpravy nepřepíše."])),
+    ("k5", "Kapitola 5", "Mně nic nerozbiješ", "r5",
+     "Večer z výšky: ulice s několika pískovišti, v každém jiná stavba, vlevo původní pískoviště s hradem. Všechna spojuje jedna růžová linka.",
+     ["„A co když ti něco rozbiju?“ ptá se soused.",
+      "„Neboj,“ řekne Kuba. „Mně nic neukradneš, ani nerozbiješ. Bouráš svoje. Moje zůstane, jak je.“",
+      "Večer je na ulici pískovišť víc. V jednom přístav, v dalším závodní dráha, ve třetím pyramida. Každé vypadá jinak a každý robot staví po svém.",
+      "Některá začala Kubovým hradem. Jiná jen jeho lopatkou."],
+     ("Originál zůstává",
+      ["Kopie je ke čtení: co změníš, zůstane u tebe. Kubův originál nezměníš, měníš jen svou kopii.",
+       "Soukromé věci v kopii nejsou vůbec, takže je ani nejde odnést. Kdo si postaví vlastní, může se kdykoli vrátit pro další novinky."])),
+]
+
+
+def build_robot():
+    names, spreads = ["Robot na pískovišti"], []
+    toc = "".join(f'<li><a href="#{k}" data-skok="{k}"><b>{kap}</b><span>{t}</span></a></li>' for k, kap, t, *_ in ROBOT)
+    spreads.append(spread("obalka", 0, "Robot na pískovišti", "/novy/obrazky/robot/r2-1bit.png",
+        "Dvě zahrady za plotem a robot, který přenáší kopii celého pískoviště k sousedovi.",
+        '<span class="stitek">Rozpracované: text a ilustrace k debatě</span>'
+        '<span class="kap">Pohádka 3 ze 3 · 3 min</span><h1 tabindex="-1">Robot na pískovišti</h1>'
+        '<p>Pohádka o sdílené kopii Kubova systému. Postav si vlastní pískoviště: vezmi si Kubovo celé, nebo okoukej jeho stavby a půjč si lopatky a hračky. Přestav si ho po svém a vracej se pro novinky.</p>'
+        f'<ol class="obsah">{toc}<li><a href="#konec" data-skok="konec"><b>Na konec</b><span>Vyzkoušej to</span></a></li></ol>{NAVOD}'))
+    for i, (k, kap, title, img, alt, paras, (ttitle, tparas)) in enumerate(ROBOT, start=1):
+        names.append(f"{kap} · {title}")
+        inner = (f'<div class="tale"><span class="kap">{kap}</span><h2 tabindex="-1">{title}</h2>' + "".join(f"<p>{p}</p>" for p in paras) + "</div>"
+                 f'<div class="tech"><span class="kap">Doopravdy</span><h2 tabindex="-1">{ttitle}</h2>' + "".join(f"<p>{p}</p>" for p in tparas) + "</div>")
+        spreads.append(spread(k, i, f"{kap} · {title}", f"/novy/obrazky/robot/{img}-1bit.png", alt, inner, " ma-tech"))
+    names.append("Vyzkoušej to")
+    spreads.append(spread("konec", len(ROBOT) + 1, "Vyzkoušej to", "/novy/obrazky/robot/r1-1bit.png",
+        "Kubovo pískoviště s hradem a bednou nářadí.",
+        '<span class="kap">Na konec</span><h2 tabindex="-1">Tvoje pískoviště</h2>'
+        '<p>Na git.kubanovak.cz je text, který vložíš svému Claudovi. Projde s tebou bezpečnost, ukáže, co se ti z Kubova pískoviště hodí, a nastaví jen to, co odsouhlasíš.</p>'
+        '<p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>'
+        '<p class="dalsi"><a href="/novy/skritek/">Jak to funguje uvnitř: Dům se skřítky</a><a href="/novy/">Tři pohádky</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
+    body = f'{bar_html(names)}<main class="kniha">{"".join(spreads)}</main><script src="/novy/kniha.js"></script>'
+    out = page("Robot na pískovišti · Skřítek Claude", "Pohádka v 1bit pixelu o sdílené kopii osobního systému na Claude Code: postav si vlastní pískoviště, půjč si, co se hodí, a vracej se pro novinky.",
+               "t-robot", body, "/novy/obrazky/robot/r2-1bit.png")
+    (NOVY / "robot").mkdir(exist_ok=True)
+    (NOVY / "robot" / "index.html").write_text(out, encoding="utf-8")
+
+
+def build_delfin():
+    body = (BAR + '<main class="roz"><section class="uvod"><div class="delfin-obr">'
+            '<img class="velky" src="/novy/obrazky/delfin/d1.jpg" alt="Gyotaku: otisk delfína tuší, k němu červeně orazítkované ústí řeky, městečko s majákem a papírové lodičky s dopisy, které plují po řece." width="1200" height="800">'
+            '<img src="/novy/obrazky/delfin/gyotaku.jpg" alt="Gyotaku: otisk delfína tuší na ručním papíře, kolem červené vlnky, kompas a městečko." width="1200" height="800" loading="lazy">'
+            '<img src="/novy/obrazky/delfin/d2.jpg" alt="Gyotaku: delfín ve skoku, pod ním červeně orazítkované věci, které roztřídil: mušle, láhev se vzkazem, bedýnka, lano." width="1200" height="800" loading="lazy">'
+            '</div><div><span class="stitek">Připravujeme</span><h1>Delfín u ústí řeky</h1>'
+            '<p>Pohádka 2 ze 3. Delfín Claude žije v moři kousek od městečka, tam kde do něj ústí řeka. Řeka mu každý den přinese, co lidé ve městě poslali: dopisy, poznámky, nápady. Delfín to roztřídí, zapamatuje si příliv a odliv a večer všechno uloží.</p>'
+            '<p>Bude o tom, jak do systému každý den teče práce a co se s ní stane. Text ještě píšeme.</p>'
+            '<p>Ilustrace zkoušíme jako gyotaku: otisk ryby natřené tuší, jak si úlovky zapisovali japonští rybáři, a k tomu červená razítka.</p>'
+            '<p class="dalsi"><a href="/novy/">← Tři pohádky</a><a href="/novy/skritek/">Číst Dům se skřítky</a></p></div></section></main>' + FOOT)
+    out = page("Delfín u ústí řeky · připravujeme", "Druhá ze tří pohádek o osobním systému na Claude Code: delfín u ústí řeky a práce, která do domu každý den teče. Připravujeme, směr ilustrací gyotaku.",
+               "t-delfin", body, "/novy/obrazky/delfin/d1.jpg")
+    (NOVY / "delfin").mkdir(exist_ok=True)
+    (NOVY / "delfin" / "index.html").write_text(out, encoding="utf-8")
+
+
+def build_hub():
+    tiles = [
+        ("/novy/skritek/", "t-skritek", "/obrazky/kyano/p1-dum.jpg", "Kubův dům plný krabic na policích, skřítek Claude s papírky a Kuba s hrnkem, kyanotypie.",
+         "Skřítek", "Jak dům funguje uvnitř: skřítek, který každé ráno všechno zapomene, a papírky, které si pamatují za něj.", "Číst", "8 min"),
+        ("/novy/delfin/", "t-delfin", "/novy/obrazky/delfin/d1.jpg", "Otisk delfína tuší a červená razítka: ústí řeky, městečko s majákem, papírové lodičky.",
+         "Delfín", "Jak do domu každý den teče práce: delfín u ústí řeky třídí, co mu řeka přinese.", "Připravujeme", "brzy"),
+        ("/novy/robot/", "t-robot", "/novy/obrazky/robot/r2-1bit.png", "1bit pixel: robot přenáší kopii celého pískoviště přes plot k sousedovi, po zahradách vede růžová linka.",
+         "Robot na pískovišti", "Jak si to vzít k sobě: postav si vlastní pískoviště, okoukávej Kubovy stavby a půjčuj si lopatky a hračky.", "Náhled", "rozpracované"),
+    ]
+    tl = "".join(f'<a class="dl {c}" href="{h}"><div class="dl-obr"><img src="{i}" alt="{H.escape(a)}" width="1200" height="800" loading="lazy"></div>'
+                 f'<div class="dl-txt"><h2>{n}</h2><p>{d}</p><p class="dl-stav"><span>{s} →</span><span>{m}</span></p></div></a>' for h, c, i, a, n, d, s, m in tiles)
+    body = (BAR + '<main class="roz"><section class="uvod"><div class="uvod-obr" aria-hidden="true">'
+            '<div class="t-skritek"><img src="/obrazky/kyano/k1-dilna.jpg" alt="" style="object-position:50% 62%"></div>'
+            '<div><img src="/novy/obrazky/delfin/d2.jpg" alt="" style="object-position:50% 34%"></div>'
+            '<div><img src="/novy/obrazky/robot/r1-1bit.png" alt="" style="object-position:50% 45%"></div></div>'
+            '<div><h1>Skřítek, delfín a robot</h1>'
+            '<p>Designér a stratég Kuba si postavil pracovní systém na Claude Code. Jsou to obyčejné složky s pravidly, pamětí a návody, ze kterých si Claude každé ráno přečte, kdo je Kuba a jak se u něj pracuje.</p>'
+            '<p>Technicky se to popsat dá, ale líp to jde obrazem. Proto tři pohádky, každá ukazuje jinou stránku stejného systému a každá je nakreslená jinak.</p>'
+            '<p>Vyber si jednu. U každé kapitoly jde stránku otočit na to, jak to je doopravdy.</p>'
+            f'</div></section><div class="dlazdice">{tl}</div>'
+            '<div class="roz-pod"><span>Bez pohádky: <a href="/technicky/">technický popis s diagramy</a> (6 min).</span>'
+            '<span>Chceš to taky? <a href="https://git.kubanovak.cz">git.kubanovak.cz</a></span></div></main>' + FOOT)
+    out = page("Skřítek, delfín a robot · tři pohádky o systému na Claude Code",
+               "Tři ilustrované pohádky o osobním pracovním systému designéra na Claude Code: skřítek (jak dům funguje uvnitř), delfín (jak do něj teče práce) a robot na pískovišti (jak si to vzít k sobě).",
+               "t-rozcestnik", body, "/novy/obrazky/robot/r2-1bit.png")
+    (NOVY / "index.html").write_text(out, encoding="utf-8")
+
+
+def build_varianty():
+    c = chapters[1]
+    first = re.findall(r"<p>(.*?)</p>", c["html"], re.S)
+    t = techs[c["id"]]
+    tech_p = re.findall(r"<p>(.*?)</p>", t["text"], re.S)[0]
+    gloss = re.findall(r'<strong>(.*?)</strong><span class="co"> \((.*?)\)</span>', c["html"])
+    plain = re.sub(r'<span class="co">.*?</span>', "", first[1])
+    body = (BAR + '<main class="roz var"><h1 style="font:600 40px/1.1 var(--serif);margin:10px 0 8px">Technická verze: tři cesty</h1>'
+            '<p style="max-width:40em;color:var(--ink2)">Pracovní stránka pro Kubu. Postavená je varianta A, ostatní jsou skici na stejné kapitole (Kapitola 1, Ráno cinkne zvoneček).</p>'
+            '<div class="var-g">'
+            '<article><h2>A · Otoč stránku: Doopravdy <em>postaveno, můj tip</em></h2>'
+            f'<div class="mock"><div class="mk-l"><img src="/obrazky/kyano/p2-rano.jpg" alt=""></div><div class="mk-r"><div class="mk-sw"><span>Pohádka</span><span class="on">Doopravdy</span></div><b>{t["title"]}</b><p>{tech_p[:260]}…</p></div></div>'
+            '<p>Přepínač v liště (klávesa T) otočí textovou stránku každé kapitoly na technický popis téže kapitoly; obrázek zůstane. Volba platí pro celé čtení. Proč: technika je u příběhu, který ji vysvětluje, a nikdo nemusí volit předem.</p>'
+            '<p><a href="/novy/skritek/?rezim=doopravdy#s2">Vyzkoušet na kapitole →</a></p></article>'
+            '<article><h2>B · Čtvrtá dlaždice: Bez pohádky</h2>'
+            '<div class="mock mk-tiles"><div><i style="background:#173f7d"></i>Skřítek</div><div><i style="background:#ece5d6"></i>Delfín</div><div><i style="background:#f4efe4;box-shadow:inset 0 -3px 0 #ec1e79"></i>Robot</div><div class="t"><i style="background:#fff;box-shadow:inset 0 0 0 1px #ccc"></i>Bez pohádky<br><small>diagramy, 6 min</small></div></div>'
+            '<p>Technický popis jako samostatná cesta vedle tří pohádek (dnešní /technicky/). Proč ne jako hlavní: odděluje čtenáře na dva tábory a technika ztratí obraz, který ji vysvětluje. Na rozcestníku je teď jako řádek pod dlaždicemi.</p></article>'
+            '<article><h2>C · Poznámky na okraji</h2>'
+            f'<div class="mock mk-okraj"><div class="mk-tx"><p>{plain}</p></div><ol>' + "".join(f"<li><b>{a}</b> {b}</li>" for a, b in gloss[:2]) + '</ol></div>'
+            '<p>Text pohádky bez závorek, vysvětlivky jako číslované poznámky na okraji (na telefonu pod odstavcem). Proč ne: na půlce obrazovky vedle obrázku není pro okraj místo a pohádka by se četla jako učebnice.</p></article>'
+            '</div><p class="dalsi"><a href="/novy/">← Tři pohádky</a></p></main>'
+            '<style>.var-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.var article{background:var(--strana);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:18px}'
+            '.var h2{font:600 19px/1.25 var(--sans);margin:0 0 14px}.var h2 em{display:block;width:fit-content;margin-top:6px;font:500 12px var(--sans);font-style:normal;background:#191917;color:#fff;padding:3px 7px;border-radius:3px}'
+            '.var article>p{font:400 15px/1.55 var(--sans);color:var(--ink2)}.mock{border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line);font:400 11px/1.45 var(--sans);height:220px;margin-bottom:14px;background:#fbfaf6;color:#13213b}'
+            '.mock:not(.mk-tiles):not(.mk-okraj){display:grid;grid-template-columns:1fr 1fr}.mk-l{background:#173f7d;display:grid;place-items:center;padding:8px}.mk-r{padding:12px;overflow:hidden}.mk-r b{display:block;font-size:13px;margin:8px 0 6px}.mk-r p{margin:0}'
+            '.mk-sw{display:inline-flex;background:#e6e8ee;border-radius:99px;padding:2px}.mk-sw span{padding:3px 8px;border-radius:99px;color:#4a5670}.mk-sw .on{background:#fff;color:#13213b}'
+            '.mk-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.mk-tiles div{font:500 12px/1.3 var(--sans);display:flex;flex-direction:column;gap:5px}.mk-tiles i{display:block;flex:1;border-radius:3px}.mk-tiles small{color:#666;font-weight:400}'
+            '.mk-okraj{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;padding:12px;font-family:Literata,serif;font-size:12px}.mk-okraj ol{margin:0;padding-left:16px;font:400 10.5px/1.4 var(--sans);color:#4a5670;border-left:1px solid #dfe3ea}.mk-okraj b{color:#13213b}'
+            '@media(max-width:899px){.var-g{grid-template-columns:1fr}}</style>' + FOOT)
+    out = page("Technická verze: tři cesty · pracovní", "Pracovní stránka: tři způsoby, jak zapojit technickou verzi do pohádek.", "t-rozcestnik", body, "/obrazky/kyano/p2-rano.jpg")
+    (NOVY / "varianty").mkdir(exist_ok=True)
+    (NOVY / "varianty" / "index.html").write_text(out, encoding="utf-8")
+
+
+build_skritek(); build_robot(); build_delfin(); build_hub(); build_varianty()
+print("novy/: index, skritek, robot, delfin, varianty")
