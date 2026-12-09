@@ -17,8 +17,8 @@ NOVY = ROOT / "novy"
 src = (ROOT / "zdroj" / "dum.html").read_text(encoding="utf-8")
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-         'family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,400..600,100'
-         '&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">')
+         'family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700'
+         '&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">')
 BAR = ('<header class="bar"><a href="https://kubanovak.cz">kubanovak.cz</a>'
        '<a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></header>')
 FOOT = ('<footer class="pata"><span><a href="https://git.kubanovak.cz">git.kubanovak.cz</a> · <a href="https://git.kubanovak.cz/zpetna-vazba/">Zpětná vazba</a></span>'
@@ -444,17 +444,17 @@ def build_typo():
     c = chapters[1]
     txt = c["html"]
     pairs = [
-        ("A · Alegreya (můj tip, postaveno u skřítka)", "Alegreya", "Alegreya", "Alegreya Sans", "Kaligrafický, ale klidný knižní serif s měkkými tvary. Dobře čte s háčky a čárkami a pohádce dá teplo bez dětské hravosti."),
-        ("B · Fraunces + Source Serif 4 (postaveno u delfína)", "Fraunces", "Source Serif 4", "IBM Plex Sans", "Měkký Fraunces v nadpisu, střízlivý Source Serif v textu. Víc současné, papírové."),
-        ("C · Lora + Inter", "Lora", "Lora", "Inter", "Lora je kulatá a čitelná na obrazovce, vysvětlivky v Inter navazují na rozcestník. Nejbezpečnější, ale nejméně charakteru."),
+        ("A · Alegreya", "Alegreya", "Alegreya", "Alegreya Sans", "Kaligrafický, ale klidný knižní serif s měkkými tvary. Dobře čte s háčky a čárkami a pohádce dá teplo bez dětské hravosti."),
+        ("B · Fraunces + Source Serif 4", "Fraunces", "Source Serif 4", "IBM Plex Sans", "Měkký Fraunces v nadpisu, střízlivý Source Serif v textu. Víc současné, papírové."),
+        ("C · Lora + Inter (vybráno, postaveno ve všech třech)", "Lora", "Lora", "Inter", "Lora je kulatá a čitelná na obrazovce, vysvětlivky v Inter navazují na rozcestník. Nejbezpečnější, ale nejméně charakteru."),
     ]
     cols = "".join(f'<article><h2 style="font:600 15px/1.3 Inter,sans-serif;margin:0 0 6px">{t}</h2><p style="font:400 13.5px/1.45 Inter,sans-serif;color:#555;margin:0 0 16px">{d}</p>'
                    f'<div class="ukazka" style="--h:\'{h}\';--b:\'{b}\';--g:\'{g}\'"><span class="kap">{c["kap"]}</span><h3>{c["title"]}</h3>{txt}</div></article>' for t, h, b, g, d in pairs)
     body = ('<main style="max-width:1280px;margin:0 auto;padding:40px max(4vw,18px);font-family:Inter,sans-serif;color:#111">'
             '<h1 style="font:700 40px/1 Inter,sans-serif;letter-spacing:-.04em;margin:0 0 8px">Písmo pohádek: tři dvojice</h1>'
-            '<p style="color:#555;margin:0 0 28px">Pracovní stránka. Stejná kapitola ve třech dvojicích písem. Robot má nadpisy v IBM Plex Mono a text v Alegreya Sans.</p>'
+            '<p style="color:#555;margin:0 0 28px">Pracovní stránka. Stejná kapitola ve třech dvojicích písem. Kuba vybral C: Lora v textu všech tří pohádek, vysvětlivky v Inter, robot má nadpisy v IBM Plex Mono.</p>'
             f'<div class="typo-g">{cols}</div><p style="margin-top:28px"><a href="/novy/skritek/">Skřítek</a> · <a href="/novy/delfin/">Delfín</a> · <a href="/novy/robot/">Robot</a></p></main>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500;700&display=swap">'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600&family=Fraunces:opsz,wght,SOFT@9..144,400..600,100&family=Source+Serif+4:opsz,wght@8..60,400&family=Lora:wght@400;600&family=Inter:wght@400;500;700&display=swap">'
             '<style>.typo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.ukazka{background:#fbfaf6;border:1px solid #e6e6e6;border-radius:10px;padding:22px}'
             '.ukazka h3{font:600 30px/1.1 var(--h),serif;margin:4px 0 14px;font-variation-settings:"SOFT" 100}.ukazka p{font:400 18px/1.55 var(--b),serif;margin:0 0 .8em}'
             '.ukazka .co{font:400 .8em/1.4 var(--g),sans-serif;color:#666}.ukazka .kap{font:500 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}'

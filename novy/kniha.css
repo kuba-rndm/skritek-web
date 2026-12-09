@@ -13,9 +13,9 @@ body { --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", 
   --paper: #f6f3ec; --ink: #191917; --ink2: #5d5a52; --line: #dcd6c8; --accent: #191917; --obr: #f6f3ec; --strana: #fbfaf6 }
 
 /* worlds */
-.t-skritek { --serif: "Alegreya", Georgia, serif; --head: "Alegreya", Georgia, serif; --paper: #fbfaf6; --strana: #fbfaf6; --ink: #13213b; --ink2: #4a5670; --line: #dfe3ea; --accent: #173f7d; --obr: #173f7d; --obr-ink: #e9eef7 }
-.t-robot { --head: "IBM Plex Mono", ui-monospace, monospace; --paper: #f4efe4; --strana: #fbf8f1; --ink: #141414; --ink2: #55524b; --line: #d9d2c2; --accent: #ec1e79; --obr: #f4efe4; --obr-ink: #141414; --serif: "Alegreya Sans", system-ui, sans-serif }
-.t-delfin { --paper: #efe9dc; --strana: #f6f2e8; --ink: #1c1a17; --ink2: #5c564b; --line: #d8cfbd; --accent: #c8402a; --obr: #ece5d6; --obr-ink: #1c1a17; --serif: "Source Serif 4", Georgia, serif; --head: "Fraunces", Georgia, serif }
+.t-skritek { --serif: "Lora", Georgia, serif; --head: "Lora", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --paper: #fbfaf6; --strana: #fbfaf6; --ink: #13213b; --ink2: #4a5670; --line: #dfe3ea; --accent: #173f7d; --obr: #173f7d; --obr-ink: #e9eef7 }
+.t-robot { --head: "IBM Plex Mono", ui-monospace, monospace; --sans: "Inter", system-ui, sans-serif; --paper: #f4efe4; --strana: #fbf8f1; --ink: #141414; --ink2: #55524b; --line: #d9d2c2; --accent: #ec1e79; --obr: #f4efe4; --obr-ink: #141414; --serif: "Lora", Georgia, serif }
+.t-delfin { --paper: #efe9dc; --strana: #f6f2e8; --ink: #1c1a17; --ink2: #5c564b; --line: #d8cfbd; --accent: #c8402a; --obr: #ece5d6; --obr-ink: #1c1a17; --serif: "Lora", Georgia, serif; --head: "Lora", Georgia, serif; --sans: "Inter", system-ui, sans-serif }
 
 /* top bar, same as the live page and git.kubanovak.cz */
 .bar { display: flex; justify-content: space-between; gap: 16px; padding: 18px max(4vw, 16px); font: 500 15px/1.2 var(--sans) }
@@ -154,7 +154,7 @@ code { font: 400 .86em var(--mono); background: color-mix(in srgb, var(--line) 5
 .t-robot .list h1, .t-robot .list h2 { font-weight: 600; letter-spacing: -.03em }
 .t-robot .strana-obr img { image-rendering: pixelated }
 .t-robot .strana-text { border-left: 0 }
-.t-delfin .list h1, .t-delfin .list h2 { font-weight: 500; font-variation-settings: "SOFT" 100 }
+.t-delfin .list h1, .t-delfin .list h2 { font-weight: 500; font-style: italic }
 
 @media (max-width: 899px) {
   .uvod { grid-template-columns: 1fr; padding-top: 4px }
