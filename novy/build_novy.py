@@ -89,7 +89,7 @@ def bar_html(pages, home="/novy/", has_tech=True):
     switch = ('<div class="prepinac" role="group" aria-label="Způsob čtení">'
               '<button type="button" data-rezim="pohadka" aria-pressed="true">Pohádka</button>'
               '<button type="button" data-rezim="doopravdy" aria-pressed="false" title="Klávesa T">Doopravdy</button></div>') if has_tech else ""
-    return (f'<nav class="lista" aria-label="Listování"><a class="lista-domu" href="{home}">← Tři pohádky</a>'
+    return (f'<nav class="lista" aria-label="Listování"><a class="lista-domu" href="{home}">← Úvod</a>'
             f'<span class="lista-nazev" aria-live="polite"></span><div class="tecky">{dots}</div>{switch}'
             '<button type="button" class="lista-zpet" aria-label="Předchozí stránka">←</button>'
             '<button type="button" class="lista-dal" aria-label="Další stránka">→</button></nav>')
@@ -132,7 +132,7 @@ def build_skritek():
         f'<ol class="body5">{five}</ol>'
         '<p>Kopie knihovny a krabice na dům je sdílená ke čtení a každý pátek se obnoví. Jak si ji vzít k sobě, vypráví <a href="/novy/robot/">Robot na pískovišti</a>.</p>'
         '<p><a class="cta" href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></p>'
-        '<p class="dalsi"><a href="/technicky/">Celá tabulka a diagramy: technický popis</a><a href="/novy/">Tři pohádky</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
+        '<p class="dalsi"><a href="/technicky/">Celá tabulka a diagramy: technický popis</a><a href="/novy/">Úvod</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
     body = f'{bar_html(names)}<main class="kniha">{"".join(spreads)}</main><script src="/novy/kniha.js"></script>'
     out = page("Dům se skřítky · Skřítek Claude", "Pohádka v kyanotypii o skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj: osobní pracovní systém designéra na Claude Code. Každou kapitolu jde otočit na to, jak to funguje doopravdy.",
                "t-skritek", body, "/obrazky/kyano/mapa-dum.jpg")
@@ -206,7 +206,7 @@ def build_robot():
         '<span class="kap">Na konec</span><h2 tabindex="-1">Tvoje pískoviště</h2>'
         '<p>Na git.kubanovak.cz je text, který vložíš svému Claudovi. Projde s tebou bezpečnost, ukáže, co se ti z Kubova pískoviště hodí, a nastaví jen to, co odsouhlasíš.</p>'
         '<p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>'
-        '<p class="dalsi"><a href="/novy/skritek/">Jak to funguje uvnitř: Dům se skřítky</a><a href="/novy/">Tři pohádky</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
+        '<p class="dalsi"><a href="/novy/skritek/">Jak to funguje uvnitř: Dům se skřítky</a><a href="/novy/">Úvod</a></p><p class="motto-k"><q>Design makes everything possible and creativity can change the world.</q></p>'))
     body = f'{bar_html(names)}<main class="kniha">{"".join(spreads)}</main><script src="/novy/kniha.js"></script>'
     out = page("Robot na pískovišti · Skřítek Claude", "Pohádka v 1bit pixelu o sdílené kopii osobního systému na Claude Code: postav si vlastní pískoviště, půjč si, co se hodí, a vracej se pro novinky.",
                "t-robot", body, "/novy/obrazky/robot/r2-1bit.png")
@@ -223,38 +223,89 @@ def build_delfin():
             '<p>Pohádka 2 ze 3. Delfín Claude žije v moři kousek od městečka, tam kde do něj ústí řeka. Řeka mu každý den přinese, co lidé ve městě poslali: dopisy, poznámky, nápady. Delfín to roztřídí, zapamatuje si příliv a odliv a večer všechno uloží.</p>'
             '<p>Bude o tom, jak do systému každý den teče práce a co se s ní stane. Text ještě píšeme.</p>'
             '<p>Ilustrace zkoušíme jako gyotaku: otisk ryby natřené tuší, jak si úlovky zapisovali japonští rybáři, a k tomu červená razítka.</p>'
-            '<p class="dalsi"><a href="/novy/">← Tři pohádky</a><a href="/novy/skritek/">Číst Dům se skřítky</a></p></div></section></main>' + FOOT)
+            '<p class="dalsi"><a href="/novy/">← Úvod</a><a href="/novy/skritek/">Číst Dům se skřítky</a></p></div></section></main>' + FOOT)
     out = page("Delfín u ústí řeky · připravujeme", "Druhá ze tří pohádek o osobním systému na Claude Code: delfín u ústí řeky a práce, která do domu každý den teče. Připravujeme, směr ilustrací gyotaku.",
                "t-delfin", body, "/novy/obrazky/delfin/d1.jpg")
     (NOVY / "delfin").mkdir(exist_ok=True)
     (NOVY / "delfin" / "index.html").write_text(out, encoding="utf-8")
 
 
+HUB_CSS = """<style>
+.hub{--ink:#111;--ink2:#555;--ink3:#6b6b6b;--line:#e6e6e6;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+.hub a{color:var(--ink);text-decoration:none}.hub a:hover{color:var(--ink2)}
+.hub-in{max-width:1440px;margin:0 auto;padding:40px max(4.5vw,18px) 28px;box-sizing:border-box}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:center}
+.mapa{position:relative;width:100%;max-width:600px;aspect-ratio:1/1;background:#173f7d;border-radius:10px;overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .stred{position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;object-fit:cover;outline:1px solid rgba(233,238,247,.5);outline-offset:6px}
+.uzel{position:absolute;width:14.6%;text-align:center;color:#e9eef7;font-size:clamp(11px,1vw,13px);font-weight:500}
+.uzel img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(233,238,247,.5);display:block}
+.uzel span{display:block;margin-top:6px}
+.tit{display:flex;align-items:flex-start;gap:14px}.tit h1{flex:0 1 auto}
+.hub h1{margin:0;font-size:clamp(38px,3.8vw,54px);line-height:.95;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+.kolo{display:inline-block;width:.36em;height:.36em;margin-left:.18em;vertical-align:.52em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
+.lead{margin:18px 0 30px;font-size:19px;line-height:1.45;font-weight:500;color:var(--ink2);max-width:30em}
+.umi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0;padding:0;list-style:none}
+.umi li{border-top:1px solid var(--ink);padding-top:10px}
+.umi b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.umi span{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:3px}
+.vic{margin-top:32px;border-top:1px solid var(--ink);padding-top:14px}
+.vic h2{margin:0 0 18px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.dl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dl4 a{display:block;border-top:1px solid var(--line);padding-top:12px}
+.dl4 b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.dl4 span{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.hpata{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--ink3)}
+.hub .hpata a{color:var(--ink3)}
+.hub :focus-visible{outline:2px solid #2753d8;outline-offset:3px}
+@media(max-width:899px){.hero{grid-template-columns:1fr}.mapa{max-width:520px}.dl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
+@media(max-width:560px){.mapa{max-width:320px;margin:0 auto}.hub-in{padding-top:28px}.umi{grid-template-columns:1fr;gap:16px}.dl4{grid-template-columns:1fr}.lead{font-size:17px}.vic{margin-top:40px}}
+</style>"""
+
+HUB_UMI = [
+    ("Pamatuje si za mě", "Pravidla, projekty a co se minule pokazilo, zapsané v souborech."),
+    ("Má návody na opakovanou práci", "Značka, texty, nabídky, kontrola smluv. Na každou má svůj skill."),
+    ("Kontroluje se", "Než mi něco ukáže, projde to čerstvý kritik, který u práce nebyl."),
+    ("Ven nic bez mého ano", "Maily, klienti a zveřejnění čekají na kartičce ke schválení."),
+    ("Pracuje i sám", "Ráno připraví plán dne, večer projde, co se udělalo."),
+    ("Nic neztratí", "Všechno ukládá do gitu, i s historií."),
+]
+HUB_UZLY = [  # left %, top %, picture, label
+    (42.7, 8.5, "/obrazky/kyano/symboly/s-lednice.jpg", "Paměť"),
+    (72.2, 25.6, "/obrazky/kyano/symboly/s-dilna.jpg", "Návody"),
+    (72.2, 59.8, "/obrazky/kyano/symboly/s-lupa.jpg", "Kontrola"),
+    (42.7, 76.8, "/obrazky/kyano/symboly/s-stolek.jpg", "Schválení"),
+    (13.2, 59.8, "/novy/obrazky/s-kukacka.jpg", "Hodiny"),
+    (13.2, 25.6, "/obrazky/kyano/symboly/s-koste.jpg", "Záloha"),
+]
+HUB_DL = [
+    ("https://git.kubanovak.cz", "Nech to prozkoumat svou AI", "Vlož svému Claudovi jeden text. Projde to s tebou a vezme si, co se ti hodí."),
+    ("/technicky/", "Jak to funguje", "Popis a diagramy, bez pohádky. 6 minut."),
+    ("/novy/skritek/", "Jako pohádka", "Dům se skřítky, 8 minut. Další dvě pohádky chystám."),
+    ("https://github.com/kuba-rndm/kuba-claude_shared", "Přímo na GitHubu", "Očištěná kopie repa, obnovuje se každý pátek."),
+]
+
+
 def build_hub():
-    tiles = [
-        ("/novy/skritek/", "t-skritek", "/obrazky/kyano/p1-dum.jpg", "Kubův dům plný krabic na policích, skřítek Claude s papírky a Kuba s hrnkem, kyanotypie.",
-         "Skřítek", "Jak dům funguje uvnitř: skřítek, který každé ráno všechno zapomene, a papírky, které si pamatují za něj.", "Číst", "8 min"),
-        ("/novy/delfin/", "t-delfin", "/novy/obrazky/delfin/d1.jpg", "Otisk delfína tuší a červená razítka: ústí řeky, městečko s majákem, papírové lodičky.",
-         "Delfín", "Jak do domu každý den teče práce: delfín u ústí řeky třídí, co mu řeka přinese.", "Připravujeme", "brzy"),
-        ("/novy/robot/", "t-robot", "/novy/obrazky/robot/r2-1bit.png", "1bit pixel: robot přenáší kopii celého pískoviště přes plot k sousedovi, po zahradách vede růžová linka.",
-         "Robot na pískovišti", "Jak si to vzít k sobě: postav si vlastní pískoviště, okoukávej Kubovy stavby a půjčuj si lopatky a hračky.", "Náhled", "rozpracované"),
-    ]
-    tl = "".join(f'<a class="dl {c}" href="{h}"><div class="dl-obr"><img src="{i}" alt="{H.escape(a)}" width="1200" height="800" loading="lazy"></div>'
-                 f'<div class="dl-txt"><h2>{n}</h2><p>{d}</p><p class="dl-stav"><span>{s} →</span><span>{m}</span></p></div></a>' for h, c, i, a, n, d, s, m in tiles)
-    body = (BAR + '<main class="roz"><section class="uvod"><div class="uvod-obr" aria-hidden="true">'
-            '<div class="t-skritek"><img src="/obrazky/kyano/k1-dilna.jpg" alt="" style="object-position:50% 62%"></div>'
-            '<div><img src="/novy/obrazky/delfin/d2.jpg" alt="" style="object-position:50% 34%"></div>'
-            '<div><img src="/novy/obrazky/robot/r1-1bit.png" alt="" style="object-position:50% 45%"></div></div>'
-            '<div><h1>Skřítek, delfín a robot</h1>'
-            '<p>Designér a stratég Kuba si postavil pracovní systém na Claude Code. Jsou to obyčejné složky s pravidly, pamětí a návody, ze kterých si Claude každé ráno přečte, kdo je Kuba a jak se u něj pracuje.</p>'
-            '<p>Technicky se to popsat dá, ale líp to jde obrazem. Proto tři pohádky, každá ukazuje jinou stránku stejného systému a každá je nakreslená jinak.</p>'
-            '<p>Vyber si jednu. U každé kapitoly jde stránku otočit na to, jak to je doopravdy.</p>'
-            f'</div></section><div class="dlazdice">{tl}</div>'
-            '<div class="roz-pod"><span>Bez pohádky: <a href="/technicky/">technický popis s diagramy</a> (6 min).</span>'
-            '<span>Chceš to taky? <a href="https://git.kubanovak.cz">git.kubanovak.cz</a></span></div></main>' + FOOT)
-    out = page("Skřítek, delfín a robot · tři pohádky o systému na Claude Code",
-               "Tři ilustrované pohádky o osobním pracovním systému designéra na Claude Code: skřítek (jak dům funguje uvnitř), delfín (jak do něj teče práce) a robot na pískovišti (jak si to vzít k sobě).",
-               "t-rozcestnik", body, "/novy/obrazky/robot/r2-1bit.png")
+    uzly = "".join(f'<div class="uzel" style="left:{x}%;top:{y}%"><img src="{i}" alt="" width="400" height="400"><span>{t}</span></div>' for x, y, i, t in HUB_UZLY)
+    lines = "".join(f'<line x1="300" y1="300" x2="{x}" y2="{y}"></line>' for x, y in [(300, 95), (477, 197), (477, 403), (300, 505), (123, 403), (123, 197)])
+    umi = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in HUB_UMI)
+    dl = "".join(f'<a href="{h}"><b>{t} →</b><span>{d}</span></a>' for h, t, d in HUB_DL)
+    body = (f'<div class="hub-in"><section class="hero"><div class="mapa" role="img" aria-label="Zjednodušená mapa: uprostřed skřítek Claude, kolem šest věcí, se kterými pomáhá: paměť, návody, kontrola, schválení, hodiny a záloha.">'
+            f'<svg viewBox="0 0 600 600" aria-hidden="true"><g stroke="#e9eef7" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 5">{lines}</g></svg>'
+            f'<img class="stred" src="/obrazky/kyano/symboly/s-zongler.jpg" alt="" width="400" height="400">{uzly}</div>'
+            '<div><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
+            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p>'
+            f'<ul class="umi">{umi}</ul></div></section>'
+            f'<section class="vic"><h2>Zajímá tě víc?</h2><nav class="dl4">{dl}</nav></section>'
+            '<footer class="hpata"><a href="https://kubanovak.cz">kubanovak.cz</a>'
+            '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
+            '<span>Design makes everything possible and creativity can change the world.</span></footer></div>')
+    out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
+               "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Šest věcí, se kterými pomáhá, a kam dál: pro tvou AI, technický popis, pohádka, GitHub.",
+               "hub", body, "/obrazky/kyano/symboly/s-zongler.jpg")
+    out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">' + HUB_CSS)
+    out = out.replace("<body class=\"hub\">", "<body class=\"hub\" style=\"margin:0\">")
     (NOVY / "index.html").write_text(out, encoding="utf-8")
 
 
@@ -278,7 +329,7 @@ def build_varianty():
             '<article><h2>C · Poznámky na okraji</h2>'
             f'<div class="mock mk-okraj"><div class="mk-tx"><p>{plain}</p></div><ol>' + "".join(f"<li><b>{a}</b> {b}</li>" for a, b in gloss[:2]) + '</ol></div>'
             '<p>Text pohádky bez závorek, vysvětlivky jako číslované poznámky na okraji (na telefonu pod odstavcem). Proč ne: na půlce obrazovky vedle obrázku není pro okraj místo a pohádka by se četla jako učebnice.</p></article>'
-            '</div><p class="dalsi"><a href="/novy/">← Tři pohádky</a></p></main>'
+            '</div><p class="dalsi"><a href="/novy/">← Úvod</a></p></main>'
             '<style>.var-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}.var article{background:var(--strana);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:18px}'
             '.var h2{font:600 19px/1.25 var(--sans);margin:0 0 14px}.var h2 em{display:block;width:fit-content;margin-top:6px;font:500 12px var(--sans);font-style:normal;background:#191917;color:#fff;padding:3px 7px;border-radius:3px}'
             '.var article>p{font:400 15px/1.55 var(--sans);color:var(--ink2)}.mock{border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line);font:400 11px/1.45 var(--sans);height:220px;margin-bottom:14px;background:#fbfaf6;color:#13213b}'
