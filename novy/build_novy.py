@@ -250,21 +250,39 @@ HUB_CSS = """<style>
 .vec b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff}
 .vec span{display:block;font-size:14.5px;line-height:1.45;color:var(--pale);margin-top:2px}
 .skritek{display:block;height:clamp(200px,42vh,400px);width:auto}
-.vic{padding-top:clamp(18px,3vh,28px)}
-.vic h2{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0}
-.dl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.dl4 a{display:block;border-top:1px solid var(--ink);padding-top:12px}
-.dl4 b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em}
-.dl4 span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.vic{padding-top:clamp(14px,2.4vh,24px)}
+.vic h2{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0}
+/* bento like git.kubanovak.cz: beige cards, 22px radius, gradient icon squares; the tale card shows the three characters, each in its own art direction */
+.bento{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.karta{background:#f1ece2;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;color:#1d1d1f;transition:background .2s}
+a.karta:hover{background:#ebe4d6}.hub a.karta:hover{color:#1d1d1f}
+.karta b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.karta small{display:block;font-size:13.5px;line-height:1.42;color:#6e6e73;margin-top:3px}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c6{background:linear-gradient(160deg,#4a4a4f,#1d1d1f)}.c7{background:linear-gradient(160deg,#7cc4ff,#2753d8)}.c9{background:linear-gradient(160deg,#ffd76a,#f6a400)}
+.pohadka{gap:12px}
+.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;overflow:hidden;aspect-ratio:3.4/1}
+.pas .okno{border-radius:0;margin:0;aspect-ratio:auto;height:100%}
+.jmena{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.postava{display:block;text-align:center;font-size:12px;font-weight:500;color:#6e6e73}
+.hub a.postava:hover{color:#1d1d1f}
+.okno{position:relative;display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;margin-bottom:6px}
+.okno img{width:100%;height:100%;object-fit:cover;display:block}
+.o-skritek{background:#173f7d}
+.o-delfin{background:#efe9dc}
+.o-robot{background:#f4efe4}.o-robot img{image-rendering:pixelated;object-position:70% 25%}
+.o-robot::after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:2px;background:#ec1e79}
+.o-robot::before{content:"";position:absolute;right:calc(12% - 4px);bottom:calc(9% - 4px);width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #ec1e79;z-index:1}
 .hpata{margin-top:clamp(18px,3vh,28px);padding:14px 0 24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--ink3)}
 .hub .hpata a{color:var(--ink3)}
 .vec span{text-wrap:pretty}.vec>div{max-width:21em}
 @media(min-width:900px) and (max-height:760px){.skritek{height:36vh}.vec img{height:9vh}.scena{padding:14px 0 20px}.hlava{padding-top:24px}}
-@media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.vec span{font-size:14px}.dl4 b{font-size:16.5px}}
-@media(max-width:899px){.dl4{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}}
+@media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.vec span{font-size:14px}.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.pohadka{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:20px}}
+
 @media(max-width:899px){.scena{grid-template-columns:1fr 1fr;gap:18px 28px;padding-top:12px}.skritek-box{grid-column:1/-1;grid-row:1;justify-self:center}.skritek{height:clamp(170px,30vh,260px)}
  .strana{gap:18px}.strana.l .vec{flex-direction:row;text-align:left}.vec img{width:72px;height:64px;max-width:none}}
-@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:170px}.vec{gap:14px}.vec img{width:58px;height:52px}.dl4{grid-template-columns:1fr;gap:16px}}
+@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:170px}.vec{gap:14px}.vec img{width:58px;height:52px}.bento{grid-template-columns:1fr;gap:12px}.karta{flex-direction:row;align-items:flex-start;gap:14px}.pohadka.karta{display:flex;flex-direction:column;gap:12px}}
 </style>"""
 
 HUB_VECI = [  # side, picture, title, line
@@ -275,11 +293,20 @@ HUB_VECI = [  # side, picture, title, line
     ("r", "hodiny", "Pracuje i sám", "Ráno připraví plán dne, večer projde, co se udělalo."),
     ("r", "trezor", "Nic neztratí", "Všechno ukládá do gitu, i s historií."),
 ]
-HUB_DL = [
-    ("https://git.kubanovak.cz", "Nech to prozkoumat svou AI", "Vlož svému Claudovi jeden text. Projde to s tebou a vezme si, co se ti hodí."),
-    ("/technicky/", "Jak to funguje", "Popis a diagramy, bez pohádky. 6 minut."),
-    ("/novy/skritek/", "Jako pohádka", "Dům se skřítky, 8 minut. Další dvě pohádky chystám."),
-    ("https://github.com/kuba-rndm/kuba-claude_shared", "Přímo na GitHubu", "Očištěná kopie repa, obnovuje se každý pátek."),
+ICONS = {
+    "ai": '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+    "dia": '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2.5H12V15M17.5 10v2.5H12"/></svg>',
+    "gh": '<svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+}
+HUB_DL = [  # href, icon class, icon, title, line
+    ("https://git.kubanovak.cz", "c9", "ai", "Nech to prozkoumat svou AI", "Vlož svému Claudovi jeden text. Projde to s tebou a vezme si, co se ti hodí."),
+    ("/technicky/", "c7", "dia", "Jak to funguje", "Popis a diagramy, bez pohádky. 6 minut."),
+    ("https://github.com/kuba-rndm/kuba-claude_shared", "c6", "gh", "Přímo na GitHubu", "Očištěná kopie repa, obnovuje se každý pátek."),
+]
+POSTAVY = [  # href, window class, picture, alt, label
+    ("/novy/skritek/", "o-skritek", "/obrazky/kyano/symboly/s-zongler.jpg", "", "Skřítek"),
+    ("/novy/delfin/", "o-delfin", "/novy/obrazky/kusy/postava-delfin.webp", "", "Delfín · brzy"),
+    ("/novy/robot/", "o-robot", "/novy/obrazky/kusy/postava-robot.png", "", "Robot · náhled"),
 ]
 
 
@@ -287,13 +314,19 @@ def build_hub():
     def vec(side):
         return "".join(f'<div class="vec"><img src="/novy/obrazky/kusy/{i}.webp" alt="" loading="eager"><div><b>{t}</b><span>{d}</span></div></div>'
                        for sd, i, t, d in HUB_VECI if sd == side)
-    dl = "".join(f'<a href="{h}"><b>{t}&nbsp;→</b><span>{d}</span></a>' for h, t, d in HUB_DL)
+    okna = "".join(f'<span class="okno {c}"><img src="{i}" alt="" loading="lazy"></span>' for h, c, i, a, t in POSTAVY)
+    jmena = "".join(f'<a class="postava" href="{h}">{t}</a>' for h, c, i, a, t in POSTAVY)
+    postavy = (f'<div class="pas" role="img" aria-label="Tři postavy vedle sebe: skřítek v kyanotypii, delfín jako otisk tuší, robot v 1bit pixelu.">{okna}</div>'
+               f'<div class="jmena">{jmena}</div>')
+    karty = "".join(f'<a class="karta" href="{h}"><span class="ic {c}" aria-hidden="true">{ICONS[ic]}</span><span><b>{t}&nbsp;→</b><small>{d}</small></span></a>' for h, c, ic, t, d in HUB_DL)
+    dl = ('<div class="karta pohadka"><a href="/novy/skritek/"><b>Jako pohádka&nbsp;→</b><small>Tři postavy, každá nakreslená jinak. Dům se skřítky na 8 minut, další dvě chystám.</small></a>'
+          f'<div>{postavy}</div></div>' + karty)
     body = ('<div class="modra"><div class="wrap"><header class="hlava"><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
             '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></header>'
             f'<section class="scena" aria-label="S čím skřítek pomáhá"><div class="strana l">{vec("l")}</div>'
             '<div class="skritek-box"><img class="skritek" src="/novy/obrazky/kusy/skritek-kniha.webp" alt="Papírový skřítek Claude s čepicí přes oči čte knihu."></div>'
             f'<div class="strana r">{vec("r")}</div></section></div></div>'
-            f'<div class="wrap"><section class="vic"><h2>Zajímá tě víc?</h2><nav class="dl4">{dl}</nav></section>'
+            f'<div class="wrap"><section class="vic"><h2 id="vic-h">Zajímá tě víc?</h2><nav class="bento" aria-labelledby="vic-h">{dl}</nav></section>'
             '<footer class="hpata"><a href="https://kubanovak.cz">kubanovak.cz</a>'
             '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
             '<span>Design makes everything possible and creativity can change the world.</span></footer></div>')
