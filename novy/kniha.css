@@ -79,21 +79,21 @@ code { font: 400 .86em var(--mono); background: color-mix(in srgb, var(--line) 5
 .rezim-doopravdy .ma-tech .rezim-pozn { display: block }
 .obsah { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line) }
 .obsah li { border-bottom: 1px solid var(--line) }
-.obsah a { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 6px 0; text-decoration: none; font: 400 16px/1.35 var(--sans) }
+.obsah a { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 6px 0; text-decoration: none; font: 400 15px/1.35 var(--sans) }
 .obsah a b { font-weight: 500; color: var(--ink2) } .obsah a:hover span { text-decoration: underline; text-underline-offset: 3px }
-.navod { font: 400 14px/1.4 var(--sans); color: var(--ink2); margin-top: 18px !important }
-.navod kbd { font: 500 12px var(--sans); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; background: var(--strana) }
+.navod { font: 400 13px/1.45 var(--sans); color: var(--ink2); margin-top: 18px !important }
+.navod kbd { font: 500 13px var(--sans); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; background: var(--strana) }
 .body5 { padding-left: 1.2em } .body5 li { margin-bottom: .55em }
 .cta { display: inline-block; font: 600 16px/1 var(--sans); text-decoration: none; background: var(--accent); color: var(--strana); padding: 15px 22px; border-radius: 999px; margin-top: 6px }
 .dalsi { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font: 400 15px/1.4 var(--sans) }
 .stitek { display: inline-block; font: 500 13px/1 var(--sans); padding: 6px 10px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, var(--strana)); color: var(--ink); margin-bottom: 14px }
 
 /* bar of the book: on phones a sticky strip with the mode switch */
-.lista { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: color-mix(in srgb, var(--strana) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 500 14px/1 var(--sans) }
+.lista { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: color-mix(in srgb, var(--strana) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 500 13px/1 var(--sans) }
 .lista-domu { text-decoration: none; white-space: nowrap } .lista-domu:hover { text-decoration: underline }
 .lista-nazev, .tecky, .lista-zpet, .lista-dal { display: none }
 .prepinac { margin-left: auto; display: flex; background: color-mix(in srgb, var(--line) 60%, var(--strana)); border-radius: 999px; padding: 3px }
-.prepinac button { font: 500 14px/1 var(--sans); color: var(--ink2); background: none; border: 0; border-radius: 999px; padding: 9px 13px; cursor: pointer; min-height: 36px }
+.prepinac button { font: 500 13px/1 var(--sans); color: var(--ink2); background: none; border: 0; border-radius: 999px; padding: 9px 13px; cursor: pointer; min-height: 36px }
 .prepinac button[aria-pressed=true] { background: var(--strana); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12) }
 .prepinac[hidden] { display: none }
 
@@ -118,7 +118,8 @@ code { font: 400 .86em var(--mono); background: color-mix(in srgb, var(--line) 5
   .list.vpravo .text-in { margin-left: auto; margin-right: clamp(0px, 2vw, 32px) }
   .list h1 { font-size: clamp(36px, min(4.2vw, 7vh), 60px) }
   .list h2 { font-size: clamp(26px, min(2.8vw, 5vh), 40px) }
-  .list p, .list li { font-size: clamp(16px, 2.35vh, 20px); line-height: 1.55 }
+  body { font-size: clamp(16px, 2.35vh, 20px) }
+  .list p, .list li { font-size: 1em; line-height: 1.55 }
   .list .tech p, .list .tech li { font-size: clamp(14.5px, 2vh, 16.5px) }
   .strana-text.vic { -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), transparent); mask-image: linear-gradient(#000 calc(100% - 90px), transparent) }
   .lista { position: fixed; inset: auto 0 0 0; height: 56px; padding: 0 20px; border-top: 1px solid var(--line); border-bottom: 0; gap: 18px }

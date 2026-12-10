@@ -310,14 +310,14 @@ HUB_CSS = """<style>
 .hlava{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-top:clamp(28px,5.5vh,56px)}
 .hub h1{margin:0;font-size:clamp(34px,min(4.2vw,7vh),56px);line-height:.95;font-weight:700;letter-spacing:-.045em;text-wrap:balance;color:#fff}
 .kolo{display:inline-block;width:.34em;height:.34em;margin-left:.16em;vertical-align:.55em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
-.lead{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
+.lead{margin:0;font-size:clamp(18px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
 .scena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 clamp(16px,3vw,48px);padding:clamp(20px,4vh,44px) 0 clamp(24px,4.5vh,48px)}
 .strana{display:grid;gap:clamp(10px,2.4vh,26px)}
 .vec{display:flex;align-items:center;gap:16px}
 .strana.l .vec{flex-direction:row-reverse;text-align:right}
 .vec img{flex:none;width:auto;height:clamp(58px,11vh,104px);max-width:110px;object-fit:contain}
-.vec b{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff}
-.vec span{display:block;font-size:14.5px;line-height:1.45;color:var(--pale);margin-top:2px}
+.vec b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.vec span{display:block;font-size:15px;line-height:1.45;color:var(--pale);margin-top:2px}
 .skritek{display:block;height:clamp(200px,42vh,400px);width:auto}
 .vic{padding-top:clamp(14px,2.4vh,24px)}
 .vic h2{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0}
@@ -327,26 +327,27 @@ HUB_CSS = """<style>
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:14px;align-items:end;margin-top:clamp(40px,5vh,56px)}
 .karta{background:rgba(255,255,255,.08);border-radius:22px;padding:16px 18px;color:#fff;transition:background .2s}
 .hub a.karta,.hub a.radek{color:#fff}.hub a.karta:hover,.hub a.radek:hover{background:rgba(255,255,255,.14);color:#fff}
-.karta b,.radek b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.karta small,.radek small{display:block;font-size:13.5px;line-height:1.42;color:var(--pale);margin-top:3px}
+.karta b,.radek b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.karta small,.radek small{display:block;font-size:13px;line-height:1.42;color:var(--pale);margin-top:3px}
 .pohadka{position:relative;display:block}
 .stage{position:absolute;left:18px;right:18px;bottom:calc(100% - 12px);height:clamp(84px,11vh,120px);display:flex;align-items:flex-end;pointer-events:none}
-.figura{display:block;height:100%;width:auto}
-.f-delfin{height:62%;transform:rotate(-8deg) translateY(-40%)}.f-robot{height:96%;image-rendering:pixelated}
+.figura{display:block;height:100%;width:auto;flex:none}
+.f-delfin{height:62%;transform:translateY(-40%)}.f-robot{height:96%;image-rendering:pixelated}
 .seznam{padding:6px;display:grid}
 .radek{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:14px;transition:background .2s}
 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c6{background:linear-gradient(160deg,#4a4a4f,#1d1d1f)}.c7{background:linear-gradient(160deg,#7cc4ff,#2753d8)}.c9{background:linear-gradient(160deg,#ffd76a,#f6a400)}
 .hpata{border-top-color:rgba(255,255,255,.18);color:var(--pale)}.hub .hpata a{color:var(--pale)}
+.dolu{display:none}.hub .dolu{color:#fff;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
 .vec span{text-wrap:pretty}.vec>div{max-width:21em}
-.hpata{margin-top:clamp(18px,3vh,28px);padding:14px 0 24px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12.5px;color:var(--pale)}
-@media(min-width:900px) and (max-height:760px){.skritek{height:36vh}.vec img{height:9vh}.scena{padding:14px 0 20px}.hlava{padding-top:24px}.bento{margin-top:36px}}
-@media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.vec span{font-size:14px}.bento{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(84px,12vh,120px)}.seznam{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hpata{margin-top:clamp(18px,3vh,28px);padding:14px 0 24px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--pale)}
+@media(min-width:900px) and (max-height:820px){.skritek{height:36vh}.vec img{height:9vh}.scena{padding:14px 0 20px}.hlava{padding-top:24px}.bento{margin-top:36px}}
+@media(max-width:1099px){.hlava{grid-template-columns:1fr;gap:14px}.bento{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(84px,12vh,120px)}.seznam{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.scena{grid-template-columns:1fr 1fr;gap:18px 28px;padding-top:12px}.skritek-box{grid-column:1/-1;grid-row:1;justify-self:center}.skritek{height:clamp(170px,30vh,260px)}
  .strana{gap:18px}.strana.l .vec{flex-direction:row;text-align:left}.vec img{width:72px;height:64px;max-width:none}}
-@media(max-width:599px){.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:170px}.vec{gap:14px}.vec img{width:58px;height:52px}
- .bento{gap:10px;margin-top:92px}.pohadka{padding:12px}.pohadka small{font-size:12px}.stage{left:12px;right:12px;height:78px}.seznam{grid-template-columns:1fr}}
+@media(max-width:599px){.hub .dolu{display:inline-block;margin-top:4px}.scena{grid-template-columns:1fr}.strana{gap:14px}.skritek{height:170px}.vec{gap:14px}.vec img{width:58px;height:52px}
+ .bento{gap:10px;margin-top:92px}.pohadka{padding:12px}.stage{left:12px;right:12px;height:78px}.seznam{grid-template-columns:1fr}}
 </style>"""
 
 HUB_VECI = [  # side, picture, title, line
@@ -368,7 +369,7 @@ HUB_DL = [  # href, icon class, icon, title, line
     ("https://github.com/kuba-rndm/kuba-claude_shared", "c6", "gh", "Přímo na GitHubu", "Očištěná kopie repa, obnovuje se každý pátek."),
 ]
 POSTAVY = [  # href, picture (transparent), title, line, css class
-    ("/novy/skritek/", "/novy/obrazky/kusy/skritek-kniha.webp", "Skřítek", "Co systém umí. 8 min", "f-skritek"),
+    ("/novy/skritek/", "/novy/obrazky/kusy/skritek-lupa.webp", "Skřítek", "Co systém umí. 8 min", "f-skritek"),
     ("/novy/delfin/", "/novy/obrazky/kusy/postava-delfin-cervena.webp", "Delfín", "Knihovna a triky. 3 min", "f-delfin"),
     ("/novy/robot/", "/novy/obrazky/kusy/postava-robot-alfa.png", "Robot", "Vlastní pískoviště. 2 min", "f-robot"),
 ]
@@ -383,11 +384,11 @@ def build_hub():
     seznam = "".join(f'<a class="radek" href="{h}"><span class="ic {c}" aria-hidden="true">{ICONS[ic]}</span><b>{t}&nbsp;→</b></a>' for h, c, ic, t, d in HUB_DL)
     dl = pohadky + f'<div class="karta seznam">{seznam}</div>' 
     body = ('<div class="modra"><div class="wrap"><header class="hlava"><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
-            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></header>'
+            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p><a class="dolu" href="#vic">Pohádky a odkazy ↓</a></header>'
             f'<section class="scena" aria-label="S čím skřítek pomáhá"><div class="strana l">{vec("l")}</div>'
             '<div class="skritek-box"><img class="skritek" src="/novy/obrazky/kusy/skritek-kniha.webp" alt="Papírový skřítek Claude s čepicí přes oči čte knihu."></div>'
             f'<div class="strana r">{vec("r")}</div></section></div></div>'
-            f'<div class="modra modra-dole"><div class="wrap"><section class="vic"><h2 id="vic-h">Zajímá tě víc?</h2><nav class="bento" aria-labelledby="vic-h">{dl}</nav></section>'
+            f'<div class="modra modra-dole"><div class="wrap"><section class="vic" id="vic"><h2 id="vic-h">Zajímá tě víc?</h2><nav class="bento" aria-labelledby="vic-h">{dl}</nav></section>'
             '<footer class="hpata"><a href="https://kubanovak.cz">kubanovak.cz</a>'
             '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
             '<span>Design makes everything possible and creativity can change the world.</span></footer></div></div>')
