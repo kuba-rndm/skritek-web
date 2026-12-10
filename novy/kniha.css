@@ -170,3 +170,4 @@ code { font: 400 .86em var(--mono); background: color-mix(in srgb, var(--line) 5
 @media (min-width: 900px) and (min-height: 560px) { .lista-zpet, .lista-dal { font-size: 1em } }
 @media (max-width: 560px) { .co, code, .tech .kroky code { font-size: 13px } .cta { font-size: 15px } .strana-obr img[src*="/symboly/"], .strana-obr img[src*="/s-kukacka"] { max-width: 260px; margin-inline: auto } }
 @media (max-width: 899px) { .t-robot #k2 .strana-obr, .t-skritek #s3-3 .strana-obr { display: none } }
+@media (max-width: 899px), (max-height: 559px) { .navod { display: none } }
