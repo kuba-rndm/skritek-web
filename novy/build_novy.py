@@ -156,9 +156,9 @@ KN = "/novy/obrazky/kyano/"
 # pictures per chapter, used in order for its pages (cyanotype only)
 ELF_IMGS = {
     "s1": [(K + "p1-dum.jpg", None), (KN + "kyano-police.jpg", "Police v pracovně: knihy, krabice s cedulkami a krabice s nářadím, kyanotypie."),
-           (KN + "kyano-veci.jpg", "Skřítek uprostřed, kolem papírové věci domu spojené nitěmi, kyanotypie."), (KS + "s-lednice.jpg", "Lednice polepená papírky.")],
+           (KN + "kyano-veci.jpg", "Skřítek uprostřed, kolem papírové věci domu spojené nitěmi, kyanotypie."), (KS + "s-lednice.jpg", "Lednice polepená papírky."), (KS + "s-zongler.jpg", "Skřítek žongluje s krabicemi.")],
     "s2": [(K + "p2-rano.jpg", None), (KN + "s-kukacka.jpg", "Hodiny s kukačkou.")],
-    "s3": [(K + "k1-dilna.jpg", None), (KS + "s-dilna.jpg", "Skřítek u rozbalené krabice s nářadím a knížkami."), (KN + "kyano-police.jpg", "Police s knihami a krabicemi.")],
+    "s3": [(K + "k1-dilna.jpg", None), (KS + "s-dilna.jpg", "Skřítek u rozbalené krabice s nářadím a knížkami."), (KN + "kyano-police.jpg", "Police s knihami a krabicemi."), (KN + "kyano-piskoviste-sirka.jpg", "Zahrada s pískovištěm, kyanotypie.")],
     "s4": [(K + "k3-piskoviste.jpg", None), (KS + "s-lupa.jpg", "Skřítka s lupou."), (KN + "kyano-piskoviste-sirka.jpg", "Pískoviště na zahradě, kyanotypie.")],
     "s5": [(K + "k4-prestavbar.jpg", None), (KS + "s-hodiny.jpg", "Přesýpací hodiny.")],
     "s6": [(K + "k3-hodiny.jpg", None), (KS + "s-stolek.jpg", "Stolek s kartičkami a větrníkem."), (KN + "s-schranka.jpg", "Schránka a dopis.")],

@@ -166,3 +166,7 @@ code { font: 400 .86em var(--mono); background: color-mix(in srgb, var(--line) 5
 }
 @media (min-width: 600px) and (max-width: 899px) { .dlazdice { grid-template-columns: repeat(3, 1fr); max-width: none } .dl-txt h2 { font-size: 20px } .dl-txt { padding: 14px } }
 @media (max-width: 560px) { body { font-size: 17px } .bar { font-size: 14px } .obsah a { grid-template-columns: 1fr; gap: 2px } }
+/* type steps and picture sizes, pre-flight 10. 12. */
+@media (min-width: 900px) and (min-height: 560px) { .lista-zpet, .lista-dal { font-size: 1em } }
+@media (max-width: 560px) { .co, code, .tech .kroky code { font-size: 13px } .cta { font-size: 15px } .strana-obr img[src*="/symboly/"], .strana-obr img[src*="/s-kukacka"] { max-width: 260px; margin-inline: auto } }
+@media (max-width: 899px) { .t-robot #k2 .strana-obr, .t-skritek #s3-3 .strana-obr { display: none } }
