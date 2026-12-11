@@ -271,7 +271,7 @@ DELFIN = [
      ["U ústí jsou útesy. Kde se kdy nějaká lodička rozbila, je na mapě červený křížek" + co("seznam pastí") + ".",
       "Než delfín vyrazí, podívá se na mapu. Na stejném útesu se nerozbije dvakrát.",
       "A když najde nový, nakreslí křížek hned. Zítra by si nevzpomněl."],
-     ("Pasti", ["<code>knowledge/pasti.md</code> je povinné čtení: co se pokazilo a pravidlo, jak tomu příště zabránit. Co se pokazí dvakrát, dostane řádek."])),
+     ("Pasti", ["<code>knowledge/pasti/</code> se čtou před prací v daném oboru: co se pokazilo a pravidlo, jak tomu příště zabránit. Co se pokazí dvakrát, dostane řádek."])),
     ("k5", "Nový trik", "d6", "Večer: delfín u mola, na molu člověk s lucernou, mezi nimi plave nová láhev.",
      ["Večer připlave delfín k molu, kde stojí Kuba s lucernou.",
       "„Dnes se osvědčilo, jak se ptát na jméno,“ řekne delfín. „Mám to dát do nové láhve?“",
