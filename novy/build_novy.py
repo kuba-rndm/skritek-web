@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NOVY = ROOT / "novy"
-src = (ROOT / "zdroj" / "dum.html").read_text(encoding="utf-8")
+_new = ROOT / "zdroj" / "dum-novy.html"  # preview source (12. 12. 2026 text); falls back to the live source
+src = (_new if _new.exists() else ROOT / "zdroj" / "dum.html").read_text(encoding="utf-8")
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
          'family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700'
@@ -57,7 +58,7 @@ for m in re.finditer(r'<h2 id="(s\d)"><span class="kap">(.*?)</span>(.*?)</h2>(.
     imgs = re.findall(r'<img src="obrazky/([^"]+)" alt="([^"]*)"', rest)
     paras = re.sub(r"<figure>.*?</figure>", "", rest, flags=re.S).strip()
     chapters.append(dict(id=sid, kap=kap, title=title, imgs=imgs, html=paras))
-assert len(chapters) == 7, len(chapters)
+assert len(chapters) == 6, len(chapters)
 
 techs = {}
 for sec in re.findall(r'<section class="tk">.*?</section>', tech, re.S):
@@ -70,7 +71,7 @@ for sec in re.findall(r'<section class="tk">.*?</section>', tech, re.S):
     techs["s" + n] = dict(title=title, steps=mob.group(1) if mob else "", text=txt.group(1).strip() if txt else "")
 
 # picture per chapter: first one, except the evening (the chronicler carries the chapter)
-PICK = {"s7": "kyano/k2-kronikar.jpg"}
+PICK = {"s6": "kyano/k2-kronikar.jpg"}
 
 five = re.search(r"<ol>(.*?)</ol>", tale_end, re.S).group(1)
 
@@ -96,7 +97,7 @@ def bar_html(pages, home="/novy/", has_tech=True):
 
 
 def spread(pid, i, name, img, alt, inner, cls=""):
-    side = " vpravo" if i % 2 else ""
+    side = ""  # text always on the same side (Kuba 12. 12.)
     lazy = ' loading="lazy"' if i > 1 else ""
     return (f'<section class="list{side}{cls}" id="{pid}" data-nazev="{H.escape(name)}" aria-label="{H.escape(name)}">'
             f'<div class="strana-obr"><img src="{img}" alt="{H.escape(alt)}" width="1200" height="800"{lazy}></div>'
@@ -159,10 +160,9 @@ ELF_IMGS = {
            (KN + "kyano-veci.jpg", "Skřítek uprostřed, kolem papírové věci domu spojené nitěmi, kyanotypie."), (KS + "s-lednice.jpg", "Lednice polepená papírky."), (KS + "s-zongler.jpg", "Skřítek žongluje s krabicemi.")],
     "s2": [(K + "p2-rano.jpg", None), (KN + "s-kukacka.jpg", "Hodiny s kukačkou.")],
     "s3": [(K + "k1-dilna.jpg", None), (KS + "s-dilna.jpg", "Skřítek u rozbalené krabice s nářadím a knížkami."), (KN + "kyano-police.jpg", "Police s knihami a krabicemi."), (KN + "kyano-piskoviste-sirka.jpg", "Zahrada s pískovištěm, kyanotypie.")],
-    "s4": [(K + "k3-piskoviste.jpg", None), (KS + "s-lupa.jpg", "Skřítka s lupou."), (KN + "kyano-piskoviste-sirka.jpg", "Pískoviště na zahradě, kyanotypie.")],
-    "s5": [(K + "k4-prestavbar.jpg", None), (KS + "s-hodiny.jpg", "Přesýpací hodiny.")],
-    "s6": [(K + "k3-hodiny.jpg", None), (KS + "s-stolek.jpg", "Stolek s kartičkami a větrníkem."), (KN + "s-schranka.jpg", "Schránka a dopis.")],
-    "s7": [(K + "k2-uklizec.jpg", None), (K + "k2-kronikar.jpg", None), (K + "k3-noc.jpg", None)],
+    "s4": [(K + "k3-piskoviste.jpg", None), (KS + "s-lupa.jpg", "Skřítka s lupou."), (K + "k4-prestavbar.jpg", None), (KS + "s-hodiny.jpg", "Přesýpací hodiny.")],
+    "s5": [(K + "k3-hodiny.jpg", None), (KS + "s-stolek.jpg", "Stolek s kartičkami a větrníkem."), (KN + "s-schranka.jpg", "Schránka a dopis.")],
+    "s6": [(K + "k2-uklizec.jpg", None), (K + "k2-kronikar.jpg", None), (K + "k3-noc.jpg", None)],
 }
 ELF_BUDGET = 80
 
@@ -184,7 +184,7 @@ def build_skritek():
                               img=img, alt=alt, html=head + "".join(ch), tech=tech_short(c["id"], f'/technicky/#t{c["id"][1]}')))
     cover = dict(id="obalka", nazev="Dům se skřítky", img=K + "mapa-dum.jpg", cls=" obalka",
                  alt="Kyanotypie: uprostřed skřítek Claude u police s knihami a krabicemi, od něj vedou nitě k věcem v domě.",
-                 html='<span class="kap">Pohádka 1 ze 3 · 8 min</span><h1 tabindex="-1">Dům se skřítky</h1>'
+                 html='<span class="kap">Pohádka 1 ze 3 · 6 min</span><h1 tabindex="-1">Dům se skřítky</h1>'
                       '<p>O skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj. Drobným písmem v závorkách je vždycky, co která věc znamená doopravdy.</p>'
                       f'<ol class="obsah">{"".join(toc)}</ol>{NAVOD}')
     items = re.findall(r"<li>.*?</li>", five, re.S)
@@ -370,7 +370,7 @@ HUB_DL = [  # href, icon class, icon, title, line
     ("https://github.com/kuba-rndm/kuba-claude_shared", "c6", "gh", "Přímo na GitHubu", "Očištěná kopie repa, obnovuje se každý pátek."),
 ]
 POSTAVY = [  # href, picture (transparent), title, line, css class
-    ("/novy/skritek/", "/novy/obrazky/kusy/skritek-lupa.webp", "Skřítek", "Co systém umí. 8 min", "f-skritek"),
+    ("/novy/skritek/", "/novy/obrazky/kusy/skritek-lupa.webp", "Skřítek", "Co systém umí. 6 min", "f-skritek"),
     ("/novy/delfin/", "/novy/obrazky/kusy/postava-delfin-cervena.webp", "Delfín", "Knihovna a triky. 3 min", "f-delfin"),
     ("/novy/robot/", "/novy/obrazky/kusy/postava-robot-alfa.png", "Robot", "Vlastní pískoviště. 2 min", "f-robot"),
 ]
