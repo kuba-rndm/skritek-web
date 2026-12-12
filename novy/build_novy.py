@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the preview of the new skritek.kubanovak.cz in /novy/ (next to the live page, which stays untouched).
 
-  novy/index.html          hub: intro with an illustration and three paragraphs, three story tiles
+  novy/index.html          hub, type version: the tales as one sentence with characters on their words (old hub in novy/a/)
   novy/skritek/index.html  the elf tale as full-screen chapters; text and "doopravdy" side come from zdroj/dum.html
   novy/robot/index.html    robot on the sandbox: draft text (sharing and the whole), 1-bit + one pink metro line
   novy/delfin/index.html   dolphin: direction preview (gyotaku), story in preparation
@@ -397,6 +397,99 @@ def build_hub():
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Šest věcí, se kterými pomáhá, a kam dál: pro tvou AI, technický popis, pohádka, GitHub.",
                "hub", body, "/novy/obrazky/kusy/skritek-kniha.webp")
     out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">' + HUB_CSS)
+    (NOVY / "a").mkdir(exist_ok=True)  # previous hub (version A) kept for comparison
+    (NOVY / "a" / "index.html").write_text(out, encoding="utf-8")
+
+
+# ---------- hub, type version (Kuba 10. 12.: "varianta 4, věta, typograficky, postavy kolem poletují"; board H5 improved 13. 12.) ----------
+# One sentence carries the tales: each character stands on its word, focus and reading time under it.
+# The six things the elf helps with stay as a row (H5 dropped their text). Blue by default; ?bila shows the white board-5 look.
+TYPO_CSS = """<style>
+.ht{--bg:#173f7d;--fg:#fff;--pale:#c9d6ec;--soft:rgba(255,255,255,.34);--acc:#f6c431;--son:#cfe0ff;
+ margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ht.bila{--bg:#fff;--fg:#111;--pale:#555;--soft:#cfcfcf;--acc:#f6a400;--son:#2753d8}
+.ht a{color:var(--fg);text-decoration:none}
+.ht :focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.ht .in{max-width:1240px;margin:0 auto;padding-inline:max(4.5vw,20px);box-sizing:border-box}
+.ht .scr{min-height:100svh;display:flex;flex-direction:column}
+.ht nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:52px;font-size:14px;font-weight:500}
+.ht nav.top a{color:var(--pale)}.ht nav.top a:hover{color:var(--fg)}
+.ht .hlava{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:end;padding-top:clamp(8px,2.5vh,28px)}
+.ht h1{margin:0;font-size:clamp(36px,min(4.3vw,7.4vh),58px);line-height:.96;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+.ht .kolo{display:inline-block;width:.34em;height:.34em;margin-left:.16em;vertical-align:.55em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
+.ht .lead{margin:0;font-size:clamp(17px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
+/* six things: a row of small floating pieces with a title and one line */
+.ht .veci{list-style:none;margin:auto 0 0;padding:clamp(22px,4.5vh,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.2vh,22px) 40px}
+.ht .veci li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.ht .veci img{grid-row:span 2;height:clamp(40px,6.4vh,54px);width:48px;object-fit:contain;animation:vznes 7s ease-in-out infinite}
+.ht .veci li:nth-child(2n) img{animation-delay:-2.5s}.ht .veci li:nth-child(3n) img{animation-delay:-4.5s}
+.ht .veci b{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.ht .veci span{font-size:13px;line-height:1.4;color:var(--pale);text-wrap:pretty}
+/* the sentence */
+.ht .veta{margin:auto 0 0;padding-top:clamp(120px,19vh,170px);font-size:clamp(26px,min(2.8vw,5.6vh),40px);line-height:1.15;font-weight:600;letter-spacing:-.028em;white-space:nowrap}
+.ht .veta .w{position:relative;display:inline-block;border-bottom:2px solid var(--soft);line-height:1.05;transition:border-color .2s}
+.ht .veta .w:hover{border-color:var(--fg)}
+.ht .veta .fig{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);pointer-events:none}
+.ht .veta .fig img,.ht .veta .fig svg{display:block;height:clamp(84px,14vh,118px);width:auto;animation:hop 4.6s ease-in-out infinite}
+.ht .veta .f-robot img{height:clamp(76px,12.5vh,104px);image-rendering:pixelated;animation-delay:-2s}
+.ht .veta .pod{position:absolute;left:0;right:0;top:calc(100% + 8px);font-size:13px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--pale);white-space:nowrap}
+.ht .dal{margin:clamp(44px,7vh,60px) 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5;font-weight:500;color:var(--pale)}
+.ht .dal a{color:var(--fg);border-bottom:2px solid var(--soft);transition:border-color .2s}.ht .dal a:hover{border-color:var(--fg)}
+.ht .dal .ai{border-color:var(--acc)}
+.ht .pata{margin-top:clamp(22px,4vh,40px);padding:14px 0 22px;border-top:1px solid var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--pale)}
+.ht .pata a{color:var(--pale)}.ht .pata a:hover{color:var(--fg)}
+/* sonar dolphin */
+.ht .ring{transform-box:fill-box;transform-origin:center;animation:ping 3.6s ease-out infinite}
+.ht .echo{animation:echo 3.6s linear infinite}
+@keyframes vznes{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@keyframes echo{0%,55%,100%{opacity:0}62%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ht .veci img,.ht .veta .fig img,.ht .veta .fig svg,.ht .ring,.ht .echo{animation:none}}
+@media(max-width:1180px) and (min-width:861px){.ht .dal{margin-top:56px}}
+/* narrow: the sentence breaks into three tale rows, figure left of its word */
+@media(max-width:860px){.ht .hlava{grid-template-columns:1fr;gap:12px}.ht .veta{white-space:normal;padding-top:36px;font-size:26px}
+ .ht .veta .w{display:grid;grid-template-columns:92px auto;align-items:center;column-gap:16px;border:0;margin:14px 0 0;line-height:1.1}
+ .ht .veta .w>.t{border-bottom:2px solid var(--soft);justify-self:start}
+ .ht .veta .fig{position:static;transform:none;grid-row:span 2;justify-self:center}.ht .veta .fig img,.ht .veta .fig svg{height:84px}.ht .veta .f-robot img{height:76px}
+ .ht .veta .pod{position:static;grid-column:2;margin-top:6px;white-space:normal}.ht .veta .sep{display:none}
+ .ht .scr{min-height:0}.ht .veta{margin-top:0}.ht .veci{grid-template-columns:repeat(2,minmax(0,1fr));order:1;margin-top:40px;padding-top:0}.ht .pata{order:2}.ht .dal{margin-top:36px}}
+@media(max-width:520px){.ht .veci{grid-template-columns:1fr;gap:14px}.ht .veci img{height:48px}.ht h1{font-size:36px}}
+</style>"""
+
+SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">'
+         '<g stroke="var(--son)" stroke-width="1" opacity=".4"><line x1="60" y1="6" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="114"/>'
+         '<line x1="6" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="114" y2="60"/></g>'
+         '<circle cx="60" cy="60" r="38" fill="none" stroke="var(--son)" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>'
+         + ''.join(f'<circle class="ring" cx="60" cy="60" r="22" fill="none" stroke="var(--son)" stroke-width="1.6" style="animation-delay:{d}s"/>' for d in (0, 1.2, 2.4)) +
+         '<circle cx="60" cy="60" r="4.5" fill="var(--son)"/>'
+         '<g class="echo"><circle cx="92" cy="34" r="3" fill="var(--acc)"/><circle cx="92" cy="34" r="7" fill="none" stroke="var(--acc)" stroke-width="1"/></g></svg>')
+
+
+def build_hub_typo():
+    veci = "".join(f'<li><img src="/novy/obrazky/kusy/{i}.webp" alt=""><b>{t}</b><span>{d}</span></li>' for _, i, t, d in HUB_VECI)
+    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": SONAR,
+            "f-robot": '<img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt="">'}
+    slova = {"f-skritek": "skřítkovi", "f-delfin": "delfínovi", "f-robot": "robotovi"}
+    sep = {"f-skritek": '<span class="sep">, </span>', "f-delfin": '<span class="sep"> nebo </span>', "f-robot": ""}
+    tales = "".join(f'<a class="w {c}" href="{h}"><span class="fig {c}" aria-hidden="true">{figs[c]}</span><span class="t">{slova[c]}</span>'
+                    f'<span class="pod">{d.split(". ")[0]}<br>{d.split(". ")[1]}</span></a>{sep[c]}' for h, _, t, d, c in POSTAVY)
+    body = ('<div class="scr"><div class="in" style="flex:1;display:flex;flex-direction:column;width:100%">'
+            '<nav class="top" aria-label="Kubův web"><a href="https://kubanovak.cz">kubanovak.cz</a><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem&nbsp;→</a></nav>'
+            '<header class="hlava"><h1>Skřítek, který mi pomáhá s prací.<span class="kolo" aria-hidden="true"></span></h1>'
+            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></header>'
+            f'<ul class="veci" aria-label="S čím skřítek pomáhá">{veci}</ul>'
+            f'<p class="veta">Přečti si to jako pohádku o {tales}<span class="sep">.</span></p>'
+            '<p class="dal">Nebo to nech prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>, přečti si, <a href="/technicky/">jak to funguje</a>, '
+            'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p>'
+            '<footer class="pata"><a href="https://kubanovak.cz">kubanovak.cz</a>'
+            '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a> / <a href="https://git.kubanovak.cz/zpetna-vazba/">Zpětná vazba</a></span>'
+            '<span>Design makes everything possible and creativity can change the world.</span></footer></div></div>'
+            '<script>if(/[?&]bila\\b/.test(location.search))document.body.classList.add("bila")</script>')
+    out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
+               "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Šest věcí, se kterými pomáhá, tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.",
+               "ht", body, "/novy/obrazky/kusy/skritek-kniha.webp")
+    out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', TYPO_CSS)
     (NOVY / "index.html").write_text(out, encoding="utf-8")
 
 
@@ -458,5 +551,5 @@ def build_typo():
     (NOVY / "typo" / "index.html").write_text(out, encoding="utf-8")
 
 
-build_skritek(); build_robot(); build_delfin(); build_hub(); build_varianty(); build_typo()
+build_skritek(); build_robot(); build_delfin(); build_hub(); build_hub_typo(); build_varianty(); build_typo()
 print("novy/: index, skritek, robot, delfin, varianty")
