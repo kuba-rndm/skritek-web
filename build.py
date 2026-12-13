@@ -49,7 +49,7 @@ def tech_page(html):
     diagrams that fit the width, and what the shared copy gives today."""
     html = re.sub(r'<nav class="prep" aria-label="Způsob čtení">.*?</nav>', "", html, count=1, flags=re.S)
     html = html.replace("Technicky, nebo jako pohádka: stejné kapitoly, vyber si.",
-                        'Tady technicky. Totéž jako pohádku si přečteš v <a href="/novy/skritek/">Domě se skřítky</a>.')
+                        'Tady technicky. Totéž si můžeš přečíst i jako <a href="/">pohádky</a>, nebo přímo na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHubu</a>.')
     html = re.sub(r'<div class="u-tabs" role="tablist">.*?</div>', "", html, count=1, flags=re.S)
     html = re.sub(r'<ol class="legenda" data-p="leg" hidden>.*?</ol>', "", html, count=1, flags=re.S)
     html = html.replace('<p style="margin-top:40px"><a href="/">Totéž jako pohádka →</a></p>',
