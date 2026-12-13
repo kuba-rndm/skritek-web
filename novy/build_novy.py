@@ -435,9 +435,10 @@ TYPO_CSS = """<style>
 .ht .ringmap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ht .route{animation:dash 6s linear infinite}
 .ht .st{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#e9eef7;font-size:13px;font-weight:500}
-.ht .st img{width:62px;height:62px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #173f7d,0 0 0 6px rgba(233,238,247,.55)}
+.ht .st img{width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 0 6px #173f7d) drop-shadow(0 0 6px #173f7d);animation:hop 5s ease-in-out infinite}
+.ht .st:nth-child(2n) img{animation-delay:-2s}.ht .st:nth-child(3n) img{animation-delay:-3.5s}
 .ht .st span{position:absolute;top:100%;margin-top:6px;white-space:nowrap}
-.ht .runner{position:absolute;left:0;top:0;z-index:2;width:48px;height:48px;border-radius:50%;background:#f4f1ea;box-shadow:0 0 0 4px #173f7d;overflow:hidden;
+.ht .runner{position:absolute;left:0;top:0;z-index:2;width:44px;height:60px;margin-top:-30px;filter:drop-shadow(0 0 5px #173f7d);
  offset-path:inset(7.78% 4.17% round 50px);offset-rotate:0deg;animation:run 48s linear infinite}
 .ht .runner img{display:block;width:100%;height:100%;object-fit:contain}
 .ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(100px,14vh,128px) 88px clamp(100px,14vh,128px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
@@ -462,7 +463,7 @@ TYPO_CSS = """<style>
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
 @keyframes dash{to{stroke-dashoffset:-40}}
 @keyframes run{to{offset-distance:100%}}
-@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner,.ht .veta .fig img{animation:none}}
+@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner,.ht .veta .fig img,.ht .st img{animation:none}}
 @media(max-width:1180px){.ht .in{padding-inline:96px;padding-top:max(132px,15vh)}.ht .dum{flex-basis:250px;width:250px}.ht .hlava>div{flex-basis:400px}.ht .hlava{flex-wrap:nowrap;gap:32px}}
 @media(max-width:860px){.ht .hlava{flex-wrap:wrap}}
 @media(max-width:860px){.ht .ringmap,.ht .st,.ht .runner{display:none}.ht .scr{min-height:0}.ht .in{padding:36px 22px 44px;gap:40px}
@@ -480,10 +481,11 @@ SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"
 
 def build_hub_typo():
     # stations of the metro loop: picture, label, left %, top % (on a 1440 x 900 board the loop runs at y 70, 450 and 830)
-    stations = [("/obrazky/kyano/symboly/s-lednice.jpg", "Paměť", 23, 7.78), ("/obrazky/kyano/symboly/s-dilna.jpg", "Návody", 50, 7.78),
-                ("/obrazky/kyano/symboly/s-zongler.jpg", "Práce", 77, 7.78), ("/obrazky/kyano/symboly/s-lupa.jpg", "Kontrola", 96, 50),
-                ("/obrazky/kyano/symboly/s-stolek.jpg", "Schválení", 77, 92.2), ("/novy/obrazky/s-kukacka.jpg", "Hodiny", 23, 92.2),
-                ("/obrazky/kyano/symboly/s-koste.jpg", "Záloha", 4, 50)]
+    # the cut-out pieces without rounds (Kuba 13. 12.: "použij ty ikony, cos dělal nově")
+    stations = [("/novy/obrazky/kusy/lednice.webp", "Paměť", 23, 7.78), ("/novy/obrazky/kusy/navody.webp", "Návody", 50, 7.78),
+                ("/novy/obrazky/kusy/skritek.webp", "Práce", 77, 7.78), ("/novy/obrazky/kusy/lupa.webp", "Kontrola", 96, 50),
+                ("/novy/obrazky/kusy/stolek.webp", "Schválení", 77, 92.2), ("/novy/obrazky/kusy/hodiny.webp", "Hodiny", 23, 92.2),
+                ("/novy/obrazky/kusy/trezor.webp", "Záloha", 4, 50)]
     st = "".join(f'<div class="st" aria-hidden="true" style="left:{l}%;top:{t}%"><img src="{i}" alt=""><span>{n}</span></div>' for i, n, l, t in stations)
     ring = ('<svg class="ringmap" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" vector-effect="non-scaling-stroke">'
             '<path class="route" d="M 330 70 H 1110" stroke="#ff7eb6"/><path class="route" d="M 1110 70 H 1330 Q 1380 70 1380 120 V 450" stroke="#7cc4ff"/>'
