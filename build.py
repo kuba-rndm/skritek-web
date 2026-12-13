@@ -40,7 +40,32 @@ def build(keep, drop, depth):
                   html, count=1, flags=re.S)
     if keep == "technicky":
         html = html.replace("<title>Skřítek Claude a jeho kamarádi", "<title>Dům se skřítky, technicky")
+        html = tech_page(html)
     return html
+
+
+def tech_page(html):
+    """The technical page on its own (Kuba 13. 12.): no switch to the tale, no legend of the old map,
+    diagrams that fit the width, and what the shared copy gives today."""
+    html = re.sub(r'<nav class="prep" aria-label="Způsob čtení">.*?</nav>', "", html, count=1, flags=re.S)
+    html = html.replace("Technicky, nebo jako pohádka: stejné kapitoly, vyber si.",
+                        'Tady technicky. Totéž jako pohádku si přečteš v <a href="/novy/skritek/">Domě se skřítky</a>.')
+    html = re.sub(r'<div class="u-tabs" role="tablist">.*?</div>', "", html, count=1, flags=re.S)
+    html = re.sub(r'<ol class="legenda" data-p="leg" hidden>.*?</ol>', "", html, count=1, flags=re.S)
+    html = html.replace('<p style="margin-top:40px"><a href="/">Totéž jako pohádka →</a></p>',
+                        '<p style="margin-top:40px"><a href="/novy/skritek/">Totéž jako pohádka →</a> · <a href="/">Rozcestník</a></p>')
+    extra = ('<dt>Bez Clauda</dt><dd>Pro ChatGPT, Gemini nebo málo limitů je v repu <code>LEHKA-CESTA.md</code>: jeden text, který AI nemusí nic otevírat; '
+             'na <a href="https://git.kubanovak.cz">git.kubanovak.cz</a> ho najdeš pod přepínačem „ChatGPT, Gemini“.</dd>'
+             '<dt>Licence</dt><dd>Používat a upravovat pro sebe, svůj tým a přátele, klidně i při placené práci. Nepřeprodávat. Tři převzaté skilly mají Apache-2.0.</dd>'
+             '<dt>Výměna</dt><dd>Co ti funguje líp, pošli jako issue nebo pull request do složky <code>prispevky/</code>; co Kuba převezme, bude v dalším exportu s odkazem na tebe. '
+             'Zpětná vazba bez GitHubu: <a href="https://git.kubanovak.cz/zpetna-vazba/">mini dotazník</a>.</dd></dl>')
+    html = html.replace('<code>JAK-TO-FUNGUJE.md</code>.</dd></dl>', '<code>JAK-TO-FUNGUJE.md</code>.</dd>' + extra, 1)
+    css = ('<style>/* 13. 12.: no switch, the overview diagram full width with the chapter list under it, diagrams scale to the column */\n'
+           '.dia-wrap svg{width:100%;height:auto;display:block}.dia{min-width:0}\n'
+           '.uvod{grid-template-columns:minmax(0,1fr)}.u-side{position:static}.u-side .toc{columns:2;column-gap:48px}.u-side .toc li{break-inside:avoid}.zoom-s{display:none}\n'
+           '@media (max-width:700px){.u-side .toc{columns:1}}\n'
+           '.lead a{color:inherit;text-decoration:underline;text-underline-offset:3px}\n</style>')
+    return html.replace("</head>", css + "</head>", 1)
 
 
 # The root is the hub since 13. 12. 2026 (novy/build_novy.py writes it); the tale itself lives at /novy/skritek/ as an article.
