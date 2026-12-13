@@ -440,7 +440,7 @@ TYPO_CSS = """<style>
 .ht .runner{position:absolute;left:0;top:0;z-index:2;width:48px;height:48px;border-radius:50%;background:#f4f1ea;box-shadow:0 0 0 4px #173f7d;overflow:hidden;
  offset-path:inset(7.78% 4.17% round 50px);offset-rotate:0deg;animation:run 48s linear infinite}
 .ht .runner img{display:block;width:100%;height:100%;object-fit:contain}
-.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(104px,15vh,132px) 88px clamp(108px,15vh,132px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(100px,14vh,128px) 88px clamp(100px,14vh,128px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .ht .hlava{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px}
 .ht .hlava>div{flex:1 1 520px;min-width:0}
 .ht .h{display:flex;align-items:flex-start;gap:14px}
@@ -451,11 +451,20 @@ TYPO_CSS = """<style>
 .ht .dole{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 80px}
 .ht .veta{margin:0;font-size:clamp(26px,2.3vw,33px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
 .ht .dal{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#e9eef7}
-.ht .veta a,.ht .dal a{border-bottom:2px solid #fff;line-height:1.1}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
+.ht .veta a,.ht .dal a{border-bottom:2px solid #fff;line-height:1.1}
+/* characters stand on their words; the lines below the first leave room for them */
+.ht .veta .r{display:block}.ht .veta .r2{margin-top:clamp(70px,10.5vh,100px)}
+.ht .veta .w{position:relative;display:inline-block}
+.ht .veta .fig{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);pointer-events:none}
+.ht .veta .fig img{display:block;width:auto;height:clamp(64px,9.5vh,90px);animation:hop 4.5s ease-in-out infinite}
+.ht .veta .f-delfin img{height:clamp(78px,11.5vh,110px);margin-bottom:-10px;animation-delay:-1s}
+.ht .veta .f-robot img{height:clamp(58px,8.5vh,80px);image-rendering:pixelated;animation-delay:-2s}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
 @keyframes dash{to{stroke-dashoffset:-40}}
 @keyframes run{to{offset-distance:100%}}
-@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner{animation:none}}
-@media(max-width:1180px){.ht .in{padding-inline:96px;padding-top:max(132px,15vh)}.ht .dum{flex-basis:300px;width:300px}}
+@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner,.ht .veta .fig img{animation:none}}
+@media(max-width:1180px){.ht .in{padding-inline:96px;padding-top:max(132px,15vh)}.ht .dum{flex-basis:250px;width:250px}.ht .hlava>div{flex-basis:400px}.ht .hlava{flex-wrap:nowrap;gap:32px}}
+@media(max-width:860px){.ht .hlava{flex-wrap:wrap}}
 @media(max-width:860px){.ht .ringmap,.ht .st,.ht .runner{display:none}.ht .scr{min-height:0}.ht .in{padding:36px 22px 44px;gap:40px}
  .ht h1{font-size:40px}.ht .lead{font-size:18px}.ht .veta{font-size:26px}.ht .dal{font-size:18px}}
 </style>"""
@@ -484,8 +493,10 @@ def build_hub_typo():
             '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
             '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></div>'
             '<img class="dum" src="/obrazky/kyano/p1-dum.jpg" alt="Kyanotypie: skřítek Claude s papírky a Kuba s hrnkem v domě plném krabic"></div>'
-            '<div class="dole"><p class="veta">Přečti si to jako pohádku<br>o <a href="/novy/skritek/">skřítkovi</a>, <a class="d" href="/novy/delfin/">delfínovi</a><br>'
-            'nebo <a href="/novy/robot/">robotovi</a> na pískovišti.</p>'
+            '<div class="dole"><p class="veta"><span class="r">Přečti si to jako pohádku</span>'
+            '<span class="r r2">o <a class="w" href="/novy/skritek/"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span>skřítkovi</a>, '
+            '<a class="w d" href="/novy/delfin/"><span class="fig f-delfin" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt=""></span>delfínovi</a></span>'
+            '<span class="r r2">nebo <a class="w" href="/novy/robot/"><span class="fig f-robot" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt=""></span>robotovi</a> na pískovišti.</span></p>'
             '<p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>,<br>přečti si, <a class="j" href="/technicky/">jak to funguje</a>,<br>'
             'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></div></main></div>')
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
