@@ -448,24 +448,28 @@ TYPO_CSS = """<style>
 .ht h1{margin:0;font-size:clamp(40px,min(4.45vw,8.1vh),64px);line-height:1;font-weight:700;letter-spacing:-.045em}
 .ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
 .ht .lead{margin:20px 0 0;font-size:19px;line-height:1.5;font-weight:500;color:#cfd9ec;max-width:34em}
-.ht .dum{flex:0 1 340px;width:340px;max-width:100%;aspect-ratio:1000/645;object-fit:cover;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(233,238,247,.5)}
+.ht .dum{flex:0 1 360px;width:360px;max-width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .ht .dole{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 80px}
 .ht .veta{margin:0;font-size:clamp(26px,2.3vw,33px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
 .ht .dal{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#e9eef7}
 .ht .veta a,.ht .dal a{border-bottom:2px solid #fff;line-height:1.1}
 /* characters stand on their words; the lines below the first leave room for them */
-.ht .veta .r{display:block}.ht .veta .r2{margin-top:clamp(70px,10.5vh,100px)}
+.ht .veta .r{display:block}
+/* Kuba 13. 12.: the characters climb out of their word on hover (like kubanovak.cz, but only the figure, no background).
+   The figure box ends at the top of the word and clips, so the figure seems to rise out of it. */
 .ht .veta .w{position:relative;display:inline-block}
-.ht .veta .fig{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);pointer-events:none}
-.ht .veta .fig img{display:block;width:auto;height:clamp(64px,9.5vh,90px);animation:hop 4.5s ease-in-out infinite}
-.ht .veta .f-delfin img{height:clamp(78px,11.5vh,110px);margin-bottom:-10px;animation-delay:-1s}
-.ht .veta .f-robot img{height:clamp(58px,8.5vh,80px);image-rendering:pixelated;animation-delay:-2s}
+.ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none;padding:0 20px}
+.ht .veta .fig img{display:block;width:auto;height:clamp(84px,12vh,112px);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
+.ht .veta .f-delfin img{height:clamp(96px,14vh,128px)}
+.ht .veta .f-robot img{height:clamp(76px,11vh,100px);image-rendering:pixelated}
+.ht .veta .w:hover .fig img,.ht .veta .w:focus-visible .fig img{transform:translateY(0)}
+@media(hover:none){.ht .veta .fig{display:none}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
 @keyframes dash{to{stroke-dashoffset:-40}}
 @keyframes run{to{offset-distance:100%}}
-@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner,.ht .veta .fig img,.ht .st img{animation:none}}
+@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner,.ht .st img{animation:none}.ht .veta .fig img{transition:none}}
 @media(max-width:1180px){.ht .in{padding-inline:96px;padding-top:max(132px,15vh)}.ht .dum{flex-basis:250px;width:250px}.ht .hlava>div{flex-basis:400px}.ht .hlava{flex-wrap:nowrap;gap:32px}}
-@media(max-width:860px){.ht .hlava{flex-wrap:wrap}}
+@media(max-width:860px){.ht .hlava{flex-wrap:wrap}.ht .dum{width:100%;flex-basis:100%}}
 @media(max-width:860px){.ht .ringmap,.ht .st,.ht .runner{display:none}.ht .scr{min-height:0}.ht .in{padding:36px 22px 44px;gap:40px}
  .ht h1{font-size:40px}.ht .lead{font-size:18px}.ht .veta{font-size:26px}.ht .dal{font-size:18px}}
 </style>"""
@@ -494,7 +498,7 @@ def build_hub_typo():
     body = (f'<div class="scr">{ring}{st}<span class="runner" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-kniha.webp" alt=""></span>'
             '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
             '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></div>'
-            '<img class="dum" src="/obrazky/kyano/p1-dum.jpg" alt="Kyanotypie: skřítek Claude s papírky a Kuba s hrnkem v domě plném krabic"></div>'
+            '<img class="dum" src="/novy/obrazky/regal-kuba-skritek.jpg" alt="Kyanotypie: Kuba s hrnkem a skřítek Claude v kabátě z papírků před velkým regálem s knihami a krabicemi"></div>'
             '<div class="dole"><p class="veta"><span class="r">Přečti si to jako pohádku</span>'
             '<span class="r r2">o <a class="w" href="/novy/skritek/"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span>skřítkovi</a>, '
             '<a class="w d" href="/novy/delfin/"><span class="fig f-delfin" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt=""></span>delfínovi</a></span>'
