@@ -229,18 +229,21 @@ ROBOT = [
     ("k2", "Postav si vlastní", "r2", "Dvě zahrady za plotem. Robot nese kbelík přes plot k sousedovi.",
      ["Přes plot se nakloní soused. „Taky bych chtěl takové pískoviště.“",
       "„Tak si postav vlastní,“ řekne Kuba. „Klidně začni mým. Naklonuj si ho k sobě na zahradu celé. Nebo začni od písku a půjč si jen lopatky a formičky.“",
-      f"Robot přenese, co si soused vybere. Kubovy soukromé krabice zůstanou doma{co('klienti a osobní věci v kopii nejsou')}."],
-     ("Očištěná kopie", ["Kopie <code>kuba-claude_shared</code> je bez soukromých věcí. Na <a href=\"https://git.kubanovak.cz\">git.kubanovak.cz</a> je text pro tvého Clauda: projde ji s tebou a vezme jen to, co odsouhlasíš."])),
+      f"Robot se nejdřív zeptá, co soused rád staví a jak velké má pískoviště{co('jedna otázka: co děláš, jak AI používáš, jaký máš tarif')}. Pak přenese, co si soused vybere. Kubovy soukromé krabice zůstanou doma{co('klienti a osobní věci v kopii nejsou')}.",
+      f"„A co když mám jiného robota?“ Kuba mu podá jednu kartičku s nákresem. Tu přečte každý robot{co('lehká cesta: jeden text pro ChatGPT a Gemini')}."],
+     ("Očištěná kopie", ["Kopie <code>kuba-claude_shared</code> je bez soukromých věcí. Na <a href=\"https://git.kubanovak.cz\">git.kubanovak.cz</a> je text pro tvého Clauda: nejdřív se zeptá, kdo jsi, pak ji s tebou projde a vezme jen to, co odsouhlasíš. Pro ChatGPT a Gemini je tam přepínač na lehkou cestu, jeden text, který nic neotevírá."])),
     ("k3", "Tvůj hrad", "r3", "Robot boří jednu věž a vedle roste nová. Kolečko veze nové hračky, stará hračka leží v koši.",
      ["Teď je to sousedovo pískoviště. Hraje si a boří. Věž, která se nehodí, shodí a postaví jinou.",
       f"Nosí si svoje hračky a vyhazuje ty staré{co('smaže, co nepotřebuje, přidá vlastní skilly')}.",
       "Za týden už to není Kubův hrad, ale sousedův."],
-     ("Tvoje pravidla", ["<code>CLAUDE.md</code> a paměť se přepíšou na tebe. Claude se zeptá, co děláš, a navrhne, co nechat a co přidat."])),
+     ("Tvoje pravidla", ["<code>CLAUDE.md</code> a paměť se přepíšou na tebe. Claude navrhne, co nechat a co přidat, a tvůj profil zapíše do <code>memory/</code>. Proto drž svou kopii jako soukromou."])),
     ("k4", "Okoukej přes plot", "r4", "Robot na stoličce kouká přes plot a bere si kopii nového jeřábku. Původní jeřábek zůstává na místě.",
      [f"Kuba staví dál. Skoro každý týden přibude něco nového{co('kopie se obnovuje každý pátek')}.",
       "Soused může kdykoli kouknout přes plot, okoukat stavby a půjčit si novou hračku. Kubova hračka přitom zůstane u Kuby.",
-      "„A když ti něco rozbiju?“ „Neboj,“ řekne Kuba. „Mně nic neukradneš, ani nerozbiješ.“"],
-     ("Novinky bez přepsání", ["Řekni svému Claudovi, ať se podívá, co je nového v Kubově kopii. Vybere s tebou, co si vzít, a tvoje úpravy nepřepíše."])),
+      "„A když ti něco rozbiju?“ „Neboj,“ řekne Kuba. „Mně nic neukradneš, ani nerozbiješ.“",
+      f"„A když postavím lepší lopatku?“ „Podej mi ji přes plot,“ směje se Kuba. „Když se mi bude hodit, dám ji do bedny a připíšu, že je od tebe{co('příspěvek do složky prispevky/')}.“"],
+     ("Novinky a výměna", ["Řekni svému Claudovi, ať se podívá, co je nového v Kubově kopii. Vybere s tebou, co si vzít, a tvoje úpravy nepřepíše.",
+                            "Co ti funguje líp, pošli jako issue nebo pull request do <code>prispevky/</code>; co Kuba převezme, bude v dalším exportu s odkazem na tebe. Používat a upravovat to můžeš pro sebe, tým i při placené práci, jen to neprodávej dál."])),
 ]
 
 
@@ -273,9 +276,11 @@ DELFIN = [
      ("Paměť v souborech", ["Každý rozhovor začíná od nuly. Co má Claude vědět, žije v textových souborech v repu, které si na začátku přečte."])),
     ("k2", "Potopená knihovna", "d3", "Delfín se noří k potopené lodi, v podpalubí truhličky s cedulkami.",
      ["Na dně leží stará loď a v ní přes sto truhliček" + co("knowledge/, poznámky s know-how") + ". Na každé visí cedulka, co v ní je" + co("rozcestník README") + ".",
-      "Delfín nikdy neotvírá všechny. Přečte cedulky a vezme jen ty dvě tři, které dnes potřebuje.",
+      "Delfín nikdy neotvírá všechny. Loď má chodby a nad každou visí tabule, čí je" + co("obory: design, texty, maily, projekty…") + ". Zaplave jen do té, kterou dnes potřebuje, přečte cedulky a vezme dvě tři truhličky.",
+      "Když jich je potřeba víc, pošle napřed malou rybku" + co("subagent, skill brief-z-podkladu") + ". Ta je projde a donese mu jen lísteček s tím, co pro dnešek platí.",
       "Na víčku má každá truhlička mušli: bílá říká „ověřené“, šedá „jen tušíme“" + co("zdroj a jistota u každé poznámky") + "."],
-     ("Knihovna know-how", ["Ve složce <code>knowledge/</code> je jedna poznámka na jedno téma, se zdrojem a jistotou (vysoká, střední, nízká). Tvrzení v ní mají štítek důkaz, praxe nebo hypotéza. Každá složka má README, takže Claude čte jen to, co úkol potřebuje."])),
+     ("Knihovna know-how", ["Ve složce <code>knowledge/</code> je jedna poznámka na jedno téma, se zdrojem a jistotou (vysoká, střední, nízká). Tvrzení v ní mají štítek důkaz, praxe nebo hypotéza.",
+                           "Povinně se čte jen jádro <code>CLAUDE.md</code> a tabulka vzorců. Zbytek je za stránkami oborů v <code>obory/</code>: Claude otevře jen obor, do kterého úkol patří. Když je podkladů hodně, skill <code>brief-z-podkladu</code> je dá přečíst subagentovi a vrátí krátký brief s pravidly doslova."])),
     ("k3", "Triky v lahvích", "d4", "Delfín šťouchá do řady lahví se vzkazy.",
      ["Kolem lodi plavou láhve se vzkazy. V každé je jeden <strong>trik</strong>" + co("skill: návod na jednu práci") + ": jak vymyslet jméno, jak napsat nabídku, jak zkontrolovat smlouvu.",
       "Vzkaz neříká jen co dělat. Říká taky, které truhličky otevřít a jaké nářadí si vzít" + co("skill odkazuje na know-how a nástroje") + ".",
@@ -285,12 +290,14 @@ DELFIN = [
      ["U ústí jsou útesy. Kde se kdy nějaká lodička rozbila, je na mapě červený křížek" + co("seznam pastí") + ".",
       "Než delfín vyrazí, podívá se na mapu. Na stejném útesu se nerozbije dvakrát.",
       "A když najde nový, nakreslí křížek hned. Zítra by si nevzpomněl."],
-     ("Pasti", ["<code>knowledge/pasti/</code> se čtou před prací v daném oboru: co se pokazilo a pravidlo, jak tomu příště zabránit. Co se pokazí dvakrát, dostane řádek."])),
+     ("Pasti", ["<code>knowledge/pasti/</code> jsou rozdělené po oborech (vizuál a značka, texty a nabídky, čísla a skilly, systém). Čtou se jen před prací v tom oboru: co se pokazilo a jak tomu příště zabránit."])),
     ("k5", "Nový trik", "d6", "Večer: delfín u mola, na molu člověk s lucernou, mezi nimi plave nová láhev.",
      ["Večer připlave delfín k molu, kde stojí Kuba s lucernou.",
       "„Dnes se osvědčilo, jak se ptát na jméno,“ řekne delfín. „Mám to dát do nové láhve?“",
-      "„Dej,“ řekne Kuba. Láhev pluje ke druhým a zítra ji delfín najde, i když si nic nepamatuje" + co("nové know-how po Kubově schválení") + "."],
-     ("Systém se učí", ["Večerní úloha projde den. Nové know-how navrhne Kubovi ke schválení na kartičce. Když Kuba něco opravil, upraví rovnou návod, aby se to neopakovalo."])),
+      "„Dej,“ řekne Kuba. Láhev pluje ke druhým a zítra ji delfín najde, i když si nic nepamatuje" + co("nové know-how po Kubově schválení") + ".",
+      "Když Kuba něco vytkne poprvé, delfín si na dno položí jen mušličku" + co("signál v kalibraci") + ". Láhev s pravidlem z toho udělá až napodruhé. A láhve, které nikdo dlouho neotevřel, pomalu klesnou hlouběji" + co("životní cyklus pravidel") + "."],
+     ("Systém se učí", ["Večerní úloha projde den a nové know-how navrhne Kubovi ke schválení na kartičce.",
+                         "Výtka se nejdřív zapíše jen jako signál do <code>memory/kalibrace-signaly.md</code>. Pravidlo vzniká až při druhém výskytu, jednou větou na jednom místě, a starší verzi nahradí. Dvakrát týdně se pravidla posoudí podle toho, co stojí jejich porušení a jak často pomohla; nepoužívaná jdou níž (<code>workflows/zivotni-cyklus-pravidel.md</code>)."])),
 ]
 
 
@@ -305,8 +312,8 @@ def build_delfin():
                           tech=f'<div class="tech"><span class="kap">Doopravdy</span><h2 tabindex="-1">{tt}</h2>' + "".join(f"<p>{x}</p>" for x in tp) + "</div>"))
     pages.append(dict(id="konec", nazev="Na konec", img=D + "d2.jpg", alt="Delfín ve skoku, pod ním orazítkované věci, které roztřídil.",
                       html='<span class="kap">Na konec</span><h2 tabindex="-1">Co si odnést</h2>'
-                           '<ol class="body5"><li>Claude si nic nepamatuje, pamatují si soubory.</li><li>Know-how je v knihovně s cedulkami, zdrojem a jistotou.</li>'
-                           '<li>Skill je návod na jednu práci a ví, kterou knihu otevřít.</li><li>Co se pokazilo, je na mapě, aby se to nestalo znovu.</li><li>Co se osvědčí, večer navrhne jako nový trik a Kuba ho schválí.</li></ol>'
+                           '<ol class="body5"><li>Claude si nic nepamatuje, pamatují si soubory.</li><li>Know-how je v knihovně s cedulkami, zdrojem a jistotou, rozdělené po oborech.</li>'
+                           '<li>Skill je návod na jednu práci a ví, kterou knihu otevřít.</li><li>Co se pokazilo, je na mapě, aby se to nestalo znovu.</li><li>Co se osvědčí, večer navrhne jako nový trik a Kuba ho schválí. Pravidlo vzniká až napodruhé.</li></ol>'
                            '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/technicky/">Technický popis</a><a href="/novy/">Úvod</a></p>'))
     book(pages, "delfin", "Delfín u ústí řeky · Skřítek Claude",
          "Krátká pohádka v gyotaku o knihovně know-how a skillech osobního systému na Claude Code: potopená knihovna, triky v lahvích a mapa útesů.",
