@@ -412,18 +412,18 @@ TYPO_CSS = """<style>
 .ht :focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
 .ht .in{max-width:1240px;margin:0 auto;padding-inline:max(4.5vw,20px);box-sizing:border-box}
 .ht .scr{min-height:100svh;display:flex;flex-direction:column}
-.ht nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:52px;font-size:14px;font-weight:500}
+.ht nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;height:52px;font-size:13px;font-weight:500}
 .ht nav.top a{color:var(--pale)}.ht nav.top a:hover{color:var(--fg)}
 .ht .hlava{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:end;padding-top:clamp(8px,2.5vh,28px)}
 .ht h1{margin:0;font-size:clamp(36px,min(4.3vw,7.4vh),58px);line-height:.96;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
 .ht .kolo{display:inline-block;width:.34em;height:.34em;margin-left:.16em;vertical-align:.55em;border-radius:50%;background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
-.ht .lead{margin:0;font-size:clamp(17px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
+.ht .lead{margin:0;font-size:clamp(18px,1.35vw,19px);line-height:1.45;font-weight:500;color:var(--pale);max-width:30em}
 /* six things: a row of small floating pieces with a title and one line */
 .ht .veci{list-style:none;margin:auto 0 0;padding:clamp(22px,4.5vh,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.2vh,22px) 40px}
 .ht .veci li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
 .ht .veci img{grid-row:span 2;height:clamp(40px,6.4vh,54px);width:48px;object-fit:contain;animation:vznes 7s ease-in-out infinite}
 .ht .veci li:nth-child(2n) img{animation-delay:-2.5s}.ht .veci li:nth-child(3n) img{animation-delay:-4.5s}
-.ht .veci b{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.ht .veci b{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 .ht .veci span{font-size:13px;line-height:1.4;color:var(--pale);text-wrap:pretty}
 /* the sentence */
 .ht .veta{margin:auto 0 0;padding-top:clamp(120px,19vh,170px);font-size:clamp(26px,min(2.8vw,5.6vh),40px);line-height:1.15;font-weight:600;letter-spacing:-.028em;white-space:nowrap}
@@ -433,7 +433,7 @@ TYPO_CSS = """<style>
 .ht .veta .fig img,.ht .veta .fig svg{display:block;height:clamp(84px,14vh,118px);width:auto;animation:hop 4.6s ease-in-out infinite}
 .ht .veta .f-robot img{height:clamp(76px,12.5vh,104px);image-rendering:pixelated;animation-delay:-2s}
 .ht .veta .pod{position:absolute;left:0;right:0;top:calc(100% + 8px);font-size:13px;line-height:1.35;font-weight:500;letter-spacing:0;color:var(--pale);white-space:nowrap}
-.ht .dal{margin:clamp(44px,7vh,60px) 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5;font-weight:500;color:var(--pale)}
+.ht .dal{margin:clamp(44px,7vh,60px) 0 0;font-size:clamp(18px,1.35vw,19px);line-height:1.5;font-weight:500;color:var(--pale)}
 .ht .dal a{color:var(--fg);border-bottom:2px solid var(--soft);transition:border-color .2s}.ht .dal a:hover{border-color:var(--fg)}
 .ht .dal .ai{border-color:var(--acc)}
 .ht .pata{margin-top:clamp(22px,4vh,40px);padding:14px 0 22px;border-top:1px solid var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--pale)}
