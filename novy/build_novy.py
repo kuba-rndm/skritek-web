@@ -4,7 +4,7 @@
   novy/index.html          hub, type version: the tales as one sentence with characters on their words (old hub in novy/a/)
   novy/skritek/index.html  the elf tale as full-screen chapters; text and "doopravdy" side come from zdroj/dum.html
   novy/robot/index.html    robot on the sandbox: draft text (sharing and the whole), 1-bit + one pink metro line
-  novy/delfin/index.html   dolphin: direction preview (gyotaku), story in preparation
+  novy/delfin/index.html   dolphin tale, nautical chart illustrations (13. 12.)
   novy/varianty/index.html three ways to bring in the technical version, the built one and two sketches
 
 Run: python3 novy/build_novy.py (from the repo root or anywhere). Pages are noindex until Kuba switches them live."""
@@ -269,29 +269,29 @@ def build_robot():
 # ---------- dolphin at the river mouth: the knowledge base and skills ----------
 D = "/novy/obrazky/delfin/"
 DELFIN = [
-    ("k1", "Delfín u ústí", "d1", "Otisk delfína tuší, k němu červeně orazítkované ústí řeky, městečko s majákem a papírové lodičky s dopisy.",
+    ("k1", "Delfín u ústí", "m-k1", "Námořní mapa: delfín v ústí řeky zdraví papírové lodičky s dopisy z městečka, pod hladinou leží potopená loď.",
      ["Kousek od městečka, tam kde se řeka vlévá do moře, žije <strong>delfín Claude</strong>" + co("Claude Code") + ".",
       "Řeka mu každý den přinese lodičky s otázkami z města: jak pojmenovat cukrárnu, jak napsat dopis, jak nakreslit ceduli.",
       "Delfín je chytrý, jenže s každým přílivem zapomene, co věděl. Všechno důležité proto leží dole na dně."],
      ("Paměť v souborech", ["Každý rozhovor začíná od nuly. Co má Claude vědět, žije v textových souborech v repu, které si na začátku přečte."])),
-    ("k2", "Potopená knihovna", "d3", "Delfín se noří k potopené lodi, v podpalubí truhličky s cedulkami.",
+    ("k2", "Potopená knihovna", "m-k2", "Řez potopenou lodí: chodby s tabulemi, v nich truhličky s cedulkami a mušlemi, delfín se noří a malá rybka plave napřed.",
      ["Na dně leží stará loď a v ní přes sto truhliček" + co("knowledge/, poznámky s know-how") + ". Na každé visí cedulka, co v ní je" + co("rozcestník README") + ".",
       "Delfín nikdy neotvírá všechny. Loď má chodby a nad každou visí tabule, čí je" + co("obory: design, texty, maily, projekty…") + ". Zaplave jen do té, kterou dnes potřebuje, přečte cedulky a vezme dvě tři truhličky.",
       "Když jich je potřeba víc, pošle napřed malou rybku" + co("subagent, skill brief-z-podkladu") + ". Ta je projde a donese mu jen lísteček s tím, co pro dnešek platí.",
       "Na víčku má každá truhlička mušli: bílá říká „ověřené“, šedá „jen tušíme“" + co("zdroj a jistota u každé poznámky") + "."],
      ("Knihovna know-how", ["Ve složce <code>knowledge/</code> je jedna poznámka na jedno téma, se zdrojem a jistotou (vysoká, střední, nízká). Tvrzení v ní mají štítek důkaz, praxe nebo hypotéza.",
                            "Povinně se čte jen jádro <code>CLAUDE.md</code> a tabulka vzorců. Zbytek je za stránkami oborů v <code>obory/</code>: Claude otevře jen obor, do kterého úkol patří. Když je podkladů hodně, skill <code>brief-z-podkladu</code> je dá přečíst subagentovi a vrátí krátký brief s pravidly doslova."])),
-    ("k3", "Triky v lahvích", "d4", "Delfín šťouchá do řady lahví se vzkazy.",
+    ("k3", "Triky v lahvích", "m-k3", "Delfín šťouchá do řady lahví se vzkazy, tečkované čáry je spojují s truhličkami na dně.",
      ["Kolem lodi plavou láhve se vzkazy. V každé je jeden <strong>trik</strong>" + co("skill: návod na jednu práci") + ": jak vymyslet jméno, jak napsat nabídku, jak zkontrolovat smlouvu.",
       "Vzkaz neříká jen co dělat. Říká taky, které truhličky otevřít a jaké nářadí si vzít" + co("skill odkazuje na know-how a nástroje") + ".",
       "Když přijde lodička s cedulí pro cukrárnu, delfín sáhne po láhvi Jména."],
      ("Skilly", ["Skill je složka se souborem <code>SKILL.md</code>, šablonami a skripty. Claude si ho otevře, když na něj úkol sedí, a skill mu řekne, které poznámky z knihovny číst."])),
-    ("k4", "Mapa útesů", "d5", "Delfín plave kolem útesů označených červenými křížky, u nich rozbité lodičky.",
+    ("k4", "Mapa útesů", "m-k4", "Mapa pobřeží: útesy s červenými křížky a rozbitými lodičkami, delfín plave po tečkované bezpečné trase.",
      ["U ústí jsou útesy. Kde se kdy nějaká lodička rozbila, je na mapě červený křížek" + co("seznam pastí") + ".",
       "Než delfín vyrazí, podívá se na mapu. Na stejném útesu se nerozbije dvakrát.",
       "A když najde nový, nakreslí křížek hned. Zítra by si nevzpomněl."],
      ("Pasti", ["<code>knowledge/pasti/</code> jsou rozdělené po oborech (vizuál a značka, texty a nabídky, čísla a skilly, systém). Čtou se jen před prací v tom oboru: co se pokazilo a jak tomu příště zabránit."])),
-    ("k5", "Nový trik", "d6", "Večer: delfín u mola, na molu člověk s lucernou, mezi nimi plave nová láhev.",
+    ("k5", "Nový trik", "m-k5", "Večer u mola: Kuba s lucernou, delfín ve vodě a mezi nimi nová láhev se vzkazem.",
      ["Večer připlave delfín k molu, kde stojí Kuba s lucernou.",
       "„Dnes se osvědčilo, jak se ptát na jméno,“ řekne delfín. „Mám to dát do nové láhve?“",
       "„Dej,“ řekne Kuba. Láhev pluje ke druhým a zítra ji delfín najde, i když si nic nepamatuje" + co("nové know-how po Kubově schválení") + ".",
@@ -302,7 +302,7 @@ DELFIN = [
 
 
 def build_delfin():
-    pages = [dict(id="obalka", nazev="Delfín u ústí řeky", img=D + "gyotaku.jpg", alt="Gyotaku: otisk delfína tuší, kolem červené vlnky, kompas a městečko.",
+    pages = [dict(id="obalka", nazev="Delfín u ústí řeky", img=D + "m-obalka.jpg", alt="Stará námořní mapa ústí řeky: městečko s majákem, papírové lodičky a delfín ve skoku.",
                   html='<span class="kap">Pohádka 2 ze 3 · 3 min</span><h1 tabindex="-1">Delfín u ústí řeky</h1>'
                        '<p>O potopené knihovně a trikách v lahvích: jak Claude ví, co ví, a jak se učí nové věci.</p>'
                        '<ol class="obsah">' + "".join(f'<li><a href="#{k}" data-skok="{k}"><b>Kapitola {n}</b><span>{t}</span></a></li>' for n, (k, t, *_) in enumerate(DELFIN, 1)) + '</ol>' + NAVOD)]
@@ -310,14 +310,14 @@ def build_delfin():
         pages.append(dict(id=k, nazev=f"Kapitola {n} · {t}", img=f"{D}{img}.jpg", alt=alt,
                           html=f'<span class="kap">Kapitola {n}</span><h2 tabindex="-1">{t}</h2>' + "".join(f"<p>{x}</p>" for x in paras),
                           tech=f'<div class="tech"><span class="kap">Doopravdy</span><h2 tabindex="-1">{tt}</h2>' + "".join(f"<p>{x}</p>" for x in tp) + "</div>"))
-    pages.append(dict(id="konec", nazev="Na konec", img=D + "d2.jpg", alt="Delfín ve skoku, pod ním orazítkované věci, které roztřídil.",
+    pages.append(dict(id="konec", nazev="Na konec", img=D + "m-konec.jpg", alt="Delfín ve skoku nad mělčinou, na ní truhlička, láhev, mapa s křížkem, lodička a lucerna.",
                       html='<span class="kap">Na konec</span><h2 tabindex="-1">Co si odnést</h2>'
                            '<ol class="body5"><li>Claude si nic nepamatuje, pamatují si soubory.</li><li>Know-how je v knihovně s cedulkami, zdrojem a jistotou, rozdělené po oborech.</li>'
                            '<li>Skill je návod na jednu práci a ví, kterou knihu otevřít.</li><li>Co se pokazilo, je na mapě, aby se to nestalo znovu.</li><li>Co se osvědčí, večer navrhne jako nový trik a Kuba ho schválí. Pravidlo vzniká až napodruhé.</li></ol>'
                            '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/technicky/">Technický popis</a><a href="/">Úvod</a></p>'))
     book(pages, "delfin", "Delfín u ústí řeky · Skřítek Claude",
-         "Krátká pohádka v gyotaku o knihovně know-how a skillech osobního systému na Claude Code: potopená knihovna, triky v lahvích a mapa útesů.",
-         "t-delfin", D + "d1.jpg")
+         "Krátká pohádka v ilustracích staré námořní mapy o knihovně know-how a skillech osobního systému na Claude Code: potopená knihovna, triky v lahvích a mapa útesů.",
+         "t-delfin", D + "m-obalka.jpg")
 
 
 # Hub: everything above the links sits on cyanotype blue. Pieces are separate transparent sprites
