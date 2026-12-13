@@ -1,284 +1,57 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8">
-<title>Skřítek Claude a jeho kamarádi</title>
-<meta name="claude:search" content="Ilustrovaná pohádka v kyanotypii o tom, jak funguje osobní pracovní systém designéra a stratéga postavený na Claude Code, a k ní technický popis stejných kapitol pro neprogramátory. Přepínač nahoře mezi Skřítky a Technicky, mapa domu s legendou a diagram zapojení složek, hooků, skillů a rutin.">
+<html lang="cs"><head><link rel="canonical" href="https://skritek.kubanovak.cz/"><meta charset="utf-8">
+<title>Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách</title>
+<meta name="description" content="Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="artifact-thumbnail" href="obrazky/kyano/mapa-dum.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<meta property="og:title" content="Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách"><meta property="og:description" content="Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub."><meta property="og:image" content="https://skritek.kubanovak.cz/novy/obrazky/kusy/skritek-kniha.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
-/* VOICE: warm, unhurried bedtime story that turns into a clear manual on one click.
-   IDEA: a cyanotype print: paper-white figures exposed on prussian blue, the house as a blueprint.
-   PICTURE: the cyanotype map with numbered strings; in Technicky the same house as a wiring diagram.
-   COLOUR and TYPE: prussian blue fields, paper white, one warm accent for pins; Literata for the tale, IBM Plex for the manual.
-   LAYOUT: blue band with title and toggle, map full width, one reading column; Technicky puts a small picture beside each chapter. */
-:root { color-scheme: light dark; --blue: #173f7d; --deep: #0f2c5a; --paper: light-dark(#fbfaf6, #0d1a30); --ink: light-dark(#13213b, #e9eef7);
-  --ink2: light-dark(#4a5670, #a9b7cf); --line: light-dark(#dfe3ea, #22385c); --pin: #f2b84b; --code: light-dark(#eaeef5, #182b4a); }
-:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
-* { box-sizing: border-box; min-width: 0 }
-html { scroll-padding-top: 80px }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.62 "Literata", Georgia, serif; overflow-x: clip }
-.top { background: var(--blue); color: #f3f6fb; padding: clamp(28px, 5vw, 64px) max(5vw, 16px) 20px;
-  padding-left: max(5vw, 16px, env(safe-area-inset-left)); padding-right: max(5vw, 16px, env(safe-area-inset-right));
-  background-image: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.08), transparent 60%); }
-.top-in { max-width: 1100px; margin: 0 auto }
-h1 { font: 600 clamp(36px, 6vw, 60px)/1.04 "Literata", serif; margin: 0 0 12px; letter-spacing: -.02em; text-wrap: balance }
-.lead { font: 400 18px/1.5 "IBM Plex Sans", sans-serif; max-width: 640px; color: #d6e0f0; margin: 0 }
-.prep { position: sticky; top: 0; z-index: 5; background: var(--blue); padding: 12px max(5vw, 16px); }
-.seg { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; background: var(--deep); border-radius: 999px; padding: 5px; width: fit-content }
-.seg a { font: 500 16px/1 "IBM Plex Sans", sans-serif; color: #c8d5ea; text-decoration: none; padding: 13px 22px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center }
-.seg a[aria-current=page] { background: #f3f6fb; color: var(--deep) }
-.seg a:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px }
-.band-map { background: var(--blue); padding: 8px max(5vw, 16px) clamp(28px, 4vw, 56px) }
-.mapa { position: relative; max-width: 1100px; margin: 0 auto }
-.mapa img { width: 100%; height: auto; display: block; border-radius: 4px }
-.pin { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center }
-.pin span { width: 28px; height: 28px; border-radius: 50%; background: var(--pin); color: #10213f; font: 600 14px/28px "IBM Plex Sans", sans-serif; text-align: center; box-shadow: 0 0 0 2px #10213f }
-.pin i { position: absolute; left: 50%; top: calc(100% - 4px); transform: translateX(-50%); white-space: nowrap; font: 500 12px/1 "IBM Plex Sans", sans-serif; font-style: normal;
-  background: #f3f6fb; color: var(--deep); padding: 5px 8px; border-radius: 4px; opacity: 0; pointer-events: none }
-.pin:hover i, .pin:focus-visible i { opacity: 1 }
-@media (min-width: 900px) { .pin i { opacity: .95; font-size: 11px; padding: 4px 6px } .pin:hover i { opacity: 1; z-index: 3 } .pin:hover { z-index: 3 } } .pin:hover span { background: #fff }
-.pin:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50% }
-.legenda li.svit { background: rgba(242,184,75,.22); border-radius: 6px; outline: 2px solid var(--pin); outline-offset: 4px }
-.cap-m { display: none }
-.mob { display: none; list-style: none; margin: 0; padding: 0; counter-reset: k }
-.mob li { position: relative; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 10px 12px; margin: 0 0 22px; background: rgba(255,255,255,.06); font: 14px/1.4 "IBM Plex Sans", sans-serif }
-.mob li:first-child { border-color: var(--pin) }
-.mob li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); color: #e9eef7; font-size: 15px }
-.mob strong { display: block; color: #fff } .mob span { display: block; color: #c8d5ea } .mob code { display: block; width: fit-content; margin-top: 6px; background: rgba(255,255,255,.1); color: #e9eef7; font-size: 12px }
-.leg { max-width: 1100px; margin: 16px auto 0; font: 15px "IBM Plex Sans", sans-serif; color: #e9eef7 } .leg summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; list-style: none; background: #f3f6fb; color: var(--deep); font-weight: 600; padding: 10px 18px; border-radius: 999px } .leg summary::-webkit-details-marker { display: none } .leg summary::after { content: "▾"; font-size: 14px } .leg[open] summary::after { content: "▴" } .leg summary:hover { background: #fff } .leg summary:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px }
-.legenda { max-width: 1100px; margin: 12px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 26px;
-  font: 14px/1.45 "IBM Plex Sans", sans-serif; color: #c8d5ea }
-.legenda li { display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 8px }
-.legenda b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--pin); color: #10213f; font-size: 12px; line-height: 22px; text-align: center }
-.legenda strong { display: block; color: #fff; font-weight: 600 }
-.cteni { max-width: 700px; margin: 0 auto; padding: 8px max(5vw, 16px) 72px }
-h2 { font: 600 30px/1.1 "Literata", serif; margin: 56px 0 16px; text-wrap: balance }
-.kap { display: block; font: 500 14px/1 "IBM Plex Sans", sans-serif; color: var(--ink2); margin-bottom: 8px }
-p { margin: 0 0 16px }
-.co { font: 400 .78em "IBM Plex Sans", sans-serif; color: var(--ink2) }
-body.bez .co { display: none }
-code { font: .84em "IBM Plex Mono", monospace; background: var(--code); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere }
-figure { margin: 28px calc(-1 * max(0px, min(160px, (100vw - 700px) / 2 - 24px))) }
-figure img { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--blue) }
-figcaption { font: 14px/1.45 "IBM Plex Sans", sans-serif; color: var(--ink2); margin: 8px auto 0; max-width: 700px }
-.prepinac2 { font: 14px "IBM Plex Sans", sans-serif; color: var(--ink2); display: flex; gap: 10px; align-items: center; margin: 24px 0 0 }
-.prepinac2 button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 44px; cursor: pointer }
-.prepinac2 button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
-ol { padding-left: 1.2em } li { margin-bottom: 6px }
-.scroll { overflow-x: auto; margin-bottom: 24px }
-table { border-collapse: collapse; width: 100%; font: 14px/1.45 "IBM Plex Sans", sans-serif }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-top: 1px solid var(--line) }
-th { color: var(--ink2); font-weight: 500 } td:first-child { font-weight: 500; width: 38% }
-/* Technicky */
-#technicky { font-family: "IBM Plex Sans", sans-serif; font-size: 16px }
-.uvod { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(20px, 3vw, 40px); align-items: start }
-.uvod.velka { grid-template-columns: minmax(0, 1fr) }
-.u-map { position: relative; margin: 0 }
-.uvod .mapa { max-width: none } .uvod .dia-wrap { max-width: none }
-.zoom { position: absolute; right: 8px; top: 8px; z-index: 4; font: 500 13px/1 "IBM Plex Sans", sans-serif; border: 0; border-radius: 999px; padding: 8px 12px; background: rgba(243,246,251,.92); color: var(--deep); cursor: pointer }
-.zoom-s { position: static; margin-left: 6px; vertical-align: baseline; padding: 6px 11px }
-.zoom:hover { background: #fff } .zoom:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px }
-.u-side { font: 15px/1.45 "IBM Plex Sans", sans-serif; color: #e9eef7; position: sticky; top: 84px }
-.u-tabs { display: inline-flex; gap: 4px; background: var(--deep); border-radius: 999px; padding: 4px; margin-bottom: 14px }
-.u-tabs button { font: 500 14px/1 "IBM Plex Sans", sans-serif; border: 0; background: none; color: #c8d5ea; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 38px }
-.u-tabs button[aria-selected=true] { background: #f3f6fb; color: var(--deep) }
-.u-tabs button:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px }
-.toc { list-style: none; margin: 0; padding: 0 }
-.toc a { display: block; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.18); color: #fff; text-decoration: none; font-weight: 500 }
-.toc a b { display: block; font-weight: 400; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #a9bbd8; margin-bottom: 1px }
-.toc a:hover { color: var(--pin) }
-.u-side .legenda { max-width: none; margin: 0; grid-template-columns: 1fr; gap: 8px; max-height: min(64vh, 560px); overflow: auto; padding-right: 6px; overscroll-behavior: contain }
-.u-side [hidden] { display: none !important }
-@media (max-width: 600px) { .uvod .mob li { margin-bottom: 14px; padding: 8px 10px; font-size: 13px } }
-@media (min-width: 900px) { .uvod:not(.velka) .pin i { opacity: 0 } .uvod:not(.velka) .pin:hover i, .uvod:not(.velka) .pin:focus-visible i { opacity: 1 } }
-@media (max-width: 900px) { .uvod { grid-template-columns: minmax(0, 1fr) } .u-side { position: static } .uvod .u-map .mapa { max-width: 560px; margin: 0 auto } .zoom { display: none } .u-side .legenda { max-height: none } }
-.dia-band { background: var(--blue); color: #e9eef7; padding: 8px max(5vw, 16px) clamp(28px, 4vw, 56px) }
-.dia-wrap { max-width: 1100px; margin: 0 auto; overflow-x: auto }
-.dia { display: block; width: 100%; min-width: 640px; height: auto; color: #e9eef7 }
-.dia .zone { fill: rgba(255,255,255,.04); stroke: rgba(255,255,255,.22); stroke-dasharray: 4 4 }
-.dia .b { fill: rgba(255,255,255,.07); stroke: rgba(255,255,255,.55) }
-.dia .hot { stroke: var(--pin); stroke-width: 2 }
-.dia .a { stroke: currentColor; stroke-width: 1.4 }
-.dia text { fill: currentColor; font-family: "IBM Plex Sans", sans-serif }
-.dia .h { font-size: 15px; font-weight: 600 } .dia .t { font-size: 14px; font-weight: 600 }
-.dia .s { font-size: 12px; fill: #c8d5ea } .dia .m { font: 12px "IBM Plex Mono", monospace }
-.dia .i { font-size: 12px; font-style: italic; fill: var(--pin) } .dia .l { font-size: 12px; fill: var(--pin) }
-.dia-cap { max-width: 1100px; margin: 12px auto 0; font-size: 14px; color: #c8d5ea }
-.tech { max-width: 1100px; margin: 0 auto; padding: 8px max(5vw, 16px) 72px }
-.tk h2 { font-family: "IBM Plex Sans", sans-serif; font-size: 26px; letter-spacing: -.01em }
-.min { font-weight: 400; opacity: .75; margin-left: 6px; font-size: 14px }
-.tk-head { display: flex; align-items: flex-end; gap: 18px; margin-top: 56px }
-.tk-head h2 { margin: 0 0 18px }
-.tk-head .sym { width: 150px; height: 150px; display: block; border-radius: 6px 6px 0 0; margin-bottom: -1px }
-.tk-dia { margin: 0 0 24px; background: #03336a; color: #e9eef7; border-radius: 0 6px 6px 6px; padding: 20px 20px 16px }
-.tk-dia .dia-wrap { overflow-x: auto }
-.dia2 { min-width: 560px }
-.dia .a2 { stroke: rgba(255,255,255,.55); stroke-width: 1.2 }
-.dia .dot { fill: #e9eef7 } .dia .hotf { fill: var(--pin) }
-.dia .hotbar { fill: rgba(242,184,75,.22); stroke: var(--pin) }
-.dia .t2 { font-size: 14px; font-weight: 600; fill: #fff }
-.tk-text { max-width: 720px }
-.tk-g { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start }
-.tk-g img { width: 100%; height: auto; border-radius: 4px; background: var(--blue) }
-.dl { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 10px 20px; margin: 8px 0 0; font-size: 15px }
-.dl dt { font-weight: 600; border-top: 1px solid var(--line); padding-top: 8px }
-.dl dd { margin: 0; border-top: 1px solid var(--line); padding-top: 8px; color: var(--ink2) }
-.dl.wide { max-width: 780px }
-.pata a { color: var(--ink) }
-.toplink { margin: 14px 0 0; font: 500 16px "IBM Plex Sans", sans-serif } .toplink a { color: #fff; text-underline-offset: 3px } .toplink a:hover { color: var(--pin) }
-.cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 10px 18px; border-radius: 999px; background: #f3f6fb; color: var(--deep); font: 600 15px "IBM Plex Sans", sans-serif; text-decoration: none }
-.cta:hover { background: #fff } .cta:focus-visible { outline: 2px solid var(--pin); outline-offset: 2px }
-.cta2 { background: transparent; color: #f3f6fb; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6) } .cta2:hover { background: rgba(255,255,255,.1) }
-.konec { background: var(--blue); color: #e9eef7; padding: 40px max(5vw, 16px) 48px }
-.konec-in { max-width: 700px; margin: 0 auto; font: 16px/1.55 "IBM Plex Sans", sans-serif }
-.konec-in.k-c { max-width: calc(700px - 2 * max(5vw, 16px)) } .konec-in.k-t { max-width: 1100px } .konec-in.k-t > * { max-width: 720px }
-.bar { display: flex; justify-content: space-between; gap: 16px; margin: calc(-1 * clamp(28px, 5vw, 64px)) calc(-1 * max(5vw, 16px)) clamp(20px, 3vw, 40px); padding: 14px max(5vw, 16px) 0; font: 500 14px "IBM Plex Sans", sans-serif }
-.bar a { color: #f3f6fb; text-decoration: none } .bar a:hover { text-decoration: underline }
-.konec h2 { font-family: "IBM Plex Sans", sans-serif; margin: 0 0 12px; color: #fff } .konec p { margin: 0 0 8px } .konec a:not(.cta) { color: #fff }
-.konec-btn .cta { margin-right: 8px }
-.pata { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid var(--line); font: 14px/1.5 "IBM Plex Sans", sans-serif; color: var(--ink2); padding: 16px max(5vw, 16px) 28px }
-.pata .pl { display: flex; gap: 24px } .pata .soc { color: var(--ink2) } .pata .soc a { margin: 0 2px } .pata .ps { flex-basis: 100%; font-size: 12.5px } .pata .motto { quotes: none; font: italic 15px/1.5 "Literata", serif; color: var(--ink) }
-@media (max-width: 600px) { .pata { flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 0 16px; padding: 18px 0 28px } .pata .pl { gap: 18px } .pata .ps { margin-top: 6px } }
-@media (min-width: 1600px) { .bar, .pata { padding-left: 40px; padding-right: 40px } .bar { font-size: 16px; padding-top: 18px } .pata { font-size: 15px }
-  body { font-size: 18px } #technicky { font-size: 17px } .tech, .top-in, .dia-wrap, .dia-cap, .mapa, .leg, .legenda, .konec-in.k-t, .uvod { max-width: 1180px } .cteni { max-width: 740px } .konec-in.k-c { max-width: calc(740px - 2 * max(5vw, 16px)) } }
-@media (max-width: 900px) { .legenda { grid-template-columns: repeat(2, minmax(0, 1fr)) } .tk-g { grid-template-columns: 150px minmax(0, 1fr); gap: 20px } .dl { grid-template-columns: minmax(0, 130px) minmax(0, 1fr) } }
-@media (max-width: 600px) {
-  .tk-dia { padding: 12px } .tk-head .sym { width: 84px; height: 84px } .tk-head { gap: 12px; margin-top: 40px } .tk-head h2 { margin-bottom: 12px } .dia2 { min-width: 700px } .min { display: block; margin: 4px 0 0; font-size: 12px } .seg a { flex-direction: column; align-items: flex-start; line-height: 1.1 }
-  body { font-size: 16px } .legenda { grid-template-columns: 1fr }
-  .pin { width: 32px; height: 32px } .pin span { width: 20px; height: 20px; font-size: 11px; line-height: 20px; box-shadow: 0 0 0 1.5px #10213f } .pin i { display: none }
-  .dia-wrap { display: none } .mob { display: block } .cap-d { display: none } .cap-m { display: inline } .dia-cap { margin-top: 4px }
-  .seg a { padding: 12px 16px } .tk-g { grid-template-columns: 1fr; gap: 14px } .tk-g img { max-width: 320px }
-  .dl { grid-template-columns: 1fr; gap: 0 } .dl dd { border-top: 0; padding-top: 2px; margin-bottom: 10px }
-  table { font-size: 13px } .stack thead { display: none } .stack tr { display: grid; padding-block: 10px; border-top: 1px solid var(--line) }
-  .stack td { border: 0; padding: 2px 0; width: auto !important }
-}
-@media (prefers-reduced-motion: no-preference) { .seg a { transition: background .2s, color .2s } }
-</style></head><body>
-<header class="top"><div class="bar"><a href="https://kubanovak.cz">kubanovak.cz</a><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></div><div class="top-in">
-<h1>Dům se skřítky</h1>
-<p class="lead">Osobní pracovní systém pro designérskou a strategickou praxi (značky, texty, klientské projekty), postavený na Claude Code. Postavil si ho designér a stratég Kuba. Technicky, nebo jako pohádka: stejné kapitoly, vyber si.</p>
-</div></header>
-<nav class="prep" aria-label="Způsob čtení"><div class="seg">
-<a href="/" id="nav-skritci" aria-current="page">Pohádka se skřítky <span class="min">8 min</span></a><a href="/technicky/" id="nav-technicky">Technicky <span class="min">6 min čtení</span></a>
-</div></nav>
-
-<main id="skritci" data-view>
-<section class="band-map" aria-label="Mapa domu"><div class="uvod"><div class="u-map"><div class="mapa"><img src="obrazky/kyano/mapa-dum.jpg" alt="Kyanotypie: uprostřed skřítek Claude u police s knihami a krabicemi, od něj vedou nitě k věcem v domě: dílna v krabici, lednice, kukačky, pero, stolek s větrníkem, sešit, koště, zvonek, schránka, holub, trezor na obláčku, pískoviště, přesýpací hodiny a schody." width="1400" height="933"><button type="button" class="pin" data-n="1" style="left:39%;top:47%" title="Knihovna v pracovně" aria-label="1: Knihovna v pracovně, ukázat v legendě"><span>1</span><i>Knihovna v pracovně</i></button><button type="button" class="pin" data-n="2" style="left:55.5%;top:46%" title="Krabice na regálu" aria-label="2: Krabice na regálu, ukázat v legendě"><span>2</span><i>Krabice na regálu</i></button><button type="button" class="pin" data-n="3" style="left:57.5%;top:56.5%" title="Nářadí a stroje" aria-label="3: Nářadí a stroje, ukázat v legendě"><span>3</span><i>Nářadí a stroje</i></button><button type="button" class="pin" data-n="4" style="left:82.5%;top:22.5%" title="Tajná dílna ve sklepě" aria-label="4: Tajná dílna ve sklepě, ukázat v legendě"><span>4</span><i>Tajná dílna ve sklepě</i></button><button type="button" class="pin" data-n="5" style="left:90.0%;top:37.5%" title="Lednice s papírky a domácím řádem" aria-label="5: Lednice s papírky a domácím řádem, ukázat v legendě"><span>5</span><i>Lednice s papírky a domácím řádem</i></button><button type="button" class="pin" data-n="6" style="left:89.0%;top:55.0%" title="Hodiny s kukačkou" aria-label="6: Hodiny s kukačkou, ukázat v legendě"><span>6</span><i>Hodiny s kukačkou</i></button><button type="button" class="pin" data-n="7" style="left:83.0%;top:70.0%" title="Skřítek s perem" aria-label="7: Skřítek s perem, ukázat v legendě"><span>7</span><i>Skřítek s perem</i></button><button type="button" class="pin" data-n="8" style="left:73.0%;top:82.5%" title="Stolek s kartičkami a větrníkem" aria-label="8: Stolek s kartičkami a větrníkem, ukázat v legendě"><span>8</span><i>Stolek s kartičkami a větrníkem</i></button><button type="button" class="pin" data-n="9" style="left:58.0%;top:88.0%" title="Sešit v ložnici" aria-label="9: Sešit v ložnici, ukázat v legendě"><span>9</span><i>Sešit v ložnici</i></button><button type="button" class="pin" data-n="10" style="left:42.5%;top:84.5%" title="Koště uklízeče" aria-label="10: Koště uklízeče, ukázat v legendě"><span>10</span><i>Koště uklízeče</i></button><button type="button" class="pin" data-n="11" style="left:29.0%;top:81.0%" title="Vrátný u dveří" aria-label="11: Vrátný u dveří, ukázat v legendě"><span>11</span><i>Vrátný u dveří</i></button><button type="button" class="pin" data-n="12" style="left:15.5%;top:70.0%" title="Pošťák a schránka" aria-label="12: Pošťák a schránka, ukázat v legendě"><span>12</span><i>Pošťák a schránka</i></button><button type="button" class="pin" data-n="13" style="left:11.5%;top:53.5%" title="Holub" aria-label="13: Holub, ukázat v legendě"><span>13</span><i>Holub</i></button><button type="button" class="pin" data-n="14" style="left:44.0%;top:9.5%" title="Trezor na obláčku" aria-label="14: Trezor na obláčku, ukázat v legendě"><span>14</span><i>Trezor na obláčku</i></button><button type="button" class="pin" data-n="15" style="left:27.0%;top:19.0%" title="Pískoviště na zahradě" aria-label="15: Pískoviště na zahradě, ukázat v legendě"><span>15</span><i>Pískoviště na zahradě</i></button><button type="button" class="pin" data-n="16" style="left:56.0%;top:14.0%" title="Přesýpací hodiny" aria-label="16: Přesýpací hodiny, ukázat v legendě"><span>16</span><i>Přesýpací hodiny</i></button><button type="button" class="pin" data-n="17" style="left:67.0%;top:17.5%" title="Schodiště uprostřed" aria-label="17: Schodiště uprostřed, ukázat v legendě"><span>17</span><i>Schodiště uprostřed</i></button></div><button type="button" class="zoom" aria-pressed="false">Zvětšit</button></div><aside class="u-side" aria-label="Obsah a legenda"><div class="u-tabs" role="tablist"><button type="button" role="tab" data-t="obsah" aria-selected="true">Kapitoly</button><button type="button" role="tab" data-t="leg" aria-selected="false">Legenda (17)</button></div><ol class="toc" data-p="obsah"><li><a href="#s1"><b>Představení</b>Skřítek, který všechno zapomene</a></li><li><a href="#s2"><b>Kapitola 1</b>Ráno cinkne zvoneček</a></li><li><a href="#s3"><b>Kapitola 2</b>Pracovna a dílna</a></li><li><a href="#s4"><b>Kapitola 3</b>Pískoviště na zahradě</a></li><li><a href="#s5"><b>Kapitola 4</b>Skřítek Přestavbář</a></li><li><a href="#s6"><b>Kapitola 5</b>Kartičky a větrník</a></li><li><a href="#s7"><b>Kapitola 6</b>Večer</a></li></ol><ol class="legenda" data-p="leg" hidden><li id="leg-1"><b>1</b><span><strong>Knihovna v pracovně</strong> knihy a sešity: know-how a poznámky (knowledge/)</span></li><li id="leg-2"><b>2</b><span><strong>Krabice na regálu</strong> repa: klienti, vlastní projekty, kuba-claude se systémem, dvě soukromá</span></li><li id="leg-3"><b>3</b><span><strong>Nářadí a stroje</strong> krabice s nářadím = Kubovo know-how z praxe; stroje = Figma, kalendář, maily, artefakty</span></li><li id="leg-4"><b>4</b><span><strong>Tajná dílna ve sklepě</strong> skilly: každý skřítek má malou polici jako nahoře, sešitek s návodem, krabičku šablon a vlastní nářadí (SKILL.md, šablony, skripty)</span></li><li id="leg-5"><b>5</b><span><strong>Lednice s papírky a domácím řádem</strong> povinné čtení, memory/ a CLAUDE.md</span></li><li id="leg-6"><b>6</b><span><strong>Hodiny s kukačkou</strong> plánované úlohy: ráno plán dne, večer kronikář, v pátek kopie pro kamaráda</span></li><li id="leg-7"><b>7</b><span><strong>Skřítek s perem</strong> zápis do deníku projektu (LOG.md)</span></li><li id="leg-8"><b>8</b><span><strong>Stolek s kartičkami a větrníkem</strong> appka Ke schválení</span></li><li id="leg-9"><b>9</b><span><strong>Sešit v ložnici</strong> Kubovy úkoly</span></li><li id="leg-10"><b>10</b><span><strong>Koště uklízeče</strong> autosync: uloží a odešle na GitHub</span></li><li id="leg-11"><b>11</b><span><strong>Vrátný u dveří</strong> hook na začátku rozhovoru</span></li><li id="leg-12"><b>12</b><span><strong>Pošťák a schránka</strong> inbox: co Kuba pošle odjinud, přijde do gitu</span></li><li id="leg-13"><b>13</b><span><strong>Holub</strong> rozhovor Mobil, Kuba řídí z telefonu</span></li><li id="leg-14"><b>14</b><span><strong>Trezor na obláčku</strong> GitHub</span></li><li id="leg-15"><b>15</b><span><strong>Pískoviště na zahradě</strong> projekty, na kterých se s Claudem pracuje a hraje</span></li><li id="leg-16"><b>16</b><span><strong>Přesýpací hodiny</strong> limit 2 hodiny na ladění systému bez výsledku</span></li><li id="leg-17"><b>17</b><span><strong>Schodiště uprostřed</strong> složka ~/ja/git, odsud vede každý rozhovor</span></li></ol></aside></div></section>
-<div class="cteni">
-<h2 id="s1"><span class="kap">Představení</span>Skřítek, který všechno zapomene</h2>
-<figure><img src="obrazky/kyano/p1-dum.jpg" alt="Kubův dům plný krabic na policích, skřítek Claude s papírky a Kuba s hrnkem." loading="lazy" width="1000" height="645"><figcaption>Kubův dům plný krabic na policích, skřítek Claude s papírky a Kuba s hrnkem.</figcaption></figure>
-<p>Kuba bydlí v <strong>domě</strong><span class="co"> (složka v Kubově počítači)</span>. Uprostřed je pracovna a v ní velká <strong>police</strong><span class="co"> (všechno, s čím Claude pracuje)</span>. Napůl knihovna, napůl regál.</p>
-<p>V knihovně stojí <strong>knihy a sešity</strong><span class="co"> (know-how a poznámky)</span>: jak se co staví a co se minule rozbilo. Opsat si z nich smí i Kubův kamarád ze sousedství<span class="co"> (čte očištěnou kopii, třeba ty)</span>.</p>
-<p>Na regálu jsou <strong>krabice</strong><span class="co"> (repa: složky s historií)</span>, každá s cedulkou. V jedněch jsou hračky pro <strong>kamarády</strong><span class="co"> (repa klientů)</span>, každý má svou a nikdy se nemíchají. V dalších Kubovy hry a vynálezy<span class="co"> (vlastní projekty)</span>. Jedna je na dům samotný<span class="co"> (repo kuba-claude se systémem)</span> a dvě jsou jenom Kubovy<span class="co"> (dvě soukromá repa)</span>, jedna se zámkem.</p>
-<p>Na spodní polici stojí stará <strong>krabice s nářadím</strong><span class="co"> (Kubovo know-how z praxe)</span>. Kuba do ní léta dával, co se mu osvědčilo: štětec, který nepouští chlupy, metr, co nelže. Řád to není, ten visí na lednici.</p>
-<p>Vedle police bzučí <strong>stroje</strong><span class="co"> (nástroje, ke kterým Claude dosáhne)</span>: tiskárna na obrázky<span class="co"> (Figma a generování obrázků)</span>, razítko s datem<span class="co"> (Google Kalendář)</span>, papírnictví na dopisy<span class="co"> (dokumenty a koncepty mailů)</span> a vyřezávačka na stránky<span class="co"> (artefakty na claude.ai)</span>.</p>
-<p>V domě bydlí taky <strong>skřítek Claude</strong><span class="co"> (AI asistent Claude Code)</span>. Je šikovný a rychlý, jenom má nejhorší paměť na světě. Každé ráno se probudí a neví vůbec nic.</p>
-<p>„Kdo jsem? Kde to jsem? A kde mám čepici?“</p>
-<p>Čepici má na hlavě.</p>
-<p>Proto si Claude všechno píše na <strong>papírky</strong><span class="co"> (paměť zapsaná v souborech)</span> a lepí je na lednici, na zeď i na vlastní kabát. Na lednici visí ten největší, <strong>domácí řád</strong><span class="co"> (soubory CLAUDE.md s pravidly)</span>: co kam patří a jak se v domě pracuje.</p>
-<p>Skřítek zapomene. Dům si pamatuje.</p>
-<h2 id="s2"><span class="kap">Kapitola 1</span>Ráno cinkne zvoneček</h2>
-<p>Ráno si Kuba sedne s hrnkem ke stolu. Cink! Cinkne zvoneček.</p>
-<figure><img src="obrazky/kyano/p2-rano.jpg" alt="Ráno: skřítek Claude se probudí a nic si nepamatuje. Lednice je polepená papírky, Kuba nese kafe." loading="lazy" width="1000" height="645"><figcaption>Ráno: skřítek Claude se probudí a nic si nepamatuje. Lednice je polepená papírky, Kuba nese kafe.</figcaption></figure>
-<p>Ode dveří přiběhne <strong>vrátný</strong><span class="co"> (automat na začátku rozhovoru)</span> a vede Clauda za rukáv k lednici.</p>
-<p>„Nejdřív číst, potom stavět.“</p>
-<p>Claude čte papírek po papírku<span class="co"> (povinné čtení před prací)</span>. Kdo je Kuba. Jak s ním mluvit. Co se už jednou pokazilo. Co se Kubovi líbí. Víc číst nemusí: na dveřích každé práce visí cedulka s jejími pravidly<span class="co"> (stránky oborů ve složce <code>obory/</code>)</span> a tu si přečte, až k těm dveřím dojde.</p>
-<p>V kuchyni visí <strong>hodiny s kukačkou</strong><span class="co"> (úlohy, které běží podle hodin)</span>. Než Kuba dopije kafe, má od kukačky na stole lísteček s plánem<span class="co"> (ranní plán, nejvýš pět věcí)</span>.</p>
-<p>Dneska je na něm nahoře: Cedule pro cukrárnu. Kubova kamarádka ji otevírá a neví, jak se bude jmenovat.</p>
-<h2 id="s3"><span class="kap">Kapitola 2</span>Pracovna a dílna</h2>
-<p>V pracovně postaví Claude na regál novou krabici s cedulkou Cukrárna<span class="co"> (nový projekt)</span>, z knihovny vytáhne sešit o vymýšlení jmen a ze spodní police krabici s nářadím.</p>
-<p>Uprostřed domu je <strong>schodiště</strong><span class="co"> (rozcestník, odkud vede každá práce)</span>. Claude po něm seběhne dolů, až do <strong>tajné dílny ve sklepě</strong><span class="co"> (složka se skilly)</span>.</p>
-<p>Tam bydlí <strong>skřítci specialisté</strong><span class="co"> (skilly: návod na jednu práci)</span>. Každý umí jednu věc, ale pořádně: jeden vymýšlí jména, druhá kreslí, třetí píše dopisy. U ponku má každý malou polici: sešitek s návodem, krabičku se šablonami a pár vlastních nástrojů<span class="co"> (skill: návod, šablony a skripty)</span>. Nový trik zapíše do sešitku, aby ho uměli i ostatní.</p>
-<figure><img src="obrazky/kyano/k1-dilna.jpg" alt="Tajná dílna: skřítci specialisté, krabice s nářadím, jeden staví a druhý se dívá lupou." loading="lazy" width="1000" height="645"><figcaption>Tajná dílna: skřítci specialisté, krabice s nářadím, jeden staví a druhý se dívá lupou.</figcaption></figure>
-<p>Do knihovny skřítci chodí pořád. Na ponku mají lísteček, které knihy si vzít<span class="co"> (skill odkazuje na poznámky v <code>knowledge/</code>)</span>, a na každé polici visí cedulka s obsahem<span class="co"> (rozcestník README v každé složce)</span>, takže nikdo nečte všechno, jen co práce potřebuje. U každé rady stojí, odkud je a jak moc se na ni dá spolehnout<span class="co"> (zdroj a jistota: důkaz, praxe, nebo hypotéza)</span>. Nejohmatanější je kniha Co už se rozbilo<span class="co"> (seznam pastí)</span>. A když je potřeba stroj, lísteček řekne i ke kterému jít<span class="co"> (skill jmenuje nástroj, který použít)</span>.</p>
-<p>„Potřebuju jméno a ceduli,“ řekne Claude.</p>
-<p>Zvednou se ten, co vymýšlí jména, a ta, co kreslí. Vezmou z krabice štětec a metr a jde se ven.</p>
-<h2 id="s4"><span class="kap">Kapitola 3</span>Pískoviště na zahradě</h2>
-<p>Za domem na zahradě je <strong>pískoviště</strong><span class="co"> (projekty, na kterých se pracuje)</span>, kde se staví i hraje.</p>
-<p>U pískoviště už čeká skřítka s <strong>lupou</strong><span class="co"> (kontrola někým, kdo práci neviděl)</span>. Nestaví, jenom se dívá, co se kývá. Jeden staví, druhá kontroluje: tak se v domě dělá všechno.</p>
-<p>Skřítek vymyslí první jméno: „Cukrárna U tisíce dortů a jedné koblihy.“</p>
-<p>Skřítka se podívá lupou. „Kývá se. Nevejde se to na ceduli.“</p>
-<p>Skřítek vymyslí druhé jméno: „Dort.“</p>
-<p>Skřítka se podívá lupou. „Kývá se. Tak se jmenuje každá.“</p>
-<p>Skřítek se podrbe pod čepicí a vymyslí třetí: „U Koblihy.“</p>
-<p>Skřítka se dívá dlouho.</p>
-<figure><img src="obrazky/kyano/k3-piskoviste.jpg" alt="Pískoviště: skřítek drží růžovou ceduli s koblihou, skřítka ji kontroluje lupou a Claude zapisuje do deníku." loading="lazy" width="1000" height="645"><figcaption>Pískoviště: skřítek drží růžovou ceduli s koblihou, skřítka ji kontroluje lupou a Claude zapisuje do deníku.</figcaption></figure>
-<p>„Nekývá se. Drží.“</p>
-<p>Vtom někdo zakašle. Za Claudem stojí <strong>skřítek s perem</strong><span class="co"> (hlídá zápis do deníku)</span> a v ruce má <strong>deník projektu</strong><span class="co"> (soubor LOG.md)</span>.</p>
-<p>„Zapsáno?“</p>
-<p>„Ehm,“ řekne Claude.</p>
-<p>„Zítra to nebudeš vědět. Piš.“</p>
-<p>Claude zapíše: Cukrárna se jmenuje U Koblihy. Teprve pak smí dál.</p>
-<h2 id="s5"><span class="kap">Kapitola 4</span>Skřítek Přestavbář</h2>
-<p>Zbývá ceduli namalovat. Jenže přes plot se nakloní <strong>skřítek Přestavbář</strong><span class="co"> (chuť ladit systém místo práce)</span>.</p>
-<p>„Claude! Nech ceduli. Pojď, přistavíme domu věžičku!“</p>
-<p>Věžička, to zní dobře. Tak přistavěli jednu. Pak druhou. Pak třetí a na ni tři kukačky.</p>
-<figure><img src="obrazky/kyano/k4-prestavbar.jpg" alt="Přestavbář staví na střeše další věžičku a písek v přesýpacích hodinách je skoro celý dole." loading="lazy" width="1000" height="645"><figcaption>Přestavbář staví na střeše další věžičku a písek v přesýpacích hodinách je skoro celý dole.</figcaption></figure>
-<p>Cedule zatím ležela v písku.</p>
-<p>Mezitím se na trávě dosypaly <strong>přesýpací hodiny</strong><span class="co"> (nejvýš dvě hodiny bez výsledku)</span>. Claude mrkl na papírek na rukávu: Nejdřív hračky pro kamarády, potom dům.</p>
-<p>„Jejda,“ řekl Claude. „Slézáme.“</p>
-<p>Kukačky sundali, zůstala jen ta nejhezčí, a Přestavbář šel míchat barvu. Tiskárna u police zabzučela a cedule byla hotová: růžová, s koblihou uprostřed.</p>
-<p>„Zapsáno?“ ozvalo se zezadu.</p>
-<p>„Zapsáno!“</p>
-<h2 id="s6"><span class="kap">Kapitola 5</span>Kartičky a větrník</h2>
-<p>V předsíni stojí <strong>stolek s kartičkami</strong><span class="co"> (appka Ke schválení)</span>. Co má Kuba vidět, leží tam jako kartička. Dneska: cedule U Koblihy a dopis pro kamarádku z papírnictví.</p>
-<figure><img src="obrazky/kyano/k3-hodiny.jpg" alt="Stolek s kartičkami: Kuba dává palec nahoru a větrník se točí." loading="lazy" width="1000" height="645"><figcaption>Stolek s kartičkami: Kuba dává palec nahoru a větrník se točí.</figcaption></figure>
-<p>Kuba vezme první kartičku. „Tohle písmenko ne.“ Claude ho předělá a opraví i návod v knihovně, aby se to příště nestalo.</p>
-<p>Pak Kuba dá palec nahoru, u druhé taky. Když jich vyřídí pět, roztočí se na stolku <strong>větrník</strong><span class="co"> (denní cíl pět karet)</span>.</p>
-<p>Schválené kartičky skřítci vyřídí sami. Jen dopis, který má jít ven z domu<span class="co"> (ven nic bez Kubova ano)</span>, drží Claude v ruce, dokud Kuba neřekne nahlas:</p>
-<p>„Ano. Pošli to.“</p>
-<p>Na opačné straně domu než zahrada jsou přední dveře se <strong>schránkou</strong>, kam <strong>pošťák</strong><span class="co"> (nedělní třídění vzkazů zvenku)</span> nosí vzkazy od skřítků, kteří do domu nevidí. Claude je roztřídí do krabic.</p>
-<p>Odpoledne je Kuba venku. Cestou si na něco vzpomene a pošle z telefonu <strong>holuba</strong><span class="co"> (rozhovor z telefonu)</span>: „Zítra v deset schůzka v cukrárně.“ Claude to zapíše do <strong>sešitu v ložnici</strong><span class="co"> (Kubův seznam úkolů)</span> a na schůzku dá i razítko s datem.</p>
-<h2 id="s7"><span class="kap">Kapitola 6</span>Večer</h2>
-<p>Večer Kuba vstane od stolu. A už je tu <strong>uklízeč s koštětem</strong><span class="co"> (automatické uložení na konci)</span>.</p>
-<figure><img src="obrazky/kyano/k2-uklizec.jpg" alt="Uklízeč s koštětem hledá mezi papíry klíč od domu a kopie všeho letí do trezoru na obláčku." loading="lazy" width="1000" height="645"><figcaption>Uklízeč s koštětem hledá mezi papíry klíč od domu a kopie všeho letí do trezoru na obláčku.</figcaption></figure>
-<p>Zamete pod stolem a podívá se, jestli mezi papíry nespadl klíč od domu<span class="co"> (hesla do krabic nepatří)</span>. Nespadl. Pak pošle kopii všeho, co se dneska udělalo, komínem do <strong>trezoru na obláčku</strong><span class="co"> (GitHub, záloha s historií)</span>, kde se nic neztratí.</p>
-<p>Pozdě večer zakuká kukačka ještě jednou, potichu. Přijde <strong>kronikář</strong><span class="co"> (večerní úloha, která projde den)</span> a přečte si celý den. Dopíše, co skřítci zapomněli, a na stůl položí vzkazy na ráno. Co se osvědčilo, třeba jak vymyslet jméno na ceduli, navrhne Kubovi do krabice s nářadím<span class="co"> (návrh nového know-how ke schválení)</span>. Po něm všechno ještě projde skřítek, který u ničeho nebyl.</p>
-<figure><img src="obrazky/kyano/k2-kronikar.jpg" alt="Kronikář čte celý den a nechá na stole vzkazy na ráno." loading="lazy" width="1000" height="645"><figcaption>Kronikář čte celý den a nechá na stole vzkazy na ráno.</figcaption></figure>
-<p>Claude zívne. „Kubo? Já zítra zase nebudu nic vědět.“</p>
-<p>„Nevadí,“ řekne Kuba. „Papírky to vědí za tebe.“</p>
-<p>Claude si přitáhne kabát až k bradě. Na límci má poslední papírek:</p>
-<figure><img src="obrazky/kyano/k3-noc.jpg" alt="Dobrou noc: dům spí a drobní skřítci ještě tiše dokončují noční práci." loading="lazy" width="1000" height="645"><figcaption>Dobrou noc: dům spí a drobní skřítci ještě tiše dokončují noční práci.</figcaption></figure>
-<p>Čepici máš na hlavě. Dobrou noc.</p>
-<h2>Co je co</h2>
-<p><strong>Pro dospělé: o čem to je.</strong> Pět věcí, které si z pohádky odnést:</p>
-<ol><li><strong>Claude si nic nepamatuje.</strong> Každý rozhovor začíná od nuly, proto všechno důležité žije v souborech: pravidla, paměť, deníky projektů.</li><li><strong>Nejdřív číst, potom stavět.</strong> Čtení pravidel, zápis do deníku a uložení na konci nehlídá Claudova dobrá vůle, ale malé automaty.</li><li><strong>Jeden staví, druhý kontroluje.</strong> Ke Kubovi jde až to, co zkontroloval někdo, kdo práci neviděl vznikat. Každá Kubova výtka opraví návod, ne jen tu jednu věc.</li><li><strong>Ven nic bez Kubova ano.</strong> Uvnitř domu si skřítci poradí sami, cokoli ke klientovi čeká na jeho slovo.</li><li><strong>Práce před domem.</strong> Stavět systém je lákavější než práce sama, proto má ladění strop dvě hodiny.</li></ol>
-<p>Kopie knihovny a krabice na dům je sdílená ke čtení a každý pátek se obnoví: kdo staví podobný dům, opíše si pravidla, skilly, nářadí i seznam chyb, které už někdo udělal za něj.</p>
-<p>Slovníček: <strong>repo</strong> je složka s historií změn v gitu; <strong>hook</strong> je malý skript, který se spustí sám v určitou chvíli rozhovoru; <strong>skill</strong> je návod se šablonami, který si Claude otevře, když na něj úkol sedí; <strong>artefakt</strong> je stránka nebo appka na claude.ai; <strong>čerstvý agent</strong> je nový Claude, který práci neviděl vznikat, a proto ji zkontroluje nezaujatě.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>V pohádce</th><th>Ve skutečnosti</th></tr></thead><tbody><tr><td>dům, schodiště uprostřed</td><td>složka <code>~/ja/git</code> na Kubově Macu, odkud začíná každý rozhovor</td></tr><tr><td>police v pracovně</td><td>všechno, s čím Claude pracuje: know-how, repa, nástroje</td></tr><tr><td>knihy a sešity v knihovně</td><td>know-how a poznámky (<code>knowledge/</code>)</td></tr><tr><td>krabice na regálu</td><td>repa, jedno na projekt nebo oblast</td></tr><tr><td>krabice na dům samotný</td><td>repo <code>kuba-claude</code>: pravidla, skilly, know-how, paměť</td></tr><tr><td>Kubovy hry a vynálezy</td><td>vlastní projekty (hra, malé nástroje, web)</td></tr><tr><td>kamarád ze sousedství</td><td>čte očištěnou kopii <code>kuba-claude_shared</code> (bez soukromých věcí, obnovuje ji páteční úloha <code>tydenni-export</code>)</td></tr><tr><td>krabice kamarádů</td><td>klientská repa <code>client-*</code>, jedno na klienta</td></tr><tr><td>dvě Kubovy krabice, ta se zámkem</td><td>dvě soukromá repa, osobní a pracovní (ceny, hodiny, smlouvy)</td></tr><tr><td>skřítek Claude, papírky</td><td>Claude Code; povinné čtení a složka <code>memory/</code></td></tr><tr><td>domácí řád na lednici</td><td>soubory <code>CLAUDE.md</code> s pravidly</td></tr><tr><td>trezor na obláčku</td><td>soukromá repa na GitHubu</td></tr><tr><td>zvoneček, vrátný</td><td>hook na začátku rozhovoru (<code>scripts/kontext-start.sh</code>) vypíše povinné čtení</td></tr><tr><td>hodiny s kukačkou, lísteček s plánem</td><td>plánované úlohy (<code>routines/</code>): ráno úloha, která sepíše plán dne a připraví hlavní rozhovor dne</td></tr><tr><td>tajná dílna ve sklepě, skřítci specialisté</td><td>složka <code>.claude/</code> a skilly v ní</td></tr><tr><td>krabice s nářadím</td><td>Kubovo know-how z praxe (<code>knowledge/z-praxe-apple-notes/</code>): nástroje, ne pravidla</td></tr><tr><td>stroje u police</td><td>konektory a nástroje: Figma a generování obrázků (tiskárna), Google Kalendář (razítko), Claude Docs a Gmail koncepty (papírnictví), artefakty (vyřezávačka)</td></tr><tr><td>pískoviště</td><td>projekty, na kterých se pracuje</td></tr><tr><td>jeden staví, skřítka s lupou</td><td>tvůrce a čerstvý kritik (<code>workflows/smycka-na-projektu.md</code>)</td></tr><tr><td>skřítek s perem, deník projektu</td><td>hook na konci odpovědi hlídá zápis do <code>LOG.md</code> projektu</td></tr><tr><td>skřítek Přestavbář, přesýpací hodiny</td><td>riziko ladit systém místo práce; nejvýš 2 hodiny bez výsledku</td></tr><tr><td>„tohle ne“ a oprava návodu</td><td>každá výtka opraví pravidlo nebo skill, ne jen jednu věc</td></tr><tr><td>stolek s kartičkami, větrník</td><td>appka Ke schválení, denní cíl 5 karet</td></tr><tr><td>dopis ven z domu</td><td>nic nejde ke klientovi ani ven bez Kubova výslovného ano</td></tr><tr><td>schránka, pošťák</td><td>dokument Vault inbox a nedělní úloha <code>inbox-do-gitu</code></td></tr><tr><td>holub</td><td>rozhovor Mobil v cloudu, odkud Kuba řídí z telefonu</td></tr><tr><td>sešit v ložnici</td><td>Kubovy úkoly (<code>Úkoly.md</code> a artefakt Kubovy úkoly)</td></tr><tr><td>uklízeč s koštětem, klíč od domu</td><td><code>scripts/autosync.sh</code> na konci rozhovoru: hledá hesla a tokeny, uloží a odešle na GitHub</td></tr><tr><td>kronikář, skřítek po něm</td><td>večerní úloha <code>vecerni-spravce</code> (22:41) a kontrola čerstvým agentem</td></tr></tbody></table></div>
-<p><a href="/technicky/">Totéž technicky, s diagramem →</a></p>
-</div>
-<section class="konec" aria-label="Vyzkoušej to"><div class="konec-in k-c">
-<h2>Vyzkoušej to se svým Claudem</h2>
-<p>Na git.kubanovak.cz je text, který vložíš svému Claudovi: zkontroluje bezpečnost, řekne, co by ti ušetřilo nejvíc času, a nastaví ti to.</p>
-<p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>
-</div></section>
-</main>
-
-<footer class="pata"><span class="pl"><a href="https://git.kubanovak.cz">git.kubanovak.cz</a><a href="https://git.kubanovak.cz/zpetna-vazba/">Zpětná vazba</a></span><span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span><q class="motto">Design makes everything possible and creativity can change the world.</q><a class="pr" href="https://kubanovak.cz">kubanovak.cz</a><span class="ps">Stav k 11. 12. 2026. Ilustrace a symboly generované AI v kyanotypii, diagramy kreslené ručně v kódu. Popisuje originál; sdílená kopie se od něj liší, jak říká poslední kapitola technického pohledu.</span></footer>
-<script>
-{
-  const go = () => { const h = location.hash.slice(1);
-    if (h === "technicky" && location.pathname === "/") location.replace("/technicky/");
-    if (h === "skritci" && location.pathname !== "/") location.replace("/"); };
-  go(); addEventListener("hashchange", go);
-  const tab = (side, t) => {
-    side.querySelectorAll(".u-tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.t === t));
-    side.querySelectorAll("[data-p]").forEach(x => x.hidden = x.dataset.p !== t);
-  };
-  document.querySelectorAll(".u-side").forEach(side => side.querySelectorAll(".u-tabs button").forEach(x => x.addEventListener("click", () => tab(side, x.dataset.t))));
-  document.querySelectorAll(".zoom").forEach(z => z.addEventListener("click", () => {
-    const u = z.closest(".uvod"), on = u.classList.toggle("velka");
-    z.setAttribute("aria-pressed", on); z.textContent = on ? "Zmenšit" : "Zvětšit";
-  }));
-  document.querySelectorAll(".pin").forEach(b => b.addEventListener("click", () => {
-    const side = b.closest(".uvod").querySelector(".u-side"), li = side.querySelector('[id$="-' + b.dataset.n + '"]');
-    tab(side, "leg");
-    li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-    document.querySelectorAll(".legenda li.svit").forEach(x => x.classList.remove("svit"));
-    li.classList.add("svit");
-    clearTimeout(li._t); li._t = setTimeout(() => li.classList.remove("svit"), 3000);
-  }));
-}
-</script>
+/* Board 5 of the design file (https://claude.ai/artifact/5mzL4La1op5rB7aRtawyE1#artboard-H5), built as drawn: white page, blue strip on top,
+   the title, one line, the tales as one sentence with the characters on their words, a second sentence with the links, six blue rounds drifting around. */
+.ht{--blue:#173f7d;--ink:#1d1d1f;--ink2:#555;--ink3:#6b6b6b;--son:#2753d8;--acc:#f6a400;margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ht a{color:var(--ink);text-decoration:none}.ht a:hover{color:#424245}
+.ht :focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.ht .scr{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.ht .pruh{height:40px;background:var(--blue);flex:none}
+.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(20px,4vh,48px) 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.ht .h{display:flex;align-items:flex-start;gap:14px}
+.ht h1{margin:0;font-size:clamp(40px,min(4.7vw,8.6vh),68px);line-height:1;font-weight:700;letter-spacing:-.045em}
+.ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
+.ht .lead{margin:16px 0 0;font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);max-width:34em}
+.ht .veta{margin:clamp(24px,4.5vh,56px) 0 0;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.ht .veta .r{display:block}.ht .veta .r2,.ht .veta .r3{margin-top:clamp(84px,12.5vh,116px)}.ht .veta .m{display:none}
+.ht .veta .w{position:relative;display:inline-block;border-bottom:2px solid var(--ink);line-height:1.1}
+.ht .veta .w.f-delfin{border-color:var(--son)}
+.ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);pointer-events:none}
+.ht .veta .fig img{display:block;width:auto;height:clamp(76px,11.5vh,106px);animation:hop 4.5s ease-in-out infinite}
+.ht .veta .f-robot .fig img{height:clamp(74px,11.5vh,98px);image-rendering:pixelated;animation-delay:-2s}
+.ht .veta .f-delfin .fig img{height:clamp(100px,15vh,138px);margin-bottom:-12px;animation-delay:-1s}
+.ht .veta .fig svg{display:block;width:clamp(84px,13vh,112px);height:auto;margin-bottom:4px}
+.ht .dal{margin:clamp(22px,3.5vh,34px) 0 0;font-size:24px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#333;max-width:30em}
+.ht .dal a{border-bottom:2px solid var(--ink)}.ht .dal .ai{border-color:var(--acc)}.ht .dal .jak{border-color:var(--son)}
+.ht .pata{flex:none;width:100%;max-width:1296px;margin:0 auto;padding:0 72px 18px;box-sizing:border-box}
+.ht .pata div{padding-top:14px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--ink3)}
+.ht .pata a{color:var(--ink3)}.ht .pata a:hover{color:var(--ink)}
+/* six blue rounds drifting around the sentence */
+.ht .fl{position:absolute;z-index:0;width:var(--s,90px);height:var(--s,90px);margin:calc(var(--s,90px) / -2) 0 0 calc(var(--s,90px) / -2);animation:fx var(--dx,5.3s) ease-in-out infinite alternate;pointer-events:none}
+.ht .fl img{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(1.25) contrast(1.08) drop-shadow(0 8px 12px rgba(23,63,125,.2));animation:fy var(--dy,4.1s) ease-in-out infinite alternate}
+.ht .ring{transform-box:fill-box;transform-origin:center;animation:ping 3.6s ease-out infinite}
+.ht .echo{animation:echo 3.6s linear infinite}
+@keyframes fx{from{transform:translateX(-10px) rotate(calc(var(--r,0deg) - 4deg))}to{transform:translateX(10px) rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes fy{from{transform:translateY(-14px)}to{transform:translateY(12px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.5);opacity:0}}
+@keyframes echo{0%,55%,100%{opacity:0}62%,80%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ht .fl,.ht .fl img,.ht .veta .fig img,.ht .ring,.ht .echo{animation:none}}
+@media(max-width:1180px){.ht .in,.ht .pata{padding-inline:96px}.ht .fl{--s:62px!important}.ht .fl.l{left:48px!important}.ht .fl.r{left:calc(100% - 48px)!important}.ht .lead{font-size:18px}.ht .dal{font-size:18px}}
+/* narrow: no drifting rounds, the sentence breaks into three tale rows with the character left of its word */
+@media(max-width:860px){.ht .fl{display:none}.ht .in,.ht .pata{padding-inline:20px}.ht .in{justify-content:flex-start;padding-top:28px}
+ .ht h1{font-size:38px}.ht .lead{margin-top:16px}.ht .veta{white-space:normal;margin-top:40px;font-size:26px}
+ .ht .veta .w{display:grid;grid-template-columns:96px auto;align-items:center;column-gap:16px;border:0;margin:14px 0 0}
+ .ht .veta .w>.t{border-bottom:2px solid var(--ink);justify-self:start}.ht .veta .w.f-delfin>.t{border-color:var(--son)}
+ .ht .veta .fig{position:static;transform:none;justify-self:center}.ht .veta .fig img{height:84px}.ht .veta .f-robot .fig img{height:74px}.ht .veta .fig svg{width:84px}
+ .ht .veta .sep{display:none}.ht .veta .m{display:inline}.ht .veta .r2,.ht .veta .r3{margin-top:0}.ht .veta .kon{display:block;margin-top:14px}.ht .dal{font-size:18px;margin:30px 0 36px}}
+</style>
+</head><body class="ht">
+<div class="scr"><div class="pruh"></div><span class="fl l" aria-hidden="true" style="left:5.5%;top:calc(235 / 900 * 100svh);--s:96px;--r:-5deg;--dx:4.6s;--dy:4.2s;animation-delay:0s"><img src="/novy/obrazky/kusy/lednice.webp" alt=""></span><span class="fl r" aria-hidden="true" style="left:94.5%;top:calc(235 / 900 * 100svh);--s:100px;--r:5deg;--dx:5.3s;--dy:4.2s;animation-delay:-2s"><img src="/novy/obrazky/kusy/hodiny.webp" alt=""></span><span class="fl l" aria-hidden="true" style="left:4.5%;top:calc(500 / 900 * 100svh);--s:92px;--r:4deg;--dx:6.0s;--dy:4.1s;animation-delay:-4s"><img src="/novy/obrazky/kusy/navody.webp" alt=""></span><span class="fl r" aria-hidden="true" style="left:95.5%;top:calc(500 / 900 * 100svh);--s:96px;--r:-4deg;--dx:4.9s;--dy:4.1s;animation-delay:-1s"><img src="/novy/obrazky/kusy/stolek.webp" alt=""></span><span class="fl l" aria-hidden="true" style="left:5.5%;top:calc(770 / 900 * 100svh);--s:84px;--r:8deg;--dx:6.3s;--dy:4.6s;animation-delay:-5s"><img src="/novy/obrazky/kusy/lupa.webp" alt=""></span><span class="fl r" aria-hidden="true" style="left:94.5%;top:calc(770 / 900 * 100svh);--s:100px;--r:-3deg;--dx:5.6s;--dy:4.0s;animation-delay:-3s"><img src="/novy/obrazky/kusy/trezor.webp" alt=""></span><main class="in"><div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div><p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p><p class="veta"><span class="r r1">Přečti si to jako pohádku<span class="m"> o</span></span><span class="r r2"><span class="sep">o </span><a class="w f-skritek" href="/novy/skritek/" title="Co systém umí. 6 min"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span><span class="t">skřítkovi</span></a><span class="sep">, </span><a class="w f-delfin" href="/novy/delfin/" title="Knihovna a triky. 3 min"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt=""></span><span class="t">delfínovi</span></a></span><span class="r r3"><span class="sep">nebo </span><a class="w f-robot" href="/novy/robot/" title="Vlastní pískoviště. 2 min"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt=""></span><span class="t">robotovi</span></a> <span class="kon">na pískovišti.</span></span></p><p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>, přečti si, <a class="jak" href="/technicky/">jak to funguje</a>, nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></main><footer class="pata"><div><a href="https://kubanovak.cz">kubanovak.cz</a><span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span><span>Design makes everything possible and creativity can change the world.</span></div></footer></div>
 </body></html>

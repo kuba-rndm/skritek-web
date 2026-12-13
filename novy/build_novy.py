@@ -158,9 +158,9 @@ def book(pages, folder, title, desc, theme, thumb):
         show_tech = tech and not (nxt and (nxt.get("tech") or "") == tech)
         dop = (f'<details class="dop"><summary>Doopravdy: {re.search(r"<h2[^>]*>(.*?)</h2>", tech).group(1)}</summary>{tech}</details>' if show_tech else "")
         out_s.append(f'<section id="{pg["id"]}">{fig}{html}{dop}</section>')
-    bar = ('<header class="lista"><a href="/novy/">← Úvod</a><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></header>')
+    bar = ('<header class="lista"><a href="/">← Úvod</a><a href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></header>')
     body = f'{bar}<main class="clanek">{"".join(out_s)}</main>{FOOT}'
-    out = page(title, desc, theme, body, thumb).replace('/novy/kniha.css', '/novy/clanek.css')
+    out = page(title, desc, theme, body, thumb).replace('/novy/kniha.css', '/novy/clanek.css').replace('<meta name="robots" content="noindex">\n', "")
     (NOVY / folder).mkdir(exist_ok=True)
     (NOVY / folder / "index.html").write_text(out, encoding="utf-8")
 
@@ -208,7 +208,7 @@ def build_skritek():
                html='<span class="kap">Na konec · Co je co</span>'
                     f'<ol class="body5" start="4">{"".join(items[3:])}</ol>'
                     '<p><a class="cta" href="https://git.kubanovak.cz">Vyzkoušej to se svým Claudem →</a></p>'
-                    '<p class="dalsi"><a href="/technicky/">Technický popis s diagramy</a><a href="/novy/">Úvod</a></p>')
+                    '<p class="dalsi"><a href="/technicky/">Technický popis s diagramy</a><a href="/">Úvod</a></p>')
     book([cover] + pages + [end0, end], "skritek", "Dům se skřítky · Skřítek Claude",
          "Pohádka v kyanotypii o skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj: osobní pracovní systém designéra na Claude Code. Každou kapitolu jde otočit na to, jak to funguje doopravdy.",
          "t-skritek", K + "mapa-dum.jpg")
@@ -260,7 +260,7 @@ def build_robot():
                       html='<span class="kap">Na konec</span><h2 tabindex="-1">Tvoje pískoviště</h2>'
                            '<p>Večer je na ulici pískovišť víc a každé vypadá jinak. Některá začala Kubovým hradem, jiná jen jeho lopatkou.</p>'
                            '<p><a class="cta" href="https://git.kubanovak.cz">git.kubanovak.cz →</a></p>'
-                           '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/novy/">Úvod</a></p>'))
+                           '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/">Úvod</a></p>'))
     book(pages, "robot", "Robot na pískovišti · Skřítek Claude",
          "Krátká pohádka v 1bit pixelu o sdílené kopii osobního systému na Claude Code: postav si vlastní pískoviště, půjč si, co se hodí, a okoukej novinky.",
          "t-robot", R + "r2-1bit.png")
@@ -314,7 +314,7 @@ def build_delfin():
                       html='<span class="kap">Na konec</span><h2 tabindex="-1">Co si odnést</h2>'
                            '<ol class="body5"><li>Claude si nic nepamatuje, pamatují si soubory.</li><li>Know-how je v knihovně s cedulkami, zdrojem a jistotou, rozdělené po oborech.</li>'
                            '<li>Skill je návod na jednu práci a ví, kterou knihu otevřít.</li><li>Co se pokazilo, je na mapě, aby se to nestalo znovu.</li><li>Co se osvědčí, večer navrhne jako nový trik a Kuba ho schválí. Pravidlo vzniká až napodruhé.</li></ol>'
-                           '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/technicky/">Technický popis</a><a href="/novy/">Úvod</a></p>'))
+                           '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/technicky/">Technický popis</a><a href="/">Úvod</a></p>'))
     book(pages, "delfin", "Delfín u ústí řeky · Skřítek Claude",
          "Krátká pohádka v gyotaku o knihovně know-how a skillech osobního systému na Claude Code: potopená knihovna, triky v lahvích a mapa útesů.",
          "t-delfin", D + "d1.jpg")
@@ -433,21 +433,21 @@ TYPO_CSS = """<style>
 .ht :focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
 .ht .scr{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .ht .pruh{height:40px;background:var(--blue);flex:none}
-.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:0 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(20px,4vh,48px) 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 .ht .h{display:flex;align-items:flex-start;gap:14px}
 .ht h1{margin:0;font-size:clamp(40px,min(4.7vw,8.6vh),68px);line-height:1;font-weight:700;letter-spacing:-.045em}
 .ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
-.ht .lead{margin:22px 0 0;font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);max-width:34em}
-.ht .veta{margin:clamp(36px,6vh,64px) 0 0;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
-.ht .veta .r{display:block}.ht .veta .r2,.ht .veta .r3{margin-top:clamp(92px,14.5vh,122px)}.ht .veta .m{display:none}
+.ht .lead{margin:16px 0 0;font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);max-width:34em}
+.ht .veta{margin:clamp(24px,4.5vh,56px) 0 0;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.ht .veta .r{display:block}.ht .veta .r2,.ht .veta .r3{margin-top:clamp(84px,12.5vh,116px)}.ht .veta .m{display:none}
 .ht .veta .w{position:relative;display:inline-block;border-bottom:2px solid var(--ink);line-height:1.1}
 .ht .veta .w.f-delfin{border-color:var(--son)}
 .ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);pointer-events:none}
-.ht .veta .fig img{display:block;width:auto;height:clamp(84px,13vh,112px);animation:hop 4.5s ease-in-out infinite}
+.ht .veta .fig img{display:block;width:auto;height:clamp(76px,11.5vh,106px);animation:hop 4.5s ease-in-out infinite}
 .ht .veta .f-robot .fig img{height:clamp(74px,11.5vh,98px);image-rendering:pixelated;animation-delay:-2s}
-.ht .veta .f-delfin .fig img{height:clamp(80px,12.5vh,104px);animation-delay:-1s}
+.ht .veta .f-delfin .fig img{height:clamp(100px,15vh,138px);margin-bottom:-12px;animation-delay:-1s}
 .ht .veta .fig svg{display:block;width:clamp(84px,13vh,112px);height:auto;margin-bottom:4px}
-.ht .dal{margin:34px 0 0;font-size:24px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#333;max-width:30em}
+.ht .dal{margin:clamp(22px,3.5vh,34px) 0 0;font-size:24px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#333;max-width:30em}
 .ht .dal a{border-bottom:2px solid var(--ink)}.ht .dal .ai{border-color:var(--acc)}.ht .dal .jak{border-color:var(--son)}
 .ht .pata{flex:none;width:100%;max-width:1296px;margin:0 auto;padding:0 72px 18px;box-sizing:border-box}
 .ht .pata div{padding-top:14px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--ink3)}
@@ -510,8 +510,10 @@ def build_hub_typo():
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.",
                "ht", body, "/novy/obrazky/kusy/skritek-kniha.webp")
-    out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', TYPO_CSS)
-    (NOVY / "index.html").write_text(out, encoding="utf-8")
+    out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', TYPO_CSS).replace('<meta name="robots" content="noindex">\n', "")
+    out = out.replace("<head>", '<head><link rel="canonical" href="https://skritek.kubanovak.cz/">', 1)
+    (ROOT / "index.html").write_text(out, encoding="utf-8")  # live root (Kuba 13. 12.: "dej to live")
+    (NOVY / "index.html").write_text('<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://skritek.kubanovak.cz/"><title>Skřítek Claude</title></head><body><a href="/">skritek.kubanovak.cz</a></body></html>\n', encoding="utf-8")
 
 def build_varianty():
     c = chapters[1]
@@ -571,5 +573,5 @@ def build_typo():
     (NOVY / "typo" / "index.html").write_text(out, encoding="utf-8")
 
 
-build_skritek(); build_robot(); build_delfin(); build_hub(); build_hub_typo(); build_varianty(); build_typo()
+build_skritek(); build_robot(); build_delfin(); build_hub_typo()  # old hub A, varianty and typo pages are not published (Kuba 10. 12.)
 print("novy/: index, skritek, robot, delfin, varianty")
