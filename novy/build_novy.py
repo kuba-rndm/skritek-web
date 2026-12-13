@@ -444,6 +444,7 @@ TYPO_CSS = """<style>
 .ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);pointer-events:none}
 .ht .veta .fig img{display:block;width:auto;height:clamp(84px,13vh,112px);animation:hop 4.5s ease-in-out infinite}
 .ht .veta .f-robot .fig img{height:clamp(74px,11.5vh,98px);image-rendering:pixelated;animation-delay:-2s}
+.ht .veta .f-delfin .fig img{height:clamp(80px,12.5vh,104px);animation-delay:-1s}
 .ht .veta .fig svg{display:block;width:clamp(84px,13vh,112px);height:auto;margin-bottom:4px}
 .ht .dal{margin:34px 0 0;font-size:24px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#333;max-width:30em}
 .ht .dal a{border-bottom:2px solid var(--ink)}.ht .dal .ai{border-color:var(--acc)}.ht .dal .jak{border-color:var(--son)}
@@ -451,16 +452,17 @@ TYPO_CSS = """<style>
 .ht .pata div{padding-top:14px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--ink3)}
 .ht .pata a{color:var(--ink3)}.ht .pata a:hover{color:var(--ink)}
 /* six blue rounds drifting around the sentence */
-.ht .fl{position:absolute;z-index:0;width:var(--s,70px);height:var(--s,70px);border-radius:50%;background:var(--blue);display:grid;place-items:center;animation:drift 7s ease-in-out infinite}
-.ht .fl img{width:68%;height:68%;object-fit:contain}
+.ht .fl{position:absolute;z-index:0;width:var(--s,90px);height:var(--s,90px);margin:calc(var(--s,90px) / -2) 0 0 calc(var(--s,90px) / -2);animation:fx var(--dx,5.3s) ease-in-out infinite alternate;pointer-events:none}
+.ht .fl img{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(1.25) contrast(1.08) drop-shadow(0 8px 12px rgba(23,63,125,.2));animation:fy var(--dy,4.1s) ease-in-out infinite alternate}
 .ht .ring{transform-box:fill-box;transform-origin:center;animation:ping 3.6s ease-out infinite}
 .ht .echo{animation:echo 3.6s linear infinite}
-@keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 3deg))}}
+@keyframes fx{from{transform:translateX(-10px) rotate(calc(var(--r,0deg) - 4deg))}to{transform:translateX(10px) rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes fy{from{transform:translateY(-14px)}to{transform:translateY(12px)}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.5);opacity:0}}
 @keyframes echo{0%,55%,100%{opacity:0}62%,80%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.ht .fl,.ht .veta .fig img,.ht .ring,.ht .echo{animation:none}}
-@media(max-width:1180px){.ht .in,.ht .pata{padding-inline:96px}.ht .fl{--s:56px!important}.ht .fl.l{left:12px!important}.ht .fl.r{left:auto!important;right:12px}.ht .lead{font-size:18px}.ht .dal{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.ht .fl,.ht .fl img,.ht .veta .fig img,.ht .ring,.ht .echo{animation:none}}
+@media(max-width:1180px){.ht .in,.ht .pata{padding-inline:96px}.ht .fl{--s:62px!important}.ht .fl.l{left:48px!important}.ht .fl.r{left:calc(100% - 48px)!important}.ht .lead{font-size:18px}.ht .dal{font-size:18px}}
 /* narrow: no drifting rounds, the sentence breaks into three tale rows with the character left of its word */
 @media(max-width:860px){.ht .fl{display:none}.ht .in,.ht .pata{padding-inline:20px}.ht .in{justify-content:flex-start;padding-top:28px}
  .ht h1{font-size:38px}.ht .lead{margin-top:16px}.ht .veta{white-space:normal;margin-top:40px;font-size:26px}
@@ -480,16 +482,17 @@ SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"
 
 
 def build_hub_typo():
-    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": SONAR,
+    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": '<img src="/novy/obrazky/kusy/postava-delfin-1bit.png" alt="">' ,
             "f-robot": '<img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt="">'}
     slova = {"f-skritek": "skřítkovi", "f-delfin": "delfínovi", "f-robot": "robotovi"}
     sep = {"f-skritek": '<span class="sep">, </span>', "f-delfin": '<span class="sep"> nebo </span>', "f-robot": ""}
     tales = "".join(f'<a class="w {c}" href="{h}" title="{d}"><span class="fig" aria-hidden="true">{figs[c]}</span><span class="t">{slova[c]}</span></a>{sep[c]}'
                     for h, _, t, d, c in POSTAVY)
     # rounds as on board 5: left %, top px, size px, tilt deg, delay s
-    pos = [("lednice", "6%", 190, 64, -6, 0), ("hodiny", "88%", 150, 76, 5, -2), ("navody", "3%", 560, 84, 4, -4),
-           ("stolek", "93%", 520, 60, -4, -1), ("lupa", "14%", 760, 70, 6, -5), ("trezor", "80%", 770, 66, -5, -3)]
-    fl = "".join(f'<span class="fl {"l" if float(l[:-1]) < 50 else "r"}" aria-hidden="true" style="left:{l};top:calc({t} / 900 * 100svh);--s:{z}px;--r:{r}deg;animation-delay:{d}s"><img src="/novy/obrazky/kusy/{i}.webp" alt=""></span>'
+    # centre points (left %, top px of a 900 px board), size, tilt, delay; mirrored pairs so the page stays balanced
+    pos = [("lednice", "5.5%", 235, 96, -5, 0), ("hodiny", "94.5%", 235, 100, 5, -2), ("navody", "4.5%", 500, 92, 4, -4),
+           ("stolek", "95.5%", 500, 96, -4, -1), ("lupa", "5.5%", 770, 84, 8, -5), ("trezor", "94.5%", 770, 100, -3, -3)]
+    fl = "".join(f'<span class="fl {"l" if float(l[:-1]) < 50 else "r"}" aria-hidden="true" style="left:{l};top:calc({t} / 900 * 100svh);--s:{z}px;--r:{r}deg;--dx:{4.6 + abs(d) * .35:.1f}s;--dy:{3.6 + abs(r) * .12:.1f}s;animation-delay:{d}s"><img src="/novy/obrazky/kusy/{i}.webp" alt=""></span>'
                  for i, l, t, z, r, d in pos)
     body = (f'<div class="scr"><div class="pruh"></div>{fl}<main class="in">'
             '<div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
