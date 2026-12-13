@@ -426,51 +426,38 @@ def build_hub():
 # One sentence carries the tales: each character stands on its word, focus and reading time under it.
 # The six things the elf helps with stay as a row (H5 dropped their text). Blue by default; ?bila shows the white board-5 look.
 TYPO_CSS = """<style>
-/* Board 5 of the design file (https://claude.ai/artifact/5mzL4La1op5rB7aRtawyE1#artboard-H5), built as drawn: white page, blue strip on top,
-   the title, one line, the tales as one sentence with the characters on their words, a second sentence with the links, six blue rounds drifting around. */
-.ht{--blue:#173f7d;--ink:#1d1d1f;--ink2:#555;--ink3:#6b6b6b;--son:#2753d8;--acc:#f6a400;margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.ht a{color:var(--ink);text-decoration:none}.ht a:hover{color:#424245}
-.ht :focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
-.ht .scr{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.ht .pruh{height:40px;background:var(--blue);flex:none}
-.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(20px,4vh,48px) 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+/* Board "6 copy" of the design file (Kuba 13. 12.): the sentence on blue, a metro loop with stations around the page, the elf running along it,
+   the house picture beside the title, and the two bottom blocks side by side ("takhle, ty spodní bloky vedle sebe"). */
+.ht{margin:0;background:#173f7d;color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ht a{color:#fff;text-decoration:none}.ht a:hover{color:#cfe0ff}
+.ht :focus-visible{outline:2px solid #f6c431;outline-offset:4px;border-radius:4px}
+.ht .scr{position:relative;min-height:max(100svh,640px);display:flex;flex-direction:column;overflow:hidden}
+.ht .ringmap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ht .route{animation:dash 6s linear infinite}
+.ht .st{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#e9eef7;font-size:13px;font-weight:500}
+.ht .st img{width:62px;height:62px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #173f7d,0 0 0 6px rgba(233,238,247,.55)}
+.ht .st span{position:absolute;top:100%;margin-top:6px;white-space:nowrap}
+.ht .runner{position:absolute;left:0;top:0;z-index:2;width:48px;height:48px;border-radius:50%;background:#f4f1ea;box-shadow:0 0 0 4px #173f7d;overflow:hidden;
+ offset-path:inset(7.78% 4.17% round 50px);offset-rotate:0deg;animation:run 48s linear infinite}
+.ht .runner img{display:block;width:100%;height:100%;object-fit:contain}
+.ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(104px,15vh,132px) 88px clamp(108px,15vh,132px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ht .hlava{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px}
+.ht .hlava>div{flex:1 1 520px;min-width:0}
 .ht .h{display:flex;align-items:flex-start;gap:14px}
-.ht h1{margin:0;font-size:clamp(40px,min(4.7vw,8.6vh),68px);line-height:1;font-weight:700;letter-spacing:-.045em}
+.ht h1{margin:0;font-size:clamp(40px,min(4.45vw,8.1vh),64px);line-height:1;font-weight:700;letter-spacing:-.045em}
 .ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
-.ht .lead{margin:16px 0 0;font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);max-width:34em}
-.ht .veta{margin:clamp(24px,4.5vh,56px) 0 0;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
-.ht .veta .r{display:block}.ht .veta .r2,.ht .veta .r3{margin-top:clamp(84px,12.5vh,116px)}.ht .veta .m{display:none}
-.ht .veta .w{position:relative;display:inline-block;border-bottom:2px solid var(--ink);line-height:1.1}
-.ht .veta .w.f-delfin{border-color:var(--son)}
-.ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);pointer-events:none}
-.ht .veta .fig img{display:block;width:auto;height:clamp(76px,11.5vh,106px);animation:hop 4.5s ease-in-out infinite}
-.ht .veta .f-robot .fig img{height:clamp(74px,11.5vh,98px);image-rendering:pixelated;animation-delay:-2s}
-.ht .veta .f-delfin .fig img{height:clamp(100px,15vh,138px);margin-bottom:-12px;animation-delay:-1s}
-.ht .veta .fig svg{display:block;width:clamp(84px,13vh,112px);height:auto;margin-bottom:4px}
-.ht .dal{margin:clamp(22px,3.5vh,34px) 0 0;font-size:24px;line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#333;max-width:30em}
-.ht .dal a{border-bottom:2px solid var(--ink)}.ht .dal .ai{border-color:var(--acc)}.ht .dal .jak{border-color:var(--son)}
-.ht .pata{flex:none;width:100%;max-width:1296px;margin:0 auto;padding:0 72px 18px;box-sizing:border-box}
-.ht .pata div{padding-top:14px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--ink3)}
-.ht .pata a{color:var(--ink3)}.ht .pata a:hover{color:var(--ink)}
-/* six blue rounds drifting around the sentence */
-.ht .fl{position:absolute;z-index:0;width:var(--s,90px);height:var(--s,90px);margin:calc(var(--s,90px) / -2) 0 0 calc(var(--s,90px) / -2);animation:fx var(--dx,5.3s) ease-in-out infinite alternate;pointer-events:none}
-.ht .fl img{display:block;width:100%;height:100%;object-fit:contain;filter:saturate(1.25) contrast(1.08) drop-shadow(0 8px 12px rgba(23,63,125,.2));animation:fy var(--dy,4.1s) ease-in-out infinite alternate}
-.ht .ring{transform-box:fill-box;transform-origin:center;animation:ping 3.6s ease-out infinite}
-.ht .echo{animation:echo 3.6s linear infinite}
-@keyframes fx{from{transform:translateX(-10px) rotate(calc(var(--r,0deg) - 4deg))}to{transform:translateX(10px) rotate(calc(var(--r,0deg) + 4deg))}}
-@keyframes fy{from{transform:translateY(-14px)}to{transform:translateY(12px)}}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.5);opacity:0}}
-@keyframes echo{0%,55%,100%{opacity:0}62%,80%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.ht .fl,.ht .fl img,.ht .veta .fig img,.ht .ring,.ht .echo{animation:none}}
-@media(max-width:1180px){.ht .in,.ht .pata{padding-inline:96px}.ht .fl{--s:62px!important}.ht .fl.l{left:48px!important}.ht .fl.r{left:calc(100% - 48px)!important}.ht .lead{font-size:18px}.ht .dal{font-size:18px}}
-/* narrow: no drifting rounds, the sentence breaks into three tale rows with the character left of its word */
-@media(max-width:860px){.ht .fl{display:none}.ht .in,.ht .pata{padding-inline:20px}.ht .in{justify-content:flex-start;padding-top:28px}
- .ht h1{font-size:38px}.ht .lead{margin-top:16px}.ht .veta{white-space:normal;margin-top:40px;font-size:26px}
- .ht .veta .w{display:grid;grid-template-columns:96px auto;align-items:center;column-gap:16px;border:0;margin:14px 0 0}
- .ht .veta .w>.t{border-bottom:2px solid var(--ink);justify-self:start}.ht .veta .w.f-delfin>.t{border-color:var(--son)}
- .ht .veta .fig{position:static;transform:none;justify-self:center}.ht .veta .fig img{height:84px}.ht .veta .f-robot .fig img{height:74px}.ht .veta .fig svg{width:84px}
- .ht .veta .sep{display:none}.ht .veta .m{display:inline}.ht .veta .r2,.ht .veta .r3{margin-top:0}.ht .veta .kon{display:block;margin-top:14px}.ht .dal{font-size:18px;margin:30px 0 36px}}
+.ht .lead{margin:20px 0 0;font-size:19px;line-height:1.5;font-weight:500;color:#cfd9ec;max-width:34em}
+.ht .dum{flex:0 1 340px;width:340px;max-width:100%;aspect-ratio:1000/645;object-fit:cover;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(233,238,247,.5)}
+.ht .dole{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 80px}
+.ht .veta{margin:0;font-size:clamp(26px,2.3vw,33px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
+.ht .dal{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:500;letter-spacing:-.01em;color:#e9eef7}
+.ht .veta a,.ht .dal a{border-bottom:2px solid #fff;line-height:1.1}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes run{to{offset-distance:100%}}
+@media(prefers-reduced-motion:reduce){.ht .route,.ht .runner{animation:none}}
+@media(max-width:1180px){.ht .in{padding-inline:96px;padding-top:max(132px,15vh)}.ht .dum{flex-basis:300px;width:300px}}
+@media(max-width:860px){.ht .ringmap,.ht .st,.ht .runner{display:none}.ht .scr{min-height:0}.ht .in{padding:36px 22px 44px;gap:40px}
+ .ht h1{font-size:40px}.ht .lead{font-size:18px}.ht .veta{font-size:26px}.ht .dal{font-size:18px}}
 </style>"""
 
 SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">'
@@ -483,30 +470,24 @@ SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"
 
 
 def build_hub_typo():
-    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": '<img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt="">' ,
-            "f-robot": '<img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt="">'}
-    slova = {"f-skritek": "skřítkovi", "f-delfin": "delfínovi", "f-robot": "robotovi"}
-    sep = {"f-skritek": '<span class="sep">, </span>', "f-delfin": "", "f-robot": ""}
-    w = {c: f'<a class="w {c}" href="{h}" title="{d}"><span class="fig" aria-hidden="true">{figs[c]}</span><span class="t">{slova[c]}</span></a>{sep[c]}'
-         for h, _, t, d, c in POSTAVY}
-    # three lines (Kuba 13. 12.: break after "pohádku" and after "delfínovi"); each later line leaves room above for its characters
-    tales = (f'<span class="r r2"><span class="sep">o </span>{w["f-skritek"]}{w["f-delfin"]}</span>'
-             f'<span class="r r3"><span class="sep">nebo </span>{w["f-robot"]} <span class="kon">na pískovišti.</span></span>')
-    # rounds as on board 5: left %, top px, size px, tilt deg, delay s
-    # centre points (left %, top px of a 900 px board), size, tilt, delay; mirrored pairs so the page stays balanced
-    pos = [("lednice", "5.5%", 235, 96, -5, 0), ("hodiny", "94.5%", 235, 100, 5, -2), ("navody", "4.5%", 500, 92, 4, -4),
-           ("stolek", "95.5%", 500, 96, -4, -1), ("lupa", "5.5%", 770, 84, 8, -5), ("trezor", "94.5%", 770, 100, -3, -3)]
-    fl = "".join(f'<span class="fl {"l" if float(l[:-1]) < 50 else "r"}" aria-hidden="true" style="left:{l};top:calc({t} / 900 * 100svh);--s:{z}px;--r:{r}deg;--dx:{4.6 + abs(d) * .35:.1f}s;--dy:{3.6 + abs(r) * .12:.1f}s;animation-delay:{d}s"><img src="/novy/obrazky/kusy/{i}.webp" alt=""></span>'
-                 for i, l, t, z, r, d in pos)
-    body = (f'<div class="scr"><div class="pruh"></div>{fl}<main class="in">'
-            '<div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
-            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p>'
-            f'<p class="veta"><span class="r r1">Přečti si to jako pohádku<span class="m"> o</span></span>{tales}</p>'
-            '<p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>, přečti si, <a class="jak" href="/technicky/">jak to funguje</a>, '
-            'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></main>'
-            '<footer class="pata"><div><a href="https://kubanovak.cz">kubanovak.cz</a>'
-            '<span><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>'
-            '<span>Design makes everything possible and creativity can change the world.</span></div></footer></div>')
+    # stations of the metro loop: picture, label, left %, top % (on a 1440 x 900 board the loop runs at y 70, 450 and 830)
+    stations = [("/obrazky/kyano/symboly/s-lednice.jpg", "Paměť", 23, 7.78), ("/obrazky/kyano/symboly/s-dilna.jpg", "Návody", 50, 7.78),
+                ("/obrazky/kyano/symboly/s-zongler.jpg", "Práce", 77, 7.78), ("/obrazky/kyano/symboly/s-lupa.jpg", "Kontrola", 96, 50),
+                ("/obrazky/kyano/symboly/s-stolek.jpg", "Schválení", 77, 92.2), ("/novy/obrazky/s-kukacka.jpg", "Hodiny", 23, 92.2),
+                ("/obrazky/kyano/symboly/s-koste.jpg", "Záloha", 4, 50)]
+    st = "".join(f'<div class="st" aria-hidden="true" style="left:{l}%;top:{t}%"><img src="{i}" alt=""><span>{n}</span></div>' for i, n, l, t in stations)
+    ring = ('<svg class="ringmap" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none"><g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10" vector-effect="non-scaling-stroke">'
+            '<path class="route" d="M 330 70 H 1110" stroke="#ff7eb6"/><path class="route" d="M 1110 70 H 1330 Q 1380 70 1380 120 V 450" stroke="#7cc4ff"/>'
+            '<path class="route" d="M 1380 450 V 780 Q 1380 830 1330 830 H 1110" stroke="#9be564"/><path class="route" d="M 1110 830 H 330" stroke="#ff8a3d"/>'
+            '<path class="route" d="M 330 830 H 110 Q 60 830 60 780 V 450" stroke="#f6c431"/><path class="route" d="M 60 450 V 120 Q 60 70 110 70 H 330" stroke="#e9eef7" opacity=".7"/></g></svg>')
+    body = (f'<div class="scr">{ring}{st}<span class="runner" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-kniha.webp" alt=""></span>'
+            '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
+            '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p></div>'
+            '<img class="dum" src="/obrazky/kyano/p1-dum.jpg" alt="Kyanotypie: skřítek Claude s papírky a Kuba s hrnkem v domě plném krabic"></div>'
+            '<div class="dole"><p class="veta">Přečti si to jako pohádku<br>o <a href="/novy/skritek/">skřítkovi</a>, <a class="d" href="/novy/delfin/">delfínovi</a><br>'
+            'nebo <a href="/novy/robot/">robotovi</a> na pískovišti.</p>'
+            '<p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>,<br>přečti si, <a class="j" href="/technicky/">jak to funguje</a>,<br>'
+            'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></div></main></div>')
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.",
                "ht", body, "/novy/obrazky/kusy/skritek-kniha.webp")
