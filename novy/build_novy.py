@@ -449,7 +449,7 @@ TYPO_CSS = """<style>
 .ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
 .ht .lead{margin:20px 0 0;font-size:19px;line-height:1.5;font-weight:500;color:#cfd9ec;max-width:34em}
 .ht .dum{flex:none;height:clamp(200px,34vh,300px);width:auto;max-width:100%;display:block;margin-right:clamp(0px,3vw,48px)}
-.ht .dole{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:24px 48px}
+.ht .dole{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px 48px}
 @media(min-width:1181px){.ht .dole{flex-wrap:nowrap}.ht .veta,.ht .dal{white-space:nowrap}}
 .ht .veta{margin:0;font-size:clamp(26px,2.1vw,30px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
 .ht .dal{margin:0;font-size:clamp(18px,1.35vw,19px);line-height:1.7;font-weight:500;letter-spacing:-.01em;color:#e9eef7}
