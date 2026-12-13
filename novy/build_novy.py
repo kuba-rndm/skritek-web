@@ -438,7 +438,8 @@ TYPO_CSS = """<style>
 .ht h1{margin:0;font-size:clamp(40px,min(4.7vw,8.6vh),68px);line-height:1;font-weight:700;letter-spacing:-.045em}
 .ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
 .ht .lead{margin:22px 0 0;font-size:20px;line-height:1.5;font-weight:500;color:var(--ink2);max-width:34em}
-.ht .veta{margin:clamp(120px,21vh,172px) 0 0;font-size:clamp(24px,2.3vw,33px);line-height:1.4;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.ht .veta{margin:clamp(36px,6vh,64px) 0 0;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.ht .veta .r{display:block}.ht .veta .r2,.ht .veta .r3{margin-top:clamp(92px,14.5vh,122px)}.ht .veta .m{display:none}
 .ht .veta .w{position:relative;display:inline-block;border-bottom:2px solid var(--ink);line-height:1.1}
 .ht .veta .w.f-delfin{border-color:var(--son)}
 .ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);pointer-events:none}
@@ -469,7 +470,7 @@ TYPO_CSS = """<style>
  .ht .veta .w{display:grid;grid-template-columns:96px auto;align-items:center;column-gap:16px;border:0;margin:14px 0 0}
  .ht .veta .w>.t{border-bottom:2px solid var(--ink);justify-self:start}.ht .veta .w.f-delfin>.t{border-color:var(--son)}
  .ht .veta .fig{position:static;transform:none;justify-self:center}.ht .veta .fig img{height:84px}.ht .veta .f-robot .fig img{height:74px}.ht .veta .fig svg{width:84px}
- .ht .veta .sep{display:none}.ht .veta .kon{display:block;margin-top:14px}.ht .dal{font-size:18px;margin:30px 0 36px}}
+ .ht .veta .sep{display:none}.ht .veta .m{display:inline}.ht .veta .r2,.ht .veta .r3{margin-top:0}.ht .veta .kon{display:block;margin-top:14px}.ht .dal{font-size:18px;margin:30px 0 36px}}
 </style>"""
 
 SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">'
@@ -482,12 +483,15 @@ SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"
 
 
 def build_hub_typo():
-    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": '<img src="/novy/obrazky/kusy/postava-delfin-1bit.png" alt="">' ,
+    figs = {"f-skritek": '<img src="/novy/obrazky/kusy/skritek-lupa.webp" alt="">', "f-delfin": '<img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt="">' ,
             "f-robot": '<img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt="">'}
     slova = {"f-skritek": "skřítkovi", "f-delfin": "delfínovi", "f-robot": "robotovi"}
-    sep = {"f-skritek": '<span class="sep">, </span>', "f-delfin": '<span class="sep"> nebo </span>', "f-robot": ""}
-    tales = "".join(f'<a class="w {c}" href="{h}" title="{d}"><span class="fig" aria-hidden="true">{figs[c]}</span><span class="t">{slova[c]}</span></a>{sep[c]}'
-                    for h, _, t, d, c in POSTAVY)
+    sep = {"f-skritek": '<span class="sep">, </span>', "f-delfin": "", "f-robot": ""}
+    w = {c: f'<a class="w {c}" href="{h}" title="{d}"><span class="fig" aria-hidden="true">{figs[c]}</span><span class="t">{slova[c]}</span></a>{sep[c]}'
+         for h, _, t, d, c in POSTAVY}
+    # three lines (Kuba 13. 12.: break after "pohádku" and after "delfínovi"); each later line leaves room above for its characters
+    tales = (f'<span class="r r2"><span class="sep">o </span>{w["f-skritek"]}{w["f-delfin"]}</span>'
+             f'<span class="r r3"><span class="sep">nebo </span>{w["f-robot"]} <span class="kon">na pískovišti.</span></span>')
     # rounds as on board 5: left %, top px, size px, tilt deg, delay s
     # centre points (left %, top px of a 900 px board), size, tilt, delay; mirrored pairs so the page stays balanced
     pos = [("lednice", "5.5%", 235, 96, -5, 0), ("hodiny", "94.5%", 235, 100, 5, -2), ("navody", "4.5%", 500, 92, 4, -4),
@@ -497,7 +501,7 @@ def build_hub_typo():
     body = (f'<div class="scr"><div class="pruh"></div>{fl}<main class="in">'
             '<div class="h"><h1>Skřítek, který mi pomáhá s prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
             '<p class="lead">Je to Claude Code s pamětí v obyčejných složkách. Každé ráno si přečte pravidla a rozdělanou práci a pokračuje, kde jsme skončili.</p>'
-            f'<p class="veta">Přečti si to jako pohádku o {tales} <span class="kon">na pískovišti.</span></p>'
+            f'<p class="veta"><span class="r r1">Přečti si to jako pohádku<span class="m"> o</span></span>{tales}</p>'
             '<p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>, přečti si, <a class="jak" href="/technicky/">jak to funguje</a>, '
             'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></main>'
             '<footer class="pata"><div><a href="https://kubanovak.cz">kubanovak.cz</a>'
