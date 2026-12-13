@@ -497,7 +497,7 @@ def build_hub_typo():
             '<path class="route" d="M 1380 450 V 780 Q 1380 830 1330 830 H 1110" stroke="#9be564"/><path class="route" d="M 1110 830 H 330" stroke="#ff8a3d"/>'
             '<path class="route" d="M 330 830 H 110 Q 60 830 60 780 V 450" stroke="#f6c431"/><path class="route" d="M 60 450 V 120 Q 60 70 110 70 H 330" stroke="#e9eef7" opacity=".7"/></g></svg>')
     body = (f'<div class="scr">{ring}{st}<span class="runner" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-kniha.webp" alt=""></span>'
-            '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s&nbsp;prací.<span class="kolo" aria-hidden="true"></span></h1></div>'
+            '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s&nbsp;<span style="white-space:nowrap">prací.<span class="kolo" aria-hidden="true"></span></span></h1></div>'
             '<p class="lead">Claude je chytrý skřítek, který Kubovi pomáhá. Má ale nejhorší paměť na světě. Aby se jim líp pracovalo, píšou spolu knihovnu znalostí, schopností a odvedené práce.</p></div>'
             '<img class="dum" src="/novy/obrazky/regal-kuba-skritek.webp" alt="Papírový Kuba v bílém tričku s hrnkem, vedle něj skřítek Claude v kabátě z papírků a regál s knihami a krabicemi"></div>'
             '<div class="dole"><p class="veta"><span class="r">Přečti si to jako pohádku o <a class="w" href="/novy/skritek/"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span>skřítkovi</a>,</span> '
