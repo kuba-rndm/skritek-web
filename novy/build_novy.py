@@ -263,7 +263,7 @@ def build_robot():
                            '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/">Úvod</a></p>'))
     book(pages, "robot", "Robot na pískovišti · Skřítek Claude",
          "Krátká pohádka v 1bit pixelu o sdílené kopii osobního systému na Claude Code: postav si vlastní pískoviště, půjč si, co se hodí, a okoukej novinky.",
-         "t-robot", R + "r2-1bit.png")
+         "t-robot", "/novy/obrazky/og-robot.jpg")
 
 
 # ---------- dolphin at the river mouth: the knowledge base and skills ----------
@@ -317,7 +317,7 @@ def build_delfin():
                            '<p class="dalsi"><a href="/novy/skritek/">Dům se skřítky</a><a href="/technicky/">Technický popis</a><a href="/">Úvod</a></p>'))
     book(pages, "delfin", "Delfín u ústí řeky · Skřítek Claude",
          "Krátká pohádka v ilustracích staré námořní mapy o knihovně know-how a skillech osobního systému na Claude Code: potopená knihovna, triky v lahvích a mapa útesů.",
-         "t-delfin", D + "m-obalka.jpg")
+         "t-delfin", "/novy/obrazky/og-delfin.jpg")
 
 
 # Hub: everything above the links sits on cyanotype blue. Pieces are separate transparent sprites
