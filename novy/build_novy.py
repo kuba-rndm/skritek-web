@@ -211,7 +211,7 @@ def build_skritek():
                     '<p class="dalsi"><a href="/technicky/">Technický popis s diagramy</a><a href="/">Úvod</a></p>')
     book([cover] + pages + [end0, end], "skritek", "Dům se skřítky · Skřítek Claude",
          "Pohádka v kyanotypii o skřítkovi, který každé ráno všechno zapomene, a o domě, který si pamatuje za něj: osobní pracovní systém designéra na Claude Code. Každou kapitolu jde otočit na to, jak to funguje doopravdy.",
-         "t-skritek", K + "mapa-dum.jpg")
+         "t-skritek", "/novy/obrazky/og-skritek.jpg")
 
 
 def co(t):
