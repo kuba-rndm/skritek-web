@@ -34,7 +34,7 @@ def page(title, desc, body_class, body, thumb):
 <meta name="description" content="{H.escape(desc)}">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:image" content="https://skritek.kubanovak.cz{thumb}">
+<meta property="og:title" content="{H.escape(title)}"><meta property="og:description" content="{H.escape(desc)}"><meta property="og:image" content="https://skritek.kubanovak.cz{thumb}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://skritek.kubanovak.cz{thumb}">
 {FONTS}
 <link rel="stylesheet" href="/novy/kniha.css">
 </head><body class="{body_class}">
@@ -446,7 +446,7 @@ TYPO_CSS = """<style>
 .ht .hlava>div{flex:1 1 520px;min-width:0}
 .ht .h{display:flex;align-items:flex-start;gap:14px}
 .ht h1{margin:0;font-size:clamp(40px,min(4.45vw,8.1vh),64px);line-height:1;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
-.ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}
+.ht .kolo{flex:none;width:clamp(16px,1.7vw,24px);aspect-ratio:1;border-radius:50%;margin-top:clamp(6px,.7vw,10px);background:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431)}.ht h1 .kolo{display:inline-block;width:.3em;height:.3em;margin:0 0 0 .14em;vertical-align:.62em}
 .ht .lead{margin:20px 0 0;font-size:19px;line-height:1.5;font-weight:500;color:#cfd9ec;max-width:34em}
 .ht .dum{flex:none;height:clamp(200px,34vh,300px);width:auto;max-width:100%;display:block;margin-right:clamp(0px,3vw,48px)}
 .ht .dole{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px 48px}
@@ -497,7 +497,7 @@ def build_hub_typo():
             '<path class="route" d="M 1380 450 V 780 Q 1380 830 1330 830 H 1110" stroke="#9be564"/><path class="route" d="M 1110 830 H 330" stroke="#ff8a3d"/>'
             '<path class="route" d="M 330 830 H 110 Q 60 830 60 780 V 450" stroke="#f6c431"/><path class="route" d="M 60 450 V 120 Q 60 70 110 70 H 330" stroke="#e9eef7" opacity=".7"/></g></svg>')
     body = (f'<div class="scr">{ring}{st}<span class="runner" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-kniha.webp" alt=""></span>'
-            '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s&nbsp;prací.</h1><span class="kolo" aria-hidden="true"></span></div>'
+            '<main class="in"><div class="hlava"><div><div class="h"><h1>Skřítek, který mi pomáhá s&nbsp;prací.<span class="kolo" aria-hidden="true"></span></h1></div>'
             '<p class="lead">Claude je chytrý skřítek, který Kubovi pomáhá. Má ale nejhorší paměť na světě. Aby se jim líp pracovalo, píšou spolu knihovnu znalostí, schopností a odvedené práce.</p></div>'
             '<img class="dum" src="/novy/obrazky/regal-kuba-skritek.webp" alt="Papírový Kuba v bílém tričku s hrnkem, vedle něj skřítek Claude v kabátě z papírků a regál s knihami a krabicemi"></div>'
             '<div class="dole"><p class="veta"><span class="r">Přečti si to jako pohádku o <a class="w" href="/novy/skritek/"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span>skřítkovi</a>,</span> '
@@ -506,7 +506,7 @@ def build_hub_typo():
             'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></div></main></div>')
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.",
-               "ht", body, "/novy/obrazky/kusy/skritek-kniha.webp")
+               "ht", body, "/og.jpg")
     out = out.replace('<link rel="stylesheet" href="/novy/kniha.css">', TYPO_CSS).replace('<meta name="robots" content="noindex">\n', "")
     out = out.replace("<head>", '<head><link rel="canonical" href="https://skritek.kubanovak.cz/">', 1)
     (ROOT / "index.html").write_text(out, encoding="utf-8")  # live root (Kuba 13. 12.: "dej to live")

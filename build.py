@@ -45,6 +45,12 @@ def build(keep, drop, depth):
 
 
 def tech_page(html):
+    og = ('<meta property="og:title" content="Skřítek technicky: Claude Code s pamětí v obyčejných složkách">'
+          '<meta property="og:description" content="Jak funguje Kubova knihovna pro Clauda: paměť, návody, pravidla, kontrola a záloha. Totéž jako pohádky na skritek.kubanovak.cz.">'
+          '<meta property="og:image" content="https://skritek.kubanovak.cz/og.jpg"><meta property="og:type" content="article">'
+          '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://skritek.kubanovak.cz/og.jpg">')
+    if 'og:image' not in html:
+        html = html.replace('</title>', '</title>' + og, 1)
     """The technical page on its own (Kuba 13. 12.): no switch to the tale, no legend of the old map,
     diagrams that fit the width, and what the shared copy gives today."""
     html = re.sub(r'<nav class="prep" aria-label="Způsob čtení">.*?</nav>', "", html, count=1, flags=re.S)
