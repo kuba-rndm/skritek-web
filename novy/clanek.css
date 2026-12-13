@@ -1,0 +1,44 @@
+/* Tales as plain articles (Kuba 13. 12.: back to a simple article, no page turning). Theme colours as in kniha.css. */
+body { --sans: "Inter", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --serif: "Lora", Georgia, serif; --head: var(--serif);
+  margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.65 var(--serif); -webkit-font-smoothing: antialiased }
+.t-skritek { --paper: #fbfaf6; --ink: #13213b; --ink2: #4a5670; --line: #dfe3ea; --accent: #173f7d }
+.t-robot { --head: "IBM Plex Mono", ui-monospace, monospace; --paper: #fbf8f1; --ink: #141414; --ink2: #55524b; --line: #d9d2c2; --accent: #ec1e79 }
+.t-delfin { --paper: #f6f2e8; --ink: #1c1a17; --ink2: #5c564b; --line: #d8cfbd; --accent: #c8402a }
+a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 3px }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.lista { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 52px; padding: 0 max(4vw, 18px);
+  background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 500 13px/1 var(--sans) }
+.lista a { text-decoration: none; color: var(--ink2) } .lista a:hover { color: var(--ink) }
+.clanek { max-width: 680px; margin: 0 auto; padding: 48px 20px 80px }
+.clanek figure { margin: 48px 0 28px } .clanek section:first-child figure { margin-top: 0 }
+.clanek figure img { display: block; width: 100%; height: auto; border-radius: 3px }
+.t-robot .clanek figure img { image-rendering: pixelated }
+.clanek figure.sym img { width: auto; max-width: min(260px, 60%); margin: 0 auto }
+.kap { display: block; font: 500 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); margin-bottom: 10px }
+.t-robot .kap { font-family: var(--mono); letter-spacing: .04em }
+h1, h2 { font-family: var(--head); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 0 0 18px }
+h1 { font-size: clamp(36px, 6vw, 52px) } h2 { font-size: clamp(28px, 4.4vw, 36px) }
+.t-delfin h1, .t-delfin h2 { font-weight: 500; font-style: italic }
+p { margin: 0 0 1em } .co { font: 400 15px/1.4 var(--sans); color: var(--ink2) }
+code { font: 400 15px var(--mono); background: color-mix(in srgb, var(--line) 55%, transparent); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere }
+.obsah { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line) }
+.obsah li { border-bottom: 1px solid var(--line) }
+.obsah a { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 8px 0; text-decoration: none; font: 400 15px/1.35 var(--sans) }
+.obsah a b { font-weight: 500; color: var(--ink2) } .obsah a:hover span { text-decoration: underline }
+.body5 { padding-left: 1.2em } .body5 li { margin-bottom: .55em }
+.cta { display: inline-block; font: 600 15px/1 var(--sans); text-decoration: none; background: var(--accent); color: var(--paper); padding: 15px 22px; border-radius: 999px; margin-top: 6px }
+.dalsi { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font: 400 15px/1.4 var(--sans) }
+/* "Doopravdy": the technical side folded under each chapter instead of a page mode */
+.dop { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 10px; font-family: var(--sans) }
+.dop summary { cursor: pointer; list-style: none; padding: 12px 16px; font: 500 15px/1.35 var(--sans); color: var(--ink2) }
+.dop summary::-webkit-details-marker { display: none } .dop summary::before { content: "+ "; color: var(--accent); font-weight: 600 }
+.dop[open] summary::before { content: "− " }
+.dop .tech { padding: 0 16px 6px } .dop .tech > .kap, .dop .tech > h2 { display: none }
+.tech .kroky { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; counter-reset: k }
+.tech .kroky li { font: 400 15px/1.4 var(--sans); padding: 10px 12px 10px 40px; border-radius: 6px; background: color-mix(in srgb, var(--line) 40%, var(--paper)); position: relative; counter-increment: k }
+.tech .kroky li::before { content: counter(k); position: absolute; left: 12px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--paper); font: 600 12px/20px var(--sans); text-align: center }
+.tech .kroky strong { display: block } .tech .kroky span { color: var(--ink2) }
+.tech p, .tech li { font: 400 15px/1.6 var(--sans) } .tech .vic { font: 500 15px/1.4 var(--sans) }
+.pata { max-width: 680px; margin: 0 auto; padding: 18px 20px 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font: 400 13px/1.4 var(--sans); color: var(--ink2) }
+.pata a { color: var(--ink2) } .pata .motto { quotes: none; flex-basis: 100% }
+@media (max-width: 560px) { body { font-size: 18px } .clanek { padding-top: 28px } .obsah a { grid-template-columns: 1fr; gap: 2px } }
