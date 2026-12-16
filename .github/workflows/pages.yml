@@ -38,5 +38,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub sometimes does not list a just-uploaded artifact yet (3 failed deploys 16. 12. 2026): wait a moment
+      - run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
