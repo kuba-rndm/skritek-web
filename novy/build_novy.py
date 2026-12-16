@@ -441,7 +441,7 @@ TYPO_CSS = """<style>
 .ht .runner{position:absolute;left:0;top:0;z-index:2;width:44px;height:60px;margin-top:-30px;filter:drop-shadow(0 0 5px #173f7d);
  offset-path:inset(7.78% 4.17% round 50px);offset-rotate:0deg;animation:run 48s linear infinite}
 .ht .runner img{display:block;width:100%;height:100%;object-fit:contain}
-.ht .kuba-pc{position:absolute;z-index:1;left:92.4%;top:92.2%;height:clamp(84px,12vh,112px);width:auto;transform:translate(-50%,calc(-100% + 3px));filter:drop-shadow(0 0 6px #173f7d);pointer-events:none}
+.ht .kuba-pc{position:absolute;z-index:1;left:6%;top:7.78%;height:clamp(54px,7vh,64px);width:auto;transform:translate(-50%,calc(-100% + 3px));filter:drop-shadow(0 0 6px #173f7d);pointer-events:none}
 .ht .in{position:relative;flex:1;width:100%;max-width:1296px;margin:0 auto;padding:clamp(100px,14vh,128px) 88px clamp(100px,14vh,128px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(56px,9vh,96px)}
 .ht .hlava{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px}
 .ht .hlava>div{flex:1 1 520px;min-width:0}
