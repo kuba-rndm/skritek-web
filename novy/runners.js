@@ -13,7 +13,11 @@
     'sepia(1) saturate(2.6) hue-rotate(50deg)', 'sepia(1) saturate(3) hue-rotate(345deg)', 'sepia(1) saturate(3) hue-rotate(10deg)'];
   var SPEED = 0.42;          // px per ms at 1440 wide, scaled with the board width (one loop about 10 s)
   var PAUSE_P = 0.3;         // chance to stop at a station
-  var bag = [], sent = 0;
+  // pauses between elves in ms (about twice the first version), drawn from a shuffled bag so the rhythm does not repeat soon
+  var GAPS = [7600, 11800, 9200, 15400, 8300, 13100, 10400, 18600, 7900, 12500, 9700, 16800, 8800, 14200, 11100, 21000, 10100, 13700, 8100, 17300];
+  var BURST = [450, 600, 800, 1100];   // second elf right behind the first
+  var bag = [], gapBag = [], sent = 0;
+  function nextGap() { if (!gapBag.length) gapBag = GAPS.slice().sort(function () { return Math.random() - 0.5; }); return gapBag.pop() + Math.random() * 900; }
 
   function geo() {           // the loop is inset(7.78% 4.17% round 50px) of the board, as in the SVG
     var w = scr.clientWidth, h = scr.clientHeight, x0 = w * 0.0417, x1 = w - x0, y0 = h * 0.0778, y1 = h - y0;
@@ -85,11 +89,12 @@
   }
   function nextPrompt() { if (!bag.length) bag = PROMPTS.slice().sort(function () { return Math.random() - 0.5; }); return bag.pop(); }
   function loop() {
+    if (document.hidden) { setTimeout(loop, 2000); return; }   // no elves pile up in a background tab
     say(nextPrompt(), function () {
       run(); sent++;
-      var burst = sent > 4 && Math.random() < 0.25;
-      if (burst) setTimeout(run, 500);
-      setTimeout(loop, (burst ? 500 : 0) + 3800 + Math.random() * 2600);
+      var burst = sent > 4 && Math.random() < 0.2, gap = BURST[Math.floor(Math.random() * BURST.length)];
+      if (burst) setTimeout(run, gap);
+      setTimeout(loop, (burst ? gap : 0) + nextGap());
     });
   }
   setTimeout(loop, 900);
