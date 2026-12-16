@@ -11,6 +11,7 @@ Run: python3 novy/build_novy.py (from the repo root or anywhere). Pages are noin
 import html as H
 import re
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 NOVY = ROOT / "novy"
@@ -486,6 +487,9 @@ SONAR = ('<svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"
          '<g class="echo"><circle cx="92" cy="34" r="3" fill="var(--acc)"/><circle cx="92" cy="34" r="7" fill="none" stroke="var(--acc)" stroke-width="1"/></g></svg>')
 
 
+RUNNERS_V = hashlib.sha1((Path(__file__).parent / 'runners.js').read_bytes()).hexdigest()[:8]  # cache-bust the hub script
+
+
 def build_hub_typo():
     # stations of the metro loop: picture, label, left %, top % (on a 1440 x 900 board the loop runs at y 70, 450 and 830)
     # the cut-out pieces without rounds (Kuba 13. 12.: "použij ty ikony, cos dělal nově")
@@ -505,7 +509,7 @@ def build_hub_typo():
             '<div class="dole"><p class="veta"><span class="r">Přečti si to jako pohádku o <span style="white-space:nowrap"><a class="w" href="/novy/skritek/"><span class="fig" aria-hidden="true"><img src="/novy/obrazky/kusy/skritek-lupa.webp" alt=""></span><span class="tt" aria-hidden="true"><i>›</i>co umí Kubův git obecně<em>6 min čtení</em></span>skřítkovi</a>,</span></span> '
             '<span class="r"><a class="w d" href="/novy/delfin/"><span class="fig f-delfin" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-delfin-mapa.webp" alt=""></span><span class="tt" aria-hidden="true"><i>›</i>jak probíhá práce a kreativní skilly<em>3 min čtení</em></span>delfínovi</a> nebo <a class="w" href="/novy/robot/"><span class="fig f-robot" aria-hidden="true"><img src="/novy/obrazky/kusy/postava-robot-alfa.png" alt=""></span><span class="tt" aria-hidden="true"><i>›</i>jak s knowledge base pracovat a jak si postavit vlastní<em>2 min čtení</em></span>robotovi</a> na pískovišti.</span></p>'
             '<p class="dal">Nech to prozkoumat <a class="ai" href="https://git.kubanovak.cz">svou AI</a>, přečti si, <a class="j" href="/technicky/">jak to funguje</a>, <br>'
-            'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></div></main></div><script src="/novy/runners.js" defer></script>')
+            'nebo jdi rovnou na <a href="https://github.com/kuba-rndm/kuba-claude_shared">GitHub</a>.</p></div></main></div><script src="/novy/runners.js?v=' + RUNNERS_V + '" defer></script>')
     out = page("Skřítek, který mi pomáhá s prací · Claude Code s pamětí v obyčejných složkách",
                "Skřítek Claude: Claude Code, který si každé ráno přečte paměť, návody a pravidla z obyčejných složek. Tři pohádky a kam dál: pro tvou AI, technický popis, GitHub.",
                "ht", body, "/og.jpg")
