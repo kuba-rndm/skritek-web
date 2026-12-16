@@ -40,11 +40,11 @@
 /* Kuba 13. 12.: the characters climb out of their word on hover (like kubanovak.cz, but only the figure, no background).
    The figure box ends at the top of the word and clips, so the figure seems to rise out of it. */
 .ht .veta .w{position:relative;display:inline-block}
-.ht .veta .fig{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none;padding:0 20px}
-.ht .veta .fig img{display:block;width:auto;height:clamp(84px,12vh,112px);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
-.ht .veta .f-delfin img{height:clamp(96px,14vh,128px)}
-.ht .veta .f-robot img{height:clamp(76px,11vh,100px);image-rendering:pixelated}
-.ht .veta .w:hover .fig img,.ht .veta .w:focus-visible .fig img{transform:translateY(0)}
+.ht .veta{position:relative;isolation:isolate}.ht .veta .fig{z-index:-1;--full:150px;--show:98px;--top:0px;position:absolute;left:50%;bottom:calc(100% - 3px);height:var(--show);transform:translateX(-50%);overflow:hidden;pointer-events:none;padding:0 24px}
+.ht .veta .fig img{display:block;width:auto;height:var(--full);transform:translateY(var(--show));transition:transform .5s cubic-bezier(.2,1.35,.4,1)}
+.ht .veta .f-delfin{--full:210px;--show:62px;--top:50px}
+.ht .veta .f-robot{--full:150px;--show:86px}.ht .veta .f-robot img{image-rendering:pixelated}
+.ht .veta .w:hover .fig img,.ht .veta .w:focus-visible .fig img{transform:translateY(calc(-1 * var(--top)))}
 @media(hover:none){.ht .veta .fig{display:none}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.ht .veta a.d,.ht .dal a.j{border-color:#7cc4ff}.ht .dal a.ai{border-color:#f6a400}
 @keyframes dash{to{stroke-dashoffset:-40}}
