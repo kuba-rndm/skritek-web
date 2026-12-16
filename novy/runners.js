@@ -1,5 +1,5 @@
 // Hub loop: Kuba types a short prompt at his desk, then an elf runs the loop clockwise,
-// sometimes pausing at a station. A new elf leaves about every 5 s, now and then two in a row.
+// sometimes pausing at a station. A new elf leaves every 5 to 13 s, at most one pair per lap.
 (function () {
   var scr = document.querySelector('.ht .scr');
   if (!scr || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -14,7 +14,7 @@
   var SPEED = 0.42;          // px per ms at 1440 wide, scaled with the board width (one loop about 10 s)
   var PAUSE_P = 0.3;         // chance to stop at a station
   // Kuba 16. 12.: one elf every 4 to 10 s; at most once per lap two in a row, half a second apart
-  var GAP_MIN = 4000, GAP_MAX = 10000, BURST_GAP = 500, LAP = 10000;
+  var GAP_MIN = 5200, GAP_MAX = 13000, BURST_GAP = 500, LAP = 10000, MAX_ON = 3;   // gaps +30 % (Kuba, later the same day)
   var bag = [], sent = 0, lastBurst = 0;
   function nextGap() { return GAP_MIN + Math.random() * (GAP_MAX - GAP_MIN); }
 
@@ -66,6 +66,7 @@
         el.classList.remove('stoji'); d += dt * speed;
         if (next < st.length && d >= st[next]) { d = st[next]; next++; if (Math.random() < PAUSE_P) wait = 350 + Math.random() * 900; }
       }
+      if (el.dataset.stop) return;
       if (d >= L) { el.classList.add('pryc'); setTimeout(function () { el.remove(); }, 400); return; }
       var p = at(g, d);
       el.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px) translate(-50%,-100%) translateY(6px)';
@@ -87,15 +88,32 @@
     })();
   }
   function nextPrompt() { if (!bag.length) bag = PROMPTS.slice().sort(function () { return Math.random() - 0.5; }); return bag.pop(); }
+  // pause: hover Kuba at his desk, the button stops the elves and sends him for a coffee on the terrace
+  var KEY = 'skritci-pauza', paused = false, timer = 0, btn = scr.querySelector('.kuba .pauza');
+  try { paused = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  function show() {
+    scr.classList.toggle('pauza', paused);
+    if (btn) { btn.setAttribute('aria-pressed', paused ? 'true' : 'false'); btn.setAttribute('aria-label', paused ? 'Pustit skřítky' : 'Zastavit skřítky'); }
+  }
+  if (btn) btn.addEventListener('click', function () {
+    paused = !paused; try { paused ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
+    show(); clearTimeout(timer); typing++;
+    if (paused) { if (tip) tip.classList.remove('on'); scr.querySelectorAll('.runner').forEach(function (r) { r.classList.add('pryc'); r.dataset.stop = '1'; setTimeout(function () { r.remove(); }, 400); }); }
+    else timer = setTimeout(loop, 600);
+  });
+  show();
   function loop() {
-    if (document.hidden) { setTimeout(loop, 2000); return; }   // no elves pile up in a background tab
+    if (paused) return;
+    // no elves pile up in a background tab or a frozen pane, never more than MAX_ON on the loop
+    if (document.hidden || scr.querySelectorAll('.runner').length >= MAX_ON) { timer = setTimeout(loop, 2000); return; }
     say(nextPrompt(), function () {
+      if (paused) return;
       run(); sent++;
       var now = Date.now(), burst = sent > 2 && now - lastBurst > LAP && Math.random() < 0.35, gap = BURST_GAP;
       if (burst) lastBurst = now;
       if (burst) setTimeout(run, gap);
-      setTimeout(loop, (burst ? gap : 0) + nextGap());
+      timer = setTimeout(loop, (burst ? gap : 0) + nextGap());
     });
   }
-  setTimeout(loop, 900);
+  if (!paused) timer = setTimeout(loop, 900);
 })();
